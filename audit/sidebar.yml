@@ -5,7 +5,7 @@ entries:
 - title: 감사 메시지 및 로그
   pdf-filename: StorageGRID 감사 로그 검토
   url: "/audit/index.html"
-- title: "${post_edited_translations.segment}"
+- title: 감사 메시지 흐름 및 보존
   url: "/audit/audit-message-flow-and-retention.html"
 - title: 감사 로그 파일 액세스
   url: "/audit/accessing-audit-log-file.html"
@@ -20,20 +20,20 @@ entries:
     url: "/audit/using-audit-explain-tool.html"
   - title: 감사 합계 도구 사용
     url: "/audit/using-audit-sum-tool.html"
-- title: "${post_edited_translations.segment}"
+- title: 감사 메시지 형식
   entries:
   - title: 예시 감사 메시지
-    pdf-filename: "${post_edited_translations.segment}"
+    pdf-filename: 감사 메시지 형식
     url: "/audit/audit-message-format.html"
   - title: 데이터 유형
     url: "/audit/data-types.html"
-  - title: "${post_edited_translations.segment}"
+  - title: 이벤트별 데이터
     url: "/audit/event-specific-data.html"
-  - title: "${post_edited_translations.segment}"
+  - title: 감사 메시지의 공통 요소
     url: "/audit/common-elements-in-audit-messages.html"
   - title: 감사 메시지 예시
     url: "/audit/audit-message-examples.html"
-- title: "${post_edited_translations.segment}"
+- title: 감사 메시지 및 오브젝트 수명 주기
   entries:
   - title: 감사 메시지는 언제 생성됩니까?
     url: "/audit/audit-messages-and-object-lifecycle.html"
@@ -41,13 +41,13 @@ entries:
     url: "/audit/object-ingest-transactions.html"
   - title: 객체 삭제 트랜잭션
     url: "/audit/object-delete-transactions.html"
-  - title: "${post_edited_translations.segment}"
+  - title: 오브젝트 검색 트랜잭션
     url: "/audit/object-retrieve-transactions.html"
   - title: 메타데이터 업데이트 메시지
     url: "/audit/metadata-update-messages.html"
 - title: 감사 메시지
   entries:
-  - title: "${post_edited_translations.segment}"
+  - title: 메시지 설명
     pdf-filename: 감사 메시지
     url: "/audit/audit-messages-main.html"
   - title: 감사 메시지 범주
@@ -64,11 +64,11 @@ entries:
       url: "/audit/management-audit-message.html"
     - title: ILM 감사 메시지
       url: "/audit/ilm-audit-messages.html"
-  - title: "${post_edited_translations.segment}"
+  - title: 감사 메시지 참조
     entries:
     - title: 'BROR: 버킷 읽기 전용 요청'
       url: "/audit/bror-bucket-read-only-request.html"
-    - title: "${post_edited_translations.segment}"
+    - title: 'CBRB: 오브젝트 수신 시작'
       url: "/audit/cbrb-object-receive-begin.html"
     - title: 'CBRE: 객체 수신 종료'
       url: "/audit/cbre-object-receive-end.html"
@@ -120,7 +120,7 @@ entries:
       url: "/audit/sadd-security-audit-disable.html"
     - title: 'SADE: 보안 감사 활성화'
       url: "/audit/sade-security-audit-enable.html"
-    - title: "${post_edited_translations.segment}"
+    - title: 'SCMT: 오브젝트 저장소 커밋'
       url: "/audit/scmt-object-store-commit.html"
     - title: 'SDEL: S3 DELETE'
       url: "/audit/sdel-s3-delete.html"

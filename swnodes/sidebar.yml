@@ -51,7 +51,7 @@ entries:
     entries:
     - title: 배포 환경(VMware)에 대한 정보를 수집합니다.
       url: "/swnodes/collecting-information-about-your-deployment-environment.html"
-    - title: "${post_edited_translations.segment}"
+    - title: 배포를 위한 노드 구성 파일 생성(Linux)
       url: "/swnodes/creating-node-configuration-files.html"
     - title: 그리드 노드가 기본 관리 노드를 찾는 방법
       url: "/swnodes/how-grid-nodes-discover-primary-admin-node.html"

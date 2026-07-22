@@ -23,4 +23,4 @@ StorageGRID 시스템은 객체의 메타데이터에 있는 위치 정보를 �
 
 *객체 손실 가능성* 경고가 발생하면 즉시 조사하여 손실의 근본 원인을 파악하고 해당 객체가 오프라인 상태이거나 현재 사용할 수 없는 스토리지 노드에 여전히 존재하는지 확인해야 합니다. link:../troubleshoot/investigating-potentially-lost-objects.html["잠재적으로 손실된 객체 조사"]을 참조하십시오. 객체 손실 경고는 예방 차원에서 잘못 발생할 수 있습니다.
 
-복사본이 없는 객체 데이터가 손실된 경우 복구 솔루션이 없습니다. 하지만 이미 손실된 객체가 새로 손실된 객체를 가리지 않도록 link:../troubleshoot/investigating-potentially-lost-objects.html#reset-lost-obj-count["${post_edited_translations.segment}"]해야 합니다.
+복사본이 없는 객체 데이터가 손실된 경우 복구 솔루션이 없습니다. 하지만 이미 손실된 객체가 새로 손실된 객체를 가리지 않도록 link:../troubleshoot/investigating-potentially-lost-objects.html#reset-lost-obj-count["분실 가능성이 있는 오브젝트 카운터를 재설정합니다."]해야 합니다.

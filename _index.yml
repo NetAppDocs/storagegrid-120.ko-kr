@@ -67,7 +67,7 @@ indexpage:
       url: https://docs.netapp.com/us-en/storagegrid-appliances/commonhardware/index.html
   - title: 추가 지침
     links:
-    - title: "${post_edited_translations.segment}"
+    - title: StorageGRID 솔루션 및 리소스
       url: https://docs.netapp.com/us-en/storagegrid-enable/index.html
     - title: StorageGRID 비디오 라이브러리
       url: https://www.youtube.com/playlist?list=PLdXI3bZJEw7nh2wGRA65iulXhtXwLiqrY

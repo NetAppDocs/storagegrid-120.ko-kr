@@ -160,11 +160,11 @@ NOTE: 일시적인 상황을 해결하기 위해 일관성 값을 다른 값으�
 
 
 [[use-arn-in-policy-statements]]
-== ${post_edited_translations.segment}
+== 정책 설명에 ARN 사용
 
 정책 설명에서 ARN은 Principal 요소와 Resource 요소에 사용됩니다.
 
-* ${post_edited_translations.segment}
+* S3 리소스 ARN을 지정하려면 다음 구문을 사용하십시오.
 +
 [listing]
 ----
@@ -185,7 +185,7 @@ arn:aws:iam::account_id:federated-group/group_name
 
 기타 고려 사항:
 
-* ${post_edited_translations.segment}
+* 별표(*)는 와일드카드로 사용하여 오브젝트 키 내에서 0개 이상의 문자와 일치시킬 수 있습니다.
 * 객체 키에 지정할 수 있는 국제 문자는 JSON UTF-8 또는 JSON \u 이스케이프 시퀀스를 사용하여 인코딩해야 합니다. 퍼센트 인코딩은 지원되지 않습니다.
 +
 https://www.ietf.org/rfc/rfc2141.txt["RFC 2141 URN 구문"^]

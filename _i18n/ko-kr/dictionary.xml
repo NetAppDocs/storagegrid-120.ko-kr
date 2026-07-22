@@ -18200,12 +18200,9 @@
   <block id="2a3648e5950ed9ebe49672bc92408739" category="admonition">일시적인 상황을 해결하기 위해 일관성 값을 다른 값으로 설정한 경우, 작업이 완료되면 버킷 수준 설정을 원래 값으로 되돌려야 합니다. 그렇지 않으면 향후 모든 버킷 요청에 수정된 설정이 적용됩니다.</block>
   <block id="950e3ba80cc9a40b80efef3e754346c2" category="section-title">세션 정책이란 무엇인가요?</block>
   <block id="114d3901e1ffcafcbcf8be83803b4155" category="paragraph">세션 정책은 사용자가 그룹을 수임할 때와 같이 특정 세션 동안 사용할 수 있는 권한을 일시적으로 제한하는 액세스 정책입니다. 세션 정책은 권한의 하위 집합만 허용할 수 있으며, 추가 권한을 부여할 수는 없습니다. 그룹 자체는 더 광범위한 권한을 가질 수 있습니다.</block>
-  <block id="5a6eb601930dd1cdf7cec00663e9cf30" category="section-title">${post_edited_translations.segment}</block>
   <block id="1ff6ca610e499080a1d617b0117c0faa" category="paragraph">정책 설명에서 ARN은 Principal 요소와 Resource 요소에 사용됩니다.</block>
-  <block id="33cc041c7751c0367a46702db2944922" category="list-text">${post_edited_translations.segment}</block>
   <block id="eacf3147dad034af211cc897ba0efca0" category="list-text">다음 구문을 사용하여 ID 리소스 ARN(사용자 및 그룹)을 지정합니다.</block>
   <block id="52283fdb18c51111cd0432df655f814f" category="paragraph">기타 고려 사항:</block>
-  <block id="5fd454cc381d6f990a6ce13f9769fbc3" category="list-text">${post_edited_translations.segment}</block>
   <block id="5a72d9b7ea89777340c90d9c28f406f7" category="list-text">객체 키에 지정할 수 있는 국제 문자는 JSON UTF-8 또는 JSON \u 이스케이프 시퀀스를 사용하여 인코딩해야 합니다. 퍼센트 인코딩은 지원되지 않습니다.</block>
   <block id="3fa2c2474e430f201e67031e9a102c0d" category="inline-link">RFC 2141 URN 구문</block>
   <block id="379b8ab3c3e0669a401e686c5991983f" category="paragraph"><block ref="379b8ab3c3e0669a401e686c5991983f" category="inline-link-rx"></block></block>
@@ -18614,35 +18611,23 @@
   <block id="a3951a1d0152b4aab6f367b5fe2a140d" category="list-text">TO_TIMESTAMP</block>
   <block id="1e49669918debd2d44deed750571c270" category="list-text">UTCNOW</block>
   <block id="58ff628f0f7f1af4701d82fb04c81ea2" category="section-title">문자열 함수</block>
-  <block id="fe6793f820ee329160747c28c2d2199c" category="list-text">${post_edited_translations.segment}</block>
-  <block id="a7c48ba367e019d004bfb0239b85f2b3" category="list-text">${post_edited_translations.segment}</block>
-  <block id="a07774c4ba1e6908ad5aed2b17a03db5" category="list-text">${post_edited_translations.segment}</block>
   <block id="a32049f307ffa78cf7b4586ac7d98e06" category="list-text">TRIM</block>
-  <block id="9e43f5291e6fcb2ad99c8e3f91acd179" category="list-text">${post_edited_translations.segment}</block>
   <block id="ace07bedd68fa1a5a95d6fed743673bc" category="summary">서버 측 암호화를 사용하면 저장된 객체 데이터를 보호할 수 있습니다. StorageGRID는 객체에 데이터를 기록할 때 데이터를 암호화하고, 객체에 접근할 때 데이터를 복호화합니다.</block>
   <block id="a251c04a2a8b458d1d417c0ddb763e7c" category="doc">StorageGRID에서 서버 측 암호화를 사용하는 방법</block>
-  <block id="8bf318ad4a97582f294facd4e0fe397e" category="paragraph">${post_edited_translations.segment}</block>
   <block id="f00fc86eb07ae28c44638fbb16406d5c" category="list-text">*SSE(StorageGRID에서 관리하는 키를 사용한 서버 측 암호화)*: S3 요청을 통해 객체를 저장하면 StorageGRID가 고유한 키로 객체를 암호화합니다. S3 요청을 통해 객체를 검색하면 StorageGRID가 저장된 키를 사용하여 객체를 복호화합니다.</block>
   <block id="84e6c9c38f2d9421d5ba946e14b433e9" category="list-text">*SSE-C(고객 제공 키를 사용한 서버 측 암호화)*: 객체를 저장하기 위해 S3 요청을 보낼 때 자체 암호화 키를 제공합니다. 객체를 검색할 때 요청의 일부로 동일한 암호화 키를 제공합니다. 두 암호화 키가 일치하면 객체가 복호화되고 객체 데이터가 반환됩니다.</block>
-  <block id="62c59ef2e3b5de99282c01988af52440" category="paragraph">${post_edited_translations.segment}</block>
   <block id="14a77fbe2a34973391a44b97ea893853" category="admonition">사용자가 제공하는 암호화 키는 절대 저장되지 않습니다. 암호화 키를 분실하면 해당 객체도 함께 분실하게 됩니다.</block>
-  <block id="d0839b9e2f6cfe92ab6d6d7a2674a9e6" category="section-title">${post_edited_translations.segment}</block>
-  <block id="fe61d480929799af5116611fceafdafc" category="paragraph">${post_edited_translations.segment}</block>
   <block id="496714810eec43882d9a0cda568b6571" category="paragraph">SSE 요청 헤더는 다음 객체 작업에서 지원됩니다.</block>
   <block id="921505bbf9850ded74a860f65abc77be" category="section-title">SSE-C 사용</block>
-  <block id="42864bda216a9bbc6c1c90c73955718d" category="paragraph">${post_edited_translations.segment}</block>
   <block id="74f1ae050471669d379e403809b287b1" category="paragraph"><block ref="1e6b17ccca0520676b1d18174d80d25a" prefix="" category="inline-code"></block></block>
   <block id="b6bee3824d0c20c167dd8a448274b61c" category="paragraph">암호화 알고리즘을 지정합니다. 헤더 값은 <block ref="91a6b83597d72bb96fe15edf9688bc2d" prefix=" " category="inline-code"></block>이어야 합니다.</block>
   <block id="c6e0a462d4e6baefaf426efba3da2320" category="paragraph"><block ref="e679d7c7d42a74d8e94837846151f54b" prefix="" category="inline-code"></block></block>
   <block id="f9e2e64a28e35aac5291ab778007e70c" category="paragraph">오브젝트를 암호화하거나 복호화하는 데 사용할 암호화 키를 지정합니다. 키 값은 base64로 인코딩된 256비트여야 합니다.</block>
   <block id="7e095699aec124336a464f9426e92b7b" category="paragraph"><block ref="d76c3e461d33c26767cd55575330f170" prefix="" category="inline-code"></block></block>
   <block id="63594ef181febf9318c4fc7e7c843da9" category="paragraph">RFC 1321에 따라 암호화 키가 오류 없이 전송되었는지 확인하는 데 사용되는 암호화 키의 MD5 다이제스트를 지정합니다. MD5 다이제스트 값은 base64로 인코딩된 128비트여야 합니다.</block>
-  <block id="25e24193d2ef85a88dcd7015f15fceb3" category="paragraph">${post_edited_translations.segment}</block>
-  <block id="e3d83b842d25070743601d1731782027" category="section-title">${post_edited_translations.segment}</block>
   <block id="d9b962a876bf09a561ca1fe524618e12" category="paragraph">SSE-C를 사용하기 전에 다음 사항을 고려하십시오.</block>
   <block id="7f35eb9e96fb4f345bfdf088b713927e" category="list-text">https를 사용해야 합니다.</block>
   <block id="23bc39e969674b7e51ef37b4f05f047e" category="admonition">StorageGRID는 SSE-C를 사용할 때 http를 통해 전송된 모든 요청을 거부합니다. 보안상 이유로, 실수로 http를 통해 전송한 모든 키는 유출된 것으로 간주해야 합니다. 해당 키를 폐기하고 적절히 교체하십시오.</block>
-  <block id="037d445a246dc6a532dae39bba904d11" category="list-text">${post_edited_translations.segment}</block>
   <block id="19a22727bef247850e2a620f17328b88" category="list-text">암호화 키와 오브젝트의 매핑을 관리해야 합니다. StorageGRID는 암호화 키를 저장하지 않습니다. 각 오브젝트에 대해 제공하는 암호화 키를 추적할 책임은 사용자에게 있습니다.</block>
   <block id="e717eb4bb4290be3e38705e9e4d8c340" category="list-text">버킷의 버전 관리가 활성화된 경우, 각 오브젝트 버전에는 자체 암호화 키가 있어야 합니다. 각 오브젝트 버전에 사용된 암호화 키를 추적할 책임은 사용자에게 있습니다.</block>
   <block id="9d0676e66e4bb76174083cf7f1699d31" category="list-text">암호화 키를 클라이언트 측에서 관리하므로 키 순환과 같은 추가적인 보안 조치도 클라이언트 측에서 관리해야 합니다.</block>
@@ -18657,8 +18642,6 @@
   <block id="995c8f79a8e07fbd8d519e45d03d6004" category="paragraph">향상되고 재구성된 BlueXP 기반을 바탕으로 구축된 NetApp Console은 온프레미스 및 클라우드 환경 전반에서 엔터프라이즈급으로 NetApp 스토리지 및 NetApp Data Services의 중앙 집중식 관리를 제공하여, 고도로 안전하고 규정을 준수하면서 실시간 인사이트, 더 빠른 워크플로 및 간소화된 관리를 제공합니다.</block>
   <block id="2ef9d641d45afe99b74ad6f9a9f797ad" category="inline-link-macro">NetApp Console 릴리스 노트</block>
   <block id="800c173937521899b70a4ab5d735d3d7" category="paragraph">변경 사항에 대한 자세한 내용은 <block ref="b78e17cf58c4e309929c8d6a69594c7d" category="inline-link-macro-rx"></block>을 참조하십시오.</block>
-  <block id="4f358682bbd405c1f8afe04ebda90829" category="summary">${post_edited_translations.segment}</block>
-  <block id="4acae57d3119f0b81d2bfd14c9585f13" category="doc">${post_edited_translations.segment}</block>
   <block id="7a4f669ff4b9f9df5860c2049386e61b" category="paragraph"><block ref="f382e11c205630073ea43ce3c4862094" category="inline-link-rx"></block>로 이동하여 StorageGRID 환경에서 애플리케이션을 테스트하고 활성화하는 방법을 알아보십시오.</block>
   <block id="0c3645a1fed90087562aaf1a6873003b" category="summary">Swift API 지원은 수명이 종료되었으며 향후 릴리스에서 제거될 예정입니다.</block>
   <block id="29bebc74b45c41c41cdee6a2b8610d5e" category="doc">StorageGRID의 Swift REST API 지원</block>
@@ -18666,8 +18649,6 @@
   <block id="c1222c6fee989c92c3e088d6b55a6e1b" category="admonition">Swift 관련 세부 정보는 이 버전의 문서 사이트에서 삭제되었습니다. 을 참조하십시오<block ref="21cf5363116bf856bcf83fe29eed0239" category="inline-link-rx"></block>.</block>
   <block id="5ff7a73be1e0ed97ec4be973669f85da" category="summary">StorageGRID를 설치할 때 하나 이상의 사이트를 생성해야 합니다. 추가 사이트를 생성하면 StorageGRID 시스템의 안정성과 스토리지 용량을 향상시킬 수 있습니다.</block>
   <block id="4befd9ae231b9bbac3cd60de89ce3315" category="doc">StorageGRID에 사이트 추가</block>
-  <block id="f9749857b99f9d96dd27eb669ac6b880" category="list-text">${post_edited_translations.segment}</block>
-  <block id="970e25014a85a62f70b28759ed5eb95b" category="list-text">${post_edited_translations.segment}</block>
   <block id="4b116819515b8ede322db9249d2c0acc" category="paragraph">그리드 토폴로지에 필요한 만큼 추가 사이트를 추가하십시오. 최대 16개의 사이트를 추가할 수 있습니다.</block>
   <block id="137110384a36d8791ecfd822e2cec069" category="inline-image-macro">이 이미지는 주변 텍스트로 설명됩니다.</block>
   <block id="261a1a52ca1ac5e0c11fc6f1a8faed93" category="paragraph"><block ref="261a1a52ca1ac5e0c11fc6f1a8faed93" category="inline-image-macro-rx" type="image"></block></block>
@@ -18677,10 +18658,8 @@
   <block id="1d74e2f5529f9a30877dca1f2b3743b9" category="paragraph">모든 가상 및 StorageGRID 어플라이언스 그리드 노드를 배포했습니다.</block>
   <block id="25f24b7146419854c744ea02cecb80bd" category="admonition">일부 노드를 지금 설치하고 나머지 노드를 나중에 설치하는 것보다 모든 노드를 한 번에 단일 설치하는 것이 더 효율적입니다.</block>
   <block id="6f4cc156e1010169831a539fa6eb2c5c" category="list-text">대기 중인 노드 목록을 검토하고 배포한 모든 그리드 노드가 표시되는지 확인하십시오.</block>
-  <block id="91c6994be17ffcfaf259d4034ace875f" category="admonition">${post_edited_translations.segment}</block>
   <block id="7c951940460cb5a69814008e4999fb1e" category="list-text">승인하려는 대기 중인 노드 옆에 있는 라디오 버튼을 선택합니다.</block>
   <block id="78988a6223ffa5a4ea8d7f708f2dca57" category="paragraph"><block ref="78988a6223ffa5a4ea8d7f708f2dca57" category="inline-image-macro-rx" type="image"></block></block>
-  <block id="4a787029148683e3f2493463b8721eca" category="list-text">${post_edited_translations.segment}</block>
   <block id="dbac5a062db2997159ccda7bce6ea839" category="list-text">일반 설정에서 필요에 따라 다음 속성에 대한 설정을 수정하십시오.</block>
   <block id="1fea4f7890bfc9156dbd4a5753422097" category="list-text">*사이트*: 이 그리드 노드의 사이트 시스템 이름입니다.</block>
   <block id="9c4fd9ea89c2b2915de7a5a6d0c2e921" category="list-text">*Name*: 노드의 시스템 이름입니다. 이름은 노드를 구성할 때 지정한 이름으로 기본 설정됩니다.</block>
@@ -18695,12 +18674,9 @@
   <block id="fce0a9c633355b798df4ebe4412110c7" category="list-text">*게이트웨이*: 그리드 네트워크 게이트웨이. 예: 192.168.0.1</block>
   <block id="9c58c0b922e3ba55d5dcf610cb5305d6" category="paragraph">그리드 서브넷이 여러 개인 경우 게이트웨이가 필요합니다.</block>
   <block id="330ce39044c05e713a63ef518437d808" category="admonition">그리드 네트워크 구성에 대해 DHCP를 선택한 경우 여기서 값을 변경하면 새 값이 노드에 정적 주소로 구성됩니다. 구성된 IP 주소가 DHCP 주소 풀에 포함되어 있지 않은지 확인해야 합니다.</block>
-  <block id="d1b8f8ac0b3119eeb6ea110a4db884e9" category="list-text">${post_edited_translations.segment}</block>
   <block id="09dfce237e2714e0327d9e27891a8445" category="paragraph">이 인터페이스에서 나가는 경로의 대상 서브넷을 *서브넷(CIDR)* 텍스트 상자에 입력합니다. Admin 서브넷이 여러 개 있는 경우 Admin 게이트웨이가 필요합니다.</block>
   <block id="23f845e2af83d27b3852ed673c3cf212" category="admonition">관리 네트워크 구성에 DHCP를 선택한 경우 여기서 값을 변경하면 새 값이 노드에 정적 주소로 구성됩니다. 구성된 IP 주소가 DHCP 주소 풀에 속하지 않는지 반드시 확인해야 합니다.</block>
   <block id="f62dcbbf5609ca7651fe5304b04d0ca4" category="paragraph">*어플라이언스:* StorageGRID 어플라이언스의 경우, StorageGRID Appliance Installer를 사용한 초기 설치 중에 Admin Network가 구성되지 않았다면 이 Grid Manager 대화 상자에서 구성할 수 없습니다. 대신 다음 단계를 수행해야 합니다.</block>
-  <block id="26d3cd377b1dae83774d756f08cac070" category="list-text">${post_edited_translations.segment}</block>
-  <block id="54345591a2a9c83a0c2b8dce80187304" category="paragraph">${post_edited_translations.segment}</block>
   <block id="ee95225e58e65a8fc732e9a8c670fc27" category="list-text">*네트워킹 구성* &gt; *링크 구성*을 선택하고 해당 네트워크를 활성화하십시오.</block>
   <block id="5f86308a46b3aab7600faa933c77cab0" category="list-text">*네트워킹 구성* &gt; *IP 구성*을 선택하고 활성화된 네트워크를 구성하십시오.</block>
   <block id="fd2992d9d69b8193c2284e0d09217bce" category="list-text">홈 페이지로 돌아가서 *설치 시작*을 클릭합니다.</block>
@@ -19566,26 +19542,21 @@
   <block id="24ae7aa7b1b555ff49a8bd05a2c589be" category="section-title">NetApp ONTAP 스토리지를 사용하는 호스트에 대한 요구 사항</block>
   <block id="2c7f3f11d2047514e2cc0fe3fb72c8b9" category="section-title">필요한 호스트 수</block>
   <block id="0286674551d5a015e6438bf06449b185" category="paragraph">각 StorageGRID 사이트에는 최소 3개의 스토리지 노드가 필요합니다.</block>
-  <block id="b0c4cff02578bc18154c8be8dc452f1e" category="paragraph">${post_edited_translations.segment}</block>
   <block id="82346307c9a337d439e4781eecfd79a7" category="inline-link-macro">그리드 노드 복구</block>
   <block id="411d3cbf507d10b02a7c733c3067f624" category="admonition">디스크 스냅샷은 그리드 노드를 복원하는 데 사용할 수 없습니다. 대신 <block ref="26d7278cacfbaa36c5047c1c803a7f2f" category="inline-link-macro-rx"></block> 각 노드 유형에 대한 절차를 참조하십시오.</block>
   <block id="91b8aab828f4082f84ecbe555e0db306" category="section-title">노드당 스토리지 볼륨 수</block>
   <block id="1c19b7c52c8b9079144837a0b58a547e" category="paragraph">다음 표는 각 호스트에 필요한 스토리지 볼륨(LUN)의 수와 각 LUN에 필요한 최소 크기를 보여줍니다. 이는 해당 호스트에 배포될 노드를 기준으로 합니다.</block>
   <block id="68462e996438bc5809b9bd3ca1d05c42" category="paragraph">테스트된 최대 LUN 크기는 39TB입니다.</block>
   <block id="6fc549150965e90e2f130b1e6d5f715e" category="admonition">이 수치는 전체 그리드가 아닌 각 호스트에 대한 수치입니다.</block>
-  <block id="553ce76e41b15044745c302f9ec38760" category="cell">${post_edited_translations.segment}</block>
-  <block id="ebec00d780c203d65a562e9b286cc908" category="cell">${post_edited_translations.segment}</block>
   <block id="0af38a14209cc9bc1b292891a3e005da" category="cell">LUN 개수</block>
   <block id="0a4b56efbcf31c1221ca23c506a6e429" category="cell">최소 크기/LUN</block>
   <block id="cb84f733417d20f74decc72ef980c9a5" category="paragraph">컨테이너 엔진 스토리지 풀</block>
   <block id="78bd5fdc1b744afe0c5437fed4f643d3" category="paragraph">컨테이너 풀</block>
-  <block id="26234ea46aa9bb1d4c4a2f6a21477d90" category="paragraph">${post_edited_translations.segment}</block>
   <block id="e0e56bc55f45043720ce267d66488c87" category="paragraph"><block ref="37e24b696a51b5760142fb37b5fb713f" prefix="" category="inline-code"></block> 볼륨</block>
   <block id="c692525651c26ba6fafc2c1b97a07de1" category="paragraph">시스템 데이터</block>
   <block id="af3144c84ea0b44d0b773c3fa4c6cc3d" category="paragraph">이 호스트의 각 노드마다 1개씩</block>
   <block id="dcfebc6fbca2c5316f55c914e6593d2d" category="paragraph">100 GB</block>
   <block id="0df51dc869c05895b3417062b8239a22" category="paragraph">객체 데이터</block>
-  <block id="7d3a49cf894d799795ce950c6315ec33" category="paragraph">${post_edited_translations.segment}</block>
   <block id="016910d22530e743a036f7165289b4f1" category="paragraph">*참고:* Linux 소프트웨어 기반 스토리지 노드는 1~48개의 스토리지 볼륨을 가질 수 있습니다. VMware 소프트웨어 기반 스토리지 노드는 1~16개의 스토리지 볼륨을 가질 수 있습니다. 최소 3개의 스토리지 볼륨을 권장합니다.</block>
   <block id="576a4895a58370e6a7a7b82d3cce20bd" category="paragraph">12 TB (최소 4 TB/LUN)</block>
   <block id="23db49193604131ae89ef0d00fde3211" category="paragraph">최대 테스트 LUN 크기: 39TB.</block>
@@ -19609,8 +19580,6 @@
   <block id="90bad5b47750f569158d80f2310e5769" category="paragraph">동일한 호스트 또는 가상 머신에 스토리지 노드, 관리 노드, 게이트웨이 노드 이렇게 세 개의 노드를 배포할 계획이라고 가정해 보겠습니다. 호스트에는 최소 9개의 스토리지 볼륨을 제공해야 합니다. 노드 컨테이너에는 최소 300GB의 성능 계층 스토리지가, 시스템 데이터 및 트랜잭션 로그에는 700GB의 성능 계층 스토리지가, 객체 데이터에는 12TB의 용량 계층 스토리지가 필요합니다.</block>
   <block id="6d31bdcaf36b2eb8790a827aabc95cba" category="open-title">Linux 호스트 예시</block>
   <block id="396a637853d3500fa3904bdb5b2155a3" category="cell">LUN 크기</block>
-  <block id="589e7c1e974044ee2fe5ab6ebeab2ef8" category="paragraph">${post_edited_translations.segment}</block>
-  <block id="cb006c0fe8fe039a9d9441c441fdaacf" category="paragraph">${post_edited_translations.segment}</block>
   <block id="eb4d9d672d3385c4f440bde6b95eeb77" category="paragraph">*총*</block>
   <block id="fba0ab279264d3c9ca703266793b3da7" category="paragraph">*9*</block>
   <block id="1f11313abbd1ddd6eac432557b57842d" category="paragraph">*컨테이너 풀:* 300 GB</block>
@@ -19621,7 +19590,6 @@
   <block id="2e8f1bcd8bd7779da853ec4d61ebdb0f" category="paragraph">*8*</block>
   <block id="03b110410d7dff64d1359685aec1f422" category="section-title">스토리지 노드에 대한 특정 스토리지 요구 사항</block>
   <block id="4606bcef2d22fb753212eb1ccb0335f9" category="paragraph">Linux와 VMware는 스토리지 노드에 대한 스토리지 요구 사항이 다릅니다.</block>
-  <block id="ffcebbd41f4b2a93c29a0739039a2ed9" category="list-text">${post_edited_translations.segment}</block>
   <block id="a7b57bd61866b94f4620cf004e44c103" category="list-text">VMware 소프트웨어 기반 스토리지 노드는 1개에서 16개까지의 스토리지 볼륨을 가질 수 있습니다.</block>
   <block id="24449fac2f320f97a4b94dd019e21a2a" category="list-text">3개 이상의 스토리지 볼륨을 권장합니다.</block>
   <block id="802f7e2e2931341855944492175ed074" category="list-text">각 스토리지 볼륨은 4TB 이상이어야 합니다.</block>
@@ -19630,9 +19598,6 @@
   <block id="412facad8cbb1cfae91f321a836cefa4" category="paragraph">이중화를 제공하고 객체 메타데이터를 손실로부터 보호하기 위해 StorageGRID는 시스템 내 모든 객체의 메타데이터 사본 3개를 각 사이트에 저장합니다. 이 3개의 객체 메타데이터 사본은 각 사이트의 모든 스토리지 노드에 고르게 분산됩니다.</block>
   <block id="dda39577d588a2228ae04a1a5837c660" category="paragraph">메타데이터 전용 스토리지 노드를 사용하여 그리드를 설치할 경우, 그리드에는 객체 스토리지를 위한 최소 개수의 노드도 포함되어야 합니다. 메타데이터 전용 스토리지 노드에 대한 자세한 내용은 <block ref="8e49185a846f0d976af4a2b64adfc64f" category="inline-link-macro-rx"></block>을 참조하십시오.</block>
   <block id="2ae0dc0febcd2bfc595c72802717ea3d" category="list-text">단일 사이트 그리드의 경우 객체 및 메타데이터에 대해 최소 두 개의 스토리지 노드가 구성됩니다.</block>
-  <block id="795abd8527d2016d28484dbc5e818ccd" category="list-text">${post_edited_translations.segment}</block>
-  <block id="ab3bf05bbef49b3cdf87640599f3327b" category="paragraph">${post_edited_translations.segment}</block>
-  <block id="fa0f2bd6681fde47bfcec08cdb1b5373" category="list-text">${post_edited_translations.segment}</block>
   <block id="6ecb22891c20de91dab6f75edfd3109c" category="admonition">스토리지 노드에 스토리지 볼륨을 하나만 사용하고 해당 볼륨에 4TB 이하의 용량을 할당하는 경우, 스토리지 노드는 시작 시 스토리지 읽기 전용 상태로 전환되어 객체 메타데이터만 저장할 수 있습니다.</block>
   <block id="806b15ebd3fdff12b8bcd04c95f99933" category="admonition">볼륨 0(비프로덕션 용도 전용)에 500GB 미만의 용량을 할당하면 스토리지 볼륨 용량의 10%가 메타데이터용으로 예약됩니다.</block>
   <block id="c3751c77a99b3b630f9f202d73a83cd8" category="list-text">새 시스템(StorageGRID 11.6 이상)을 설치하고 각 스토리지 노드에 128GB 이상의 RAM이 있는 경우, 볼륨 0에 8TB 이상을 할당하십시오. 볼륨 0에 더 큰 값을 사용하면 각 스토리지 노드의 메타데이터에 허용되는 공간을 늘릴 수 있습니다.</block>
@@ -19646,16 +19611,11 @@
   <block id="3a2e6b4f28f239a9a62253137c1a68a9" category="paragraph">각 노드를 실행 중인 컨테이너에서 다음 설치 로그 파일을 확인할 수 있습니다.</block>
   <block id="8de6f918588579593495e67d0731144c" category="list-text"><block ref="6ea21bdefa8f2be090372acf6e0779b4" prefix="" category="inline-code"></block> (모든 그리드 노드에서 발견됨)</block>
   <block id="23f5e4f5b14da9ca71016a05239b311b" category="list-text"><block ref="ca789ff2af96f49218d0e46d6062439f" prefix="" category="inline-code"></block> (기본 Admin Node에서 찾을 수 있음)</block>
-  <block id="3a87772b372d3aab898a45a623113d18" category="paragraph">${post_edited_translations.segment}</block>
   <block id="c32795a960cb34839e8a1bbf59cbf874" category="list-text"><block ref="656bb59d825cfc9e91a0bdf8726c40c1" prefix="" category="inline-code"></block></block>
   <block id="e73c6483154fb0e84e67e8012b7d04bc" category="paragraph">로그 파일에 액세스하는 방법을 알아보려면 <block ref="41258e888225b1058abb277314f87227" category="inline-link-macro-rx"></block>을(를) 참조하십시오.</block>
   <block id="197243930904366a9ecb906f2145e115" category="paragraph">다음은 기술 지원에서 문제를 해결하는 데 필요할 수 있는 주요 설치 로그 파일입니다.</block>
-  <block id="c4a6cb3032dad3689133693bb07cecf9" category="paragraph">${post_edited_translations.segment}</block>
   <block id="130791f41d07bf654c30e21790591961" category="paragraph">OVF 파일에는 각 그리드 노드가 효율적으로 작동하는 데 필요한 충분한 RAM과 CPU를 확보하기 위한 리소스 예약이 포함되어 있습니다. 이러한 OVF 파일을 VMware에 배포하여 가상 머신을 생성할 때, 미리 정의된 리소스 수만큼 사용 가능한 리소스가 없으면 가상 머신이 시작되지 않습니다.</block>
-  <block id="15448e788bf843024eb3bee5c3ec87de" category="paragraph">${post_edited_translations.segment}</block>
   <block id="5b065093fd12e4a8aeedf5d381c3881f" category="list-text">VMware vSphere Hypervisor 클라이언트 트리에서 시작되지 않은 가상 머신을 선택합니다.</block>
-  <block id="39eeb4682c7a76aee1a3995961e8b1fd" category="list-text">${post_edited_translations.segment}</block>
-  <block id="ea2447f11604cf1132aa31ea739556aa" category="list-text">${post_edited_translations.segment}</block>
   <block id="a5ff61942e5194a4a92aaa108e679813" category="list-text">가상 머신에 할당된 리소스를 조정합니다.</block>
   <block id="57e9bb3583c26454f43acae8a107e996" category="list-text">*CPU*를 선택한 다음 예약 슬라이더를 사용하여 이 가상 머신에 예약된 MHz를 조정하십시오.</block>
   <block id="3f900451956fbc0fb29a455e62e23672" category="list-text">*메모리*를 선택한 다음 예약 슬라이더를 사용하여 이 가상 머신에 예약된 MB를 조정하십시오.</block>
@@ -19988,7 +19948,6 @@
   <block id="850a9600f7f530f132d8ae35ecdd2dff" category="paragraph">랜섬웨어 완화</block>
   <block id="1578fc7c730e5b6ff8388b41750ed1e3" category="paragraph">이 예시 정책은 해당 테넌트의 모든 버킷에 적용됩니다. 이 그룹의 사용자는 일반적인 작업을 수행할 수 있지만, 객체 버전 관리가 활성화된 버킷에서 객체를 영구적으로 삭제할 수는 없습니다.</block>
   <block id="fd80b7d6f01c24e846b858a5ae206504" category="paragraph">*모든 버킷 관리* 권한이 있는 Tenant Manager 사용자는 이 그룹 정책을 재정의할 수 있습니다. 모든 버킷 관리 권한은 신뢰할 수 있는 사용자에게만 부여하고, 가능한 경우 다단계 인증(MFA)을 사용하십시오.</block>
-  <block id="2e4613f7392a95f40684ef91f4dff098" category="paragraph">${post_edited_translations.segment}</block>
   <block id="3799d11bc4e7f2efbba23ceef5188291" category="list-text">*사용자 지정*을 선택한 경우 그룹 정책을 입력합니다. 각 그룹 정책의 크기 제한은 5,120바이트입니다. 유효한 JSON 형식의 문자열을 입력해야 합니다.</block>
   <block id="bee0194a313bca2091bbbed42e17a71d" category="paragraph">언어 구문 및 예제를 포함한 그룹 정책에 대한 자세한 내용은 <block ref="ca88fe6b74b563d13fb6fb33eeb803c5" category="inline-link-macro-rx"></block>을 참조하십시오.</block>
   <block id="666d1d2de3912a246e52ff305293b78c" category="paragraph">사용자를 추가하지 않고 그룹을 저장할 수도 있고, 선택적으로 이미 존재하는 로컬 사용자를 추가할 수도 있습니다.</block>
@@ -19999,7 +19958,6 @@
   <block id="2483fdaa9dc223efd73ca8a40cf4df58" category="doc">StorageGRID 플랫폼 서비스 엔드포인트를 생성합니다.</block>
   <block id="a9633ddb98ed1c32c1be43eda708da94" category="inline-link-macro">엔드포인트 또는 루트 액세스 권한 관리</block>
   <block id="92f37df23c4c4e9afc003f6792c4bb53" category="list-text">귀하는 <block ref="4c92cefda4ff1cafede3368e82016f7e" category="inline-link-macro-rx"></block>이(가) 있는 사용자 그룹에 속해 있습니다.</block>
-  <block id="a35ca2d883a26c1d83440dcd59d855ec" category="list-text">${post_edited_translations.segment}</block>
   <block id="194b2f97022920509bacb018d6fa86b5" category="list-text">CloudMirror 복제: S3 버킷</block>
   <block id="2a5f06645f6730522ca5aac5902f5cfb" category="list-text">이벤트 알림: Amazon Simple Notification Service(Amazon SNS) 토픽, Kafka 토픽 또는 웹훅 엔드포인트</block>
   <block id="70e4e2fbc2ead9499f9e69f1612f958b" category="list-text">검색 알림: 타겟 클러스터가 인덱스를 자동으로 생성하도록 구성되어 있지 않은 경우 Elasticsearch 인덱스에 대한 알림이 표시됩니다.</block>
@@ -20016,21 +19974,15 @@
   <block id="88bc918552fe723961c6cc5eaa25d428" category="list-text">기본 HTTP: 사용자 이름과 비밀번호</block>
   <block id="346a5b79b05ad450071759cf177ed2a6" category="open-title">CloudMirror 복제 엔드포인트</block>
   <block id="de5aafa97e5221ed2d1f2a7f22a65926" category="paragraph">CloudMirror 복제 엔드포인트의 경우 다음 자격 증명을 사용할 수 있습니다.</block>
-  <block id="5f318e3f912769cfef1ac0d143e915ba" category="list-text">${post_edited_translations.segment}</block>
   <block id="8e15698d6db873438a97c0e1076840db" category="open-title">Amazon SNS 엔드포인트</block>
   <block id="2d0c760db0609cc347465470bd6864c3" category="paragraph">Amazon SNS 엔드포인트의 경우 다음 자격 증명을 사용할 수 있습니다.</block>
   <block id="1afa964a74781c4ada7f149d5794aab0" category="open-title">Kafka 엔드포인트</block>
-  <block id="2291502121a451acf21f13fceb58a2bb" category="paragraph">${post_edited_translations.segment}</block>
   <block id="6b2d14fc51750485206bd85e05af736f" category="list-text">SASL/PLAIN: 사용자 이름 및 비밀번호</block>
   <block id="2b7d7f5c421055861d038e38b08935fd" category="list-text">SASL/SCRAM-SHA-256: 사용자 이름 및 비밀번호</block>
-  <block id="ba6220efd7998f014b1b0cc067a07cae" category="list-text">${post_edited_translations.segment}</block>
   <block id="d7d12c6b10a8801754ffa155307d9fd3" category="list-text">보안 인증서(인증서 확인이 필요한 경우)</block>
   <block id="15644c3df6a7ca42b61b7e8df4fd4dee" category="list-text">Elasticsearch 보안 기능이 활성화된 경우 연결 테스트를 위한 클러스터 모니터링 권한과 문서 업데이트를 위한 쓰기 인덱스 권한 또는 인덱스 및 인덱스 삭제 권한 모두가 필요합니다.</block>
   <block id="f2d0bf06316d774f244138768807f775" category="list-text">*STORAGE (S3)* &gt; *Platform services endpoints*를 선택합니다. Platform services endpoints 페이지가 나타납니다.</block>
   <block id="2190bf185ee50a6f59070c507e3125d0" category="list-text">엔드포인트와 그 용도를 간략하게 설명하는 표시 이름을 입력하십시오.</block>
-  <block id="3a211cfae441c579685eec621f0aafbc" category="paragraph">${post_edited_translations.segment}</block>
-  <block id="1a0780ab75598e4a8b6a8c97077cb5c3" category="list-text">${post_edited_translations.segment}</block>
-  <block id="ed55c806c81e1e402cf834c707df2f2b" category="paragraph">${post_edited_translations.segment}</block>
   <block id="f537b6b4c1fa09b63015c1f5ae2b3a68" category="paragraph">포트를 지정하지 않으면 다음 기본 포트가 사용됩니다.</block>
   <block id="413585d9303b291359b17a0b2415abf3" category="list-text">HTTPS URI의 경우 포트 443, HTTP URI의 경우 포트 80(대부분의 엔드포인트)</block>
   <block id="7e21aaa39234af273ac93afeb07291be" category="list-text">HTTPS 및 HTTP URI용 포트 9092 (Kafka 엔드포인트에만 해당)</block>
@@ -20046,28 +19998,20 @@
   <block id="c1f9b11c9bce9b90353d2c808810853a" category="admonition">웹훅 엔드포인트에 대한 인증을 사용하려면 <block ref="1701f97a09583627b2966464e8528cbc" category="inline-xref-macro-rx"></block>에서 mTLS(상호 전송 계층 보안)를 구성하십시오.</block>
   <block id="8bdc926a3688849f951a4bb6e969ecd0" category="paragraph">검색 통합 엔드포인트에 대한 자격 증명을 입력하거나 업로드하십시오.</block>
   <block id="ab5abe0cf9e4606368aa9d659fdfb39d" category="paragraph">제공하는 자격 증명에는 대상 리소스에 대한 쓰기 권한이 있어야 합니다.</block>
-  <block id="188c9bad27f84e6fa6749495bf816b7c" category="cell">${post_edited_translations.segment}</block>
-  <block id="2daf1cb573c2c61422faf64610cf9402" category="cell">${post_edited_translations.segment}</block>
   <block id="77e7146dca221b86d9bce73b77647194" category="paragraph">대상에 대한 익명 액세스를 제공합니다. 보안이 비활성화된 엔드포인트에만 작동합니다.</block>
   <block id="fab607475a9c75e783e804b4a78b4da8" category="paragraph">인증이 필요하지 않습니다.</block>
   <block id="2e3a68ed5a089edce456e8a3453a470d" category="paragraph">액세스 키</block>
   <block id="0a645835adb39dd97f78f6da84a072b8" category="paragraph">대상과의 연결을 인증하기 위해 AWS 스타일 자격 증명을 사용합니다.</block>
   <block id="d407ce3c6418b602c5e62d17e75153e2" category="list-text">액세스 키 ID</block>
-  <block id="864021d1cb190319b62722e58e59a8bf" category="list-text">${post_edited_translations.segment}</block>
   <block id="4d23761ac41ef6c91177e699c556e995" category="paragraph">기본 HTTP</block>
-  <block id="886e1f6bb18d64d485b417253d120b1f" category="paragraph">${post_edited_translations.segment}</block>
   <block id="6e08f21ffb1ce8be46f2584b87cdf0dd" category="paragraph">CloudMirror 복제 엔드포인트에 대한 자격 증명을 입력하거나 업로드하세요.</block>
-  <block id="f8899d8393deb2622a5d1168c73cbfe7" category="paragraph">${post_edited_translations.segment}</block>
   <block id="f3aa5563d089741b77778e28d16b49f0" category="paragraph">대상과의 연결을 인증하기 위해 인증서와 키를 사용합니다.</block>
   <block id="8c143d4292ba7878efe65c1c1275413e" category="list-text">임시 자격 증명 URL</block>
-  <block id="9590ba32e1ab584e072ce2c2e4bde722" category="list-text">${post_edited_translations.segment}</block>
   <block id="08bd3ea3857a387846bd1d7de8859407" category="list-text">클라이언트 인증서(PEM 파일 업로드)</block>
   <block id="75fcbd33387f1e2bf786181077c6ac7b" category="list-text">클라이언트 개인 키(PEM 파일 업로드, OpenSSL 암호화 형식 또는 암호화되지 않은 개인 키 형식)</block>
   <block id="5e387077b4185d619348f395bee19cd8" category="list-text">클라이언트 개인 키 암호(선택 사항)</block>
   <block id="2e19a8640ae07ae454243e20399f8a72" category="paragraph">Amazon SNS 엔드포인트에 대한 자격 증명을 입력하거나 업로드하십시오.</block>
   <block id="cafb08c180e05e9e066dadda64ffffef" category="paragraph">Kafka 엔드포인트에 대한 자격 증명을 입력하거나 업로드합니다.</block>
-  <block id="57b40f4823494c9760e4b52e012fdaa7" category="paragraph">${post_edited_translations.segment}</block>
-  <block id="bfdcc87be421824ef4e46bd55d1c3b9f" category="paragraph">${post_edited_translations.segment}</block>
   <block id="2bf87c36f55d8237508483bb6e797b9a" category="paragraph">챌린지-응답 프로토콜과 SHA-512 해싱을 사용하는 사용자 이름과 암호를 사용하여 대상에 대한 연결을 인증합니다.</block>
   <block id="e33999c8606c58eedcdd25c0e191ca7a" category="paragraph">사용자 이름과 비밀번호가 Kafka 클러스터에서 얻은 위임 토큰에서 파생된 경우 *위임된 토큰 인증 사용*을 선택하십시오.</block>
   <block id="5a7e7ced921ef3c8081e435e84abf263" category="list-text">[[verify-certs]] *인증서 확인* 라디오 버튼을 선택하여 엔드포인트에 대한 TLS 연결을 확인하는 방법을 선택하십시오.</block>
@@ -20078,12 +20022,10 @@
   <block id="56f0a1ec22e1e5c7cdeb757dfb772de0" category="paragraph">인증서 확인 기능이 비활성화되었습니다. 이 옵션은 안전하지 않습니다.</block>
   <block id="ace8a2ae9f2e438dc5f73af1a48d254c" category="paragraph">사용자 지정 CA 인증서는 엔드포인트에 연결할 때 서버의 신원을 확인하는 데 사용됩니다.</block>
   <block id="fa390c21f61ab4c43e8baeb591403513" category="paragraph">운영 체제 CA 인증서 사용</block>
-  <block id="322732c6ced0ff86e60223b96ea7caa8" category="paragraph">${post_edited_translations.segment}</block>
   <block id="d8ee6e92fe1c5ba5c9a50cf4c2b063ee" category="open-title">웹훅 엔드포인트만 해당</block>
   <block id="3316781604b681288617703bb15a77fa" category="paragraph">웹훅 엔드포인트에 대한 TLS 연결을 확인하십시오.</block>
   <block id="56c0813690e61759920837ea9162b8eb" category="paragraph">mTLS</block>
   <block id="e06daaab7f12b88665fb771675837a25" category="paragraph">엔드포인트 리소스에 대한 상호 TLS 연결에 사용되는 클라이언트 및 서버 인증서를 검증합니다.</block>
-  <block id="c49be126ca0ab99ca3fdbbdeca07fc03" category="paragraph">${post_edited_translations.segment}</block>
   <block id="2687f17fe6622076559dfe8e01264bd0" category="paragraph">서버 인증서를 확인하지 않음</block>
   <block id="4080bba10f2ef041eb07e87d1f12e378" category="paragraph">서버 인증서 검증을 비활성화합니다. 즉, 서버의 신원이 확인되지 않습니다. 이 옵션은 보안에 취약합니다.</block>
   <block id="8bd6d2ce48f2223aae12462964eb7b88" category="paragraph">클라이언트 인증서는 엔드포인트에 연결할 때 클라이언트의 신원을 확인하는 데 사용됩니다.</block>
@@ -20585,7 +20527,6 @@
   <block id="756b6cf1c19aed34083b131617777944" category="paragraph">*새 쓰기 후 읽기* 일관성이 클라이언트 애플리케이션의 요구 사항을 충족하지 못하는 경우, 버킷 일관성을 설정하거나 <block ref="c4f7d1edd5053430560abe3ae9873f7d" prefix=" " category="inline-code"></block> 헤더를 사용하여 일관성을 변경할 수 있습니다. <block ref="c4f7d1edd5053430560abe3ae9873f7d" prefix=" " category="inline-code"></block> 헤더를 사용하면 버킷 일관성 설정이 재정의됩니다.</block>
   <block id="5b076bfde57ebfbc5e18ff2898188965" category="admonition">버킷의 일관성을 변경하면 변경 이후에 수집된 객체만 수정된 설정을 충족하는 것으로 보장됩니다.</block>
   <block id="f3c69db9350a3f9d9cf7f8b6095e8e42" category="list-text">*버킷 옵션* 탭에서 ** 아코디언을 선택합니다.</block>
-  <block id="00e2d9115e4d41a5bdeca4f805111cae" category="list-text">${post_edited_translations.segment}</block>
   <block id="63d386b6989a2ad3e62122a4ad21c0a9" category="list-text">*모두*: 최고 수준의 일관성을 제공합니다. 모든 노드가 데이터를 즉시 수신하며, 그렇지 않을 경우 요청이 실패합니다.</block>
   <block id="23cf7178bab8a1e4584c67dbdc4d19df" category="list-text">*Strong-global*: 모든 사이트에서 모든 클라이언트 요청에 대해 쓰기 후 읽기 일관성을 보장합니다.</block>
   <block id="9b2e1b371e348127ef43740bbc2f852d" category="list-text">*Strong-site*: 사이트 내 모든 클라이언트 요청에 대해 쓰기 후 읽기 일관성을 보장합니다.</block>
@@ -20593,7 +20534,6 @@
   <block id="0045a41a631fe93199786df6f2ac0a69" category="section-title">버킷 설정을 변경하면 어떻게 되나요?</block>
   <block id="2a3a8c9fbe737e70dc98fda4ec8482da" category="paragraph">버킷에는 버킷 및 버킷 내 객체의 동작에 영향을 미치는 여러 설정이 있습니다.</block>
   <block id="ca7dab7defa168adf4b3b494b20bc504" category="paragraph">다음 버킷 설정은 기본적으로 *강력한* 일관성을 사용합니다. 사이트 내에서 두 개 이상의 스토리지 노드를 사용할 수 없거나 사이트를 사용할 수 없는 경우 이러한 설정을 변경해도 적용되지 않을 수 있습니다.</block>
-  <block id="00df0bf95754971fb6e908e21bd757eb" category="inline-link-macro">${post_edited_translations.segment}</block>
   <block id="286d15bd2a6839773771bb68d8eae876" category="list-text"><block ref="286d15bd2a6839773771bb68d8eae876" category="inline-link-macro-rx"></block></block>
   <block id="1a0f61646eb2c8c44443fbf56d0f67eb" category="inline-link-macro">최종 액세스 시간</block>
   <block id="a2623b67ac206b655b5811d697a651d9" category="list-text"><block ref="a2623b67ac206b655b5811d697a651d9" category="inline-link-macro-rx"></block></block>
@@ -20619,13 +20559,11 @@
   <block id="8b555453789ff8cd75d36278404bb379" category="doc">StorageGRID 버킷 정책 관리</block>
   <block id="91c9f04ed615029216fe1e37e7c4dba5" category="list-text">귀하는 <block ref="ff58269633e0829dd0daa09405c324ca" category="inline-link-macro-rx"></block>이(가) 있는 사용자 그룹에 속해 있습니다. 모든 버킷 보기 및 모든 버킷 관리 권한은 보기만 허용합니다.</block>
   <block id="3f9e1fd447ac932f82eca741c1a9d837" category="list-text">*버킷*을 선택한 다음 관리할 버킷을 선택합니다.</block>
-  <block id="33c2a864ae2ddf6f74c76a649b9f364e" category="list-text">${post_edited_translations.segment}</block>
   <block id="7ac809d7dafc4bda383d7b98dcca0145" category="list-text">*정책 활성화* 확인란을 선택하여 버킷 정책을 입력합니다. 그런 다음 유효한 JSON 형식의 문자열을 입력합니다.</block>
   <block id="f649914ecb2f7e9be5a3632d0cc81bd1" category="paragraph">각 버킷 정책에는 20,480바이트의 크기 제한이 있습니다.</block>
   <block id="b286c2bf97244f63e3cca42770b37b11" category="list-text">기존 정책을 수정하려면 문자열을 편집하세요.</block>
   <block id="b80293e97066c9070b0878835b75a9ab" category="list-text">*정책 활성화*를 선택 해제하여 정책을 비활성화합니다.</block>
   <block id="a8b2ad9747f2cfc176a8e1ce925edc8e" category="paragraph">버킷 정책에 대한 자세한 내용(언어 구문 및 예제 포함)은 <block ref="f0e7a0f169ba38cbcfb9e3b1cf1e14d7" category="inline-link-macro-rx"></block>을 참조하십시오.</block>
-  <block id="4486b1fbe28a92fee2e2624c871f9151" category="summary">${post_edited_translations.segment}</block>
   <block id="aa5959bb56eaf516cd572eeb4e16acbb" category="doc">StorageGRID 테넌트 그룹 관리</block>
   <block id="e46c35745a61c27bc8e589b9929cff3d" category="section-title">그룹 보기 또는 편집</block>
   <block id="7fd78365b71cdda7816bbe87ff10d486" category="paragraph">각 그룹의 기본 정보와 세부 정보를 확인하고 편집할 수 있습니다.</block>
@@ -20855,7 +20793,6 @@
   <block id="aa47ad9c428315acec63cf9e66b51623" category="paragraph">사용자가 모든 버킷과 버킷 구성을 볼 수 있도록 합니다.</block>
   <block id="bfa6097e0956c0d167beb294134d128a" category="paragraph">모든 버킷 보기 또는 모든 버킷 관리 권한이 없는 사용자는 *버킷* 메뉴 옵션을 볼 수 없습니다.</block>
   <block id="e19dbe477e9528b87de7e9a45c74fb7c" category="paragraph">이 권한은 '모든 버킷 관리' 권한으로 대체됩니다. S3 클라이언트 또는 S3 Console에서 사용하는 S3 버킷 또는 그룹 정책에는 영향을 미치지 않습니다.</block>
-  <block id="52735b57afe1bcf7e761b2bd7ad05f9b" category="paragraph">${post_edited_translations.segment}</block>
   <block id="dcf601ed4d2843fdb18089ad3a7c5b0e" category="paragraph">사용자는 테넌트 관리자 및 테넌트 관리 API를 사용하여 S3 버킷을 생성 및 삭제하고, S3 버킷 또는 그룹 정책과 관계없이 테넌트 계정의 모든 S3 버킷에 대한 설정을 관리할 수 있습니다.</block>
   <block id="77ee090054f365e0efe0002ca5618eb5" category="paragraph">이 권한은 '모든 버킷 보기' 권한보다 우선합니다. S3 클라이언트 또는 S3 Console에서 사용하는 S3 버킷 또는 그룹 정책에는 영향을 미치지 않습니다.</block>
   <block id="4e2bf7eb9e4a12053fa6ba10dcd164d3" category="paragraph">엔드포인트 관리</block>
@@ -20886,7 +20823,6 @@
   <block id="a7726c1313e56c1dfaede151b96dc7ba" category="paragraph">오류를 해결하기 위해 엔드포인트를 수정해야 하는 경우, *테스트 및 변경 사항 저장*을 선택하면 StorageGRID가 업데이트된 엔드포인트를 검증하고 현재 자격 증명으로 연결할 수 있는지 확인합니다. 엔드포인트 연결은 각 사이트의 한 노드에서 검증됩니다.</block>
   <block id="f0cf5556706f0b04333f10689f2a03b0" category="list-text">엔드포인트 세부 정보 페이지에서 *구성*을 선택합니다.</block>
   <block id="79abb6951aa7797f43f9decc47a369cb" category="list-text">필요에 따라 엔드포인트 구성을 편집하십시오.</block>
-  <block id="b2d014899b71e474abc60f742e307824" category="section-title">${post_edited_translations.segment}</block>
   <block id="c76412150569a8788fe0ebeab7904b09" category="paragraph">StorageGRID 플랫폼 서비스 엔드포인트를 검증할 때, 해당 엔드포인트의 자격 증명을 사용하여 대상 리소스에 연결할 수 있는지 확인하고 기본적인 권한 검사를 수행합니다. 그러나 StorageGRID는 특정 플랫폼 서비스 작업에 필요한 모든 권한을 검증하지는 않습니다. 따라서 플랫폼 서비스를 사용하려고 할 때 오류(예: "403 Forbidden")가 발생하는 경우, 엔드포인트 자격 증명과 연결된 권한을 확인하십시오.</block>
   <block id="66575120639497313bbd9e00dcba8e54" category="inline-link-macro">StorageGRID 관리 &gt; 플랫폼 서비스 문제 해결</block>
   <block id="c665d521c46d4e36e12c6fc440bc70ac" category="list-text"><block ref="72d5021385a1d8b4c273b7498b48b18b" category="inline-link-macro-rx"></block></block>
@@ -21187,7 +21123,6 @@
   <block id="b4f6e915d8fa8e71ea02fb1915053cdd" category="list-text">*Branches*: 해당 버킷에 대한 분기 버킷 목록을 봅니다. <block ref="1a9dc1c0eefc68b8131338ff63d40c6e" category="inline-link-macro-rx"></block>.</block>
   <block id="62fd187e41bdc33436c0ab9a64b5ca4b" category="summary">S3 테넌트 중이고 적절한 권한이 있는 경우 S3 액세스 키 목록을 볼 수 있습니다. 만료 시간별로 목록을 정렬하여 곧 만료될 키를 확인할 수 있습니다. 필요에 따라 새 키를 생성하거나 더 이상 사용하지 않는 키를 삭제할 수 있습니다.</block>
   <block id="b22f7d114de368da75382e3ea65641ab" category="doc">StorageGRID에서 S3 액세스 키 보기</block>
-  <block id="b113b51a42f6cb20b3cbe4a50684ca0a" category="inline-link-macro">${post_edited_translations.segment}</block>
   <block id="d8adef556bc992ff832bffbc3bf50b15" category="inline-link-macro">키 삭제</block>
   <block id="e940ada44d2d98f2bb5210c88aaae38c" category="paragraph">S3 테넌트를 사용 중이고 <block ref="73e0aa38ee9562e47a21589158886f43" category="inline-link-macro-rx"></block>을(를) 보유하고 있는 경우, S3 액세스 키 목록을 볼 수 있습니다. 만료 시간을 기준으로 목록을 정렬하여 어떤 키가 곧 만료되는지 확인할 수 있습니다. 필요에 따라 더 이상 사용하지 않는 키를 <block ref="54d2fdb9d54639288004702b35c78b41" category="inline-link-macro-rx"></block>하거나 <block ref="586b44aa32d8dcf4d4fdef5c06dc7935" category="inline-link-macro-rx"></block>할 수 있습니다.</block>
   <block id="dfa27c9e6842f75057002f117af742fa" category="list-text">귀하는 S3 자격 증명을 직접 관리할 수 있는 사용자 그룹에 속해 있습니다<block ref="fa95ea6e3afaa5dc44587ab835c86170" category="inline-link-macro-rx"></block>.</block>
@@ -21205,15 +21140,11 @@
   <block id="5a953758947f1a8513b9345a480b7add" category="paragraph">브랜치 버킷의 다음 특성에 유의하십시오.</block>
   <block id="56a978a3ef415b3d8221fe16a2c8f523" category="inline-link-macro">S3 콘솔에서 객체 다운로드</block>
   <block id="c4a049b64f3d4ebddfa988d63f6b7a3e" category="list-text"><block ref="70cdd020a477011d9f8a505c59fde615" category="inline-link-macro-rx"></block>을 사용하여 브랜치 버킷의 객체에 액세스할 수 있습니다.</block>
-  <block id="3b1045776171686a82fd2936f37f3242" category="inline-link-macro">${post_edited_translations.segment}</block>
   <block id="8918544eac61e2cdfad9ced9df2f4b00" category="list-text">클라이언트가 브랜치 버킷의 객체에 접근할 때, 기본 버킷의 정책이 아닌 브랜치 버킷의 <block ref="411d8e76a61b3b2f9caccbff2270a2b8" category="inline-link-macro-rx"></block>에 따라 접근 허용 여부가 결정됩니다.</block>
   <block id="e1a3e2afebc821b904bf4f8858a97714" category="list-text">기본 버킷에서 생성된 객체는 <block ref="910b390de74a071bcbd5dd82d8093a6c" category="inline-link-macro-rx"></block>이(가) 기본 버킷에 적용되는 방식을 기반으로 평가됩니다. 브랜치 버킷에서 생성된 객체는 ILM 규칙이 브랜치 버킷에 적용되는 방식을 기반으로 평가됩니다.</block>
-  <block id="18893b82f67f6a7fbebd0b0aeb0c8e68" category="list-text">${post_edited_translations.segment}</block>
   <block id="651e6f37a55cbd094ee4cb29ef2dae87" category="list-text">브랜치 버킷에서는 플랫폼 서비스가 지원되지 않습니다.</block>
-  <block id="fd96f5504cda6cc9a5c54973a3c685e1" category="section-title">${post_edited_translations.segment}</block>
   <block id="059dfde63c03ce7866507f8cc725f57e" category="list-text">손상된 객체를 제거하려면 손상 발생 이전 시점을 기준으로 브랜치 버킷을 생성한 다음, 애플리케이션이 손상된 객체가 포함된 기본 버킷 대신 브랜치 버킷을 가리키도록 설정하면 됩니다.</block>
   <block id="0029e3f2b7ccd8b81f8820ea4486e790" category="list-text">버전 관리 버킷에 데이터를 저장하고 있습니다. 예기치 않은 취약점으로 인해 시간 _T_ 이후에 원치 않는 많은 오브젝트가 수집되었습니다. Before 시간 값인 _T_에 대한 브랜치 버킷을 생성하고 클라이언트 작업을 해당 브랜치 버킷으로 재지정할 수 있습니다. 그러면 Before 시간 _T_보다 이전에 수집된 오브젝트만 클라이언트에 노출됩니다.</block>
-  <block id="50fbcd9e1976e7c0c41e4805582b2a54" category="section-title">${post_edited_translations.segment}</block>
   <block id="caca107fed3ccfa517085a0621e5a547" category="list-text">브랜치 버킷에 대한 PUT 객체 작업은 해당 브랜치에 객체를 생성합니다.</block>
   <block id="f53b1145398e7d67f8ab4a0baa7dbe07" category="list-text">브랜치 버킷에 대한 GET 객체 작업은 브랜치에서 객체를 가져옵니다. 객체가 브랜치 버킷에 존재하지 않는 경우, 베이스 버킷에서 객체를 가져옵니다.</block>
   <block id="bc2a321be00c9c6788fe79aad627007a" category="list-text">브랜치 버킷에서 객체가 삭제되는 과정은 다음과 같습니다.</block>
@@ -21233,8 +21164,6 @@
   <block id="8e2eeb2a01443ec66105ef824214e624" category="paragraph">삭제 표시는 브랜치 버킷에만 생성됩니다.</block>
   <block id="b3e7482564ae321d31c0c7e2b41fb329" category="paragraph">HEAD/GET 요청은 객체를 반환합니다(기본 버킷 객체는 영향을 받지 않음)</block>
   <block id="b84978538d78fbe508ce5ed07488d2ee" category="paragraph">HEAD/GET가 개체가 존재하지 않음을 반환합니다</block>
-  <block id="010a1606882b7fabb77577145f6b67c3" category="paragraph">${post_edited_translations.segment}</block>
-  <block id="9dd439dfc2ba8a57ed0ad7924476238f" category="paragraph">${post_edited_translations.segment}</block>
   <block id="8fcb5aa0c41c8623fa218c756ef9094e" category="paragraph">또한 <block ref="0bb8ea1a8156bedc4b798ecfe3a8cd21" category="inline-link-macro-rx"></block>을(를) 참조하십시오.</block>
   <block id="fa67bbd9c9ceb19432dd8602c189cae9" category="summary">문제에 따라 오브젝트 데이터가 저장되는 위치를 확인해야 할 수 있습니다. 예를 들어, ILM 정책이 예상대로 작동하고 오브젝트 데이터가 의도한 위치에 저장되고 있는지 확인하고자 할 수 있습니다.</block>
   <block id="ee087f1616c96732f9ba3d2515d52a58" category="doc">StorageGRID에서 오브젝트 데이터 위치 확인</block>
@@ -21257,7 +21186,6 @@
   <block id="f417aaba735d6c96724fb6902d9d9541" category="paragraph">대부분의 경우 문제를 스스로 해결할 수 있지만, 일부 문제는 기술 지원에 에스컬레이션해야 할 수도 있습니다.</block>
   <block id="c2d566627d227d18a24fddd5b35d561a" category="section-title">[[define_problem]]문제 정의</block>
   <block id="94ccb8eeb6f339ff5bb07b014f511960" category="paragraph">문제를 해결하는 첫 번째 단계는 문제를 명확하게 정의하는 것입니다.</block>
-  <block id="352ac6f8c0f6a9aab7d95ac7fbd1ee66" category="paragraph">${post_edited_translations.segment}</block>
   <block id="a97ea56b0e00b2379736ae60869ff66a" category="cell">질문</block>
   <block id="8b395980037bcca82c69c1da89a28918" category="cell">응답 예</block>
   <block id="c32af7adeb78e7379e37f79605bbac7b" category="paragraph">StorageGRID 시스템이 현재 어떤 기능을 수행하고 있거나 수행하지 않고 있습니까? 시스템의 증상은 무엇입니까?</block>
@@ -21273,7 +21201,6 @@
   <block id="a9c48cdccdb5f9c7adcc3fe22b23112a" category="paragraph">문제가 간헐적으로 발생하는 경우, 언제 발생합니까? 인지하고 있는 각 인시던트의 시간을 기록하십시오.</block>
   <block id="160854f953a3b571cd24544ca56e1769" category="paragraph">문제는 간헐적으로 발생하는 것이 아닙니다.</block>
   <block id="a702663fe316d9320d6be4614872d344" category="paragraph">이 문제를 전에 보신 적이 있나요? 과거에 이 문제가 얼마나 자주 발생했나요?</block>
-  <block id="9c3ac4c8258e905311ecdf144caf02ed" category="paragraph">${post_edited_translations.segment}</block>
   <block id="f28cbbf19abaca0c9958c90096c7efcf" category="section-title">시스템에 미치는 위험과 영향을 평가합니다.</block>
   <block id="02f979cc246122dd86a85a759cab7a52" category="paragraph">문제를 정의한 후에는 해당 문제가 StorageGRID 시스템에 미치는 위험과 영향을 평가하십시오. 예를 들어, 심각한 경고가 발생했다고 해서 시스템이 핵심 서비스를 제공하지 못하고 있다는 의미는 아닙니다.</block>
   <block id="c9061b9888f97593d3a97de11fddb91b" category="paragraph">이 표는 예시 문제가 시스템 운영에 미치는 영향을 요약한 것입니다.</block>
@@ -21379,7 +21306,6 @@
   <block id="6d8d838643e1c1647271bfbf7a6e89dd" category="paragraph">ILM 큐 차트에서 선이 비교적 안정적인 구간을 찾습니다. 차트 위에 커서를 올려놓고 시스템의 *스캔 속도*에 대한 기준값을 추정합니다.</block>
   <block id="ac6fd46dc7b69067306d1c094a93ee8f" category="paragraph">클라이언트 작업에서 대기열에 추가된 객체</block>
   <block id="3c3cae6bfe17ba3e5a98c8b2377cb3ea" category="paragraph">ILM 대기열 차트에서 선이 상당히 안정적인 기간을 찾습니다. 차트 위에 커서를 올려 시스템의 *대기 중인 개체(클라이언트 작업)*에 대한 기준값을 추정합니다.</block>
-  <block id="85f35fd39704e588acd8b04f62f6b199" category="paragraph">${post_edited_translations.segment}</block>
   <block id="38f246763036ccaeba7db6d563c4d821" category="paragraph">밀리초</block>
   <block id="90858a24763004743dcddbb141560897" category="paragraph">노드 &gt; *_스토리지 노드_* &gt; 객체를 선택합니다. 쿼리 테이블에서 평균 지연 시간 값을 확인합니다.</block>
   <block id="18fc7c19e8ec29de336fd0886c78d685" category="section-title">데이터 분석</block>
@@ -21398,12 +21324,10 @@
   <block id="4953a7222debba78fcf5aed028555e38" category="paragraph"><block ref="25feaec5baaaff94b4911342980fdb51" category="inline-xref-macro-rx"></block></block>
   <block id="e25d2762a0307fc21aa84fc1c4e8fbdc" category="paragraph">영향 평가</block>
   <block id="0a165a056e5fa2d594a77e99558b2af6" category="paragraph">문제의 심각도는 어떻게 됩니까? 클라이언트 애플리케이션에 미치는 영향은 어떻게 됩니까?</block>
-  <block id="10cc29c22dd3d521c95c18985100aad5" category="list-text">${post_edited_translations.segment}</block>
   <block id="1f02019f054617ff851f4859b459354b" category="list-text">클라이언트가 데이터를 수집, 검색 및 삭제할 수 있습니까?</block>
   <block id="e74cc40656f1a6fd9850cde66590f234" category="paragraph">StorageGRID 시스템 ID</block>
   <block id="bc344bd5c0902ff3dc213caea76523cd" category="paragraph">*유지 관리* &gt; *시스템* &gt; *라이선스*를 선택하십시오. StorageGRID 시스템 ID는 현재 라이선스의 일부로 표시됩니다.</block>
   <block id="40ddf58fef213ff0d6433ef322edfe2e" category="paragraph">소프트웨어 버전</block>
-  <block id="603976aeba9bfdad981f52c1ffac942a" category="paragraph">${post_edited_translations.segment}</block>
   <block id="da22c93ccb398c72070f4000cc7b59a1" category="paragraph">맞춤 설정</block>
   <block id="b4abe4f02c27861f107bbe90bf79f337" category="paragraph">StorageGRID 시스템 구성 방식을 요약하십시오. 예를 들어 다음 사항을 나열하십시오.</block>
   <block id="0711ee3fdc865a4ecc2246bc2dff7e29" category="list-text">해당 그리드는 스토리지 압축, 스토리지 암호화 또는 규정 준수를 사용합니까?</block>
@@ -21412,10 +21336,8 @@
   <block id="68ccf9daeea495e5da11c9ee274b84aa" category="paragraph">시스템의 로그 파일과 시스템 데이터를 수집합니다. *지원* &gt; *도구* &gt; *로그 수집*을 선택하십시오.</block>
   <block id="d9f05481551701bd5e2144333d57f71f" category="paragraph">전체 그리드 또는 선택한 노드에 대한 로그를 수집할 수 있습니다.</block>
   <block id="dc25fac06abeb7fe280dcdfd1ad19225" category="paragraph">선택한 노드에 대한 로그만 수집하는 경우, ADC 서비스가 포함된 스토리지 노드를 최소 하나 이상 포함해야 합니다. 사이트에 설치된 최초 3개의 스토리지 노드에는 ADC 서비스가 포함되어 있습니다.</block>
-  <block id="a1e581c3b69f6a41f7b075cd8275c503" category="paragraph">${post_edited_translations.segment}</block>
   <block id="9058aac0647871c5eafd3fbce4a946e6" category="paragraph">데이터 수집 작업, 데이터 검색 작업 및 저장 공간 사용량에 대한 기본 정보를 수집합니다.</block>
   <block id="12302ed42d7300ed24100945d860164e" category="paragraph">최근 변경 사항 타임라인</block>
-  <block id="54a70cd052bd55727f712c0e4bd8f19a" category="paragraph">${post_edited_translations.segment}</block>
   <block id="c8ef40ba9d1471750e439df3229d0d0c" category="paragraph">문제 진단을 위한 노력의 이력</block>
   <block id="9869799edd50bb9cbcff04af225bc1d6" category="paragraph">문제를 직접 진단하거나 해결하기 위해 조치를 취했다면, 취한 조치와 그 결과를 기록해 두십시오.</block>
   <block id="87f9cb28642b4d1ffb366ab3e3b6b59e" category="summary">Objects potentially lost 경고가 발생하면 즉시 조사해야 합니다. 영향을 받는 객체에 대한 정보를 수집하고 기술 지원에 문의하십시오.</block>
@@ -21431,14 +21353,11 @@
   <block id="bae19ffeac8838090311c5a7bc865b85" category="list-text">관리자 노드에서 <block ref="851cdae78f4ca792157b09646614b3ca" category="inline-link-macro-rx"></block> *객체 손실 가능성* 경고를 트리거한 객체의 고유 식별자(UUID)를 확인합니다.</block>
   <block id="16d41abb9d77f3e37b5a909333c79d85" category="list-text">감사 로그가 있는 디렉토리로 이동하십시오.</block>
   <block id="bed0f95aae778342ff2aff4af6b18c52" category="list-text">grep을 사용하여 Object Lost(OLST) 감사 로그 메시지를 추출합니다. 입력하십시오:<block ref="8d2ee8fb12c31c209ae2e841a6659e03" prefix=" " category="inline-code"></block></block>
-  <block id="e296ae2c06db7d039be70a412b2c22a7" category="list-text">${post_edited_translations.segment}</block>
-  <block id="8c4d3c282730ed58400dc2b25ab80a28" category="list-text">${post_edited_translations.segment}</block>
   <block id="2619314313c83eaba553849304144637" category="list-text">UUID를 입력하고 *조회*를 선택합니다.</block>
   <block id="2932531cad625485a5ff5d15b649f72d" category="list-text">메타데이터의 위치를 검토하고 적절한 조치를 취하십시오.</block>
   <block id="6f8b794f3246b0c1e1780bb4d4d5dc53" category="cell">결론</block>
   <block id="9a665250ff23707770c8acc07f511948" category="paragraph">객체 &lt;object_identifier&gt;를 찾을 수 없습니다.</block>
   <block id="e5e5f43016f57b5f4641d4acf990d807" category="paragraph">해당 객체를 찾을 수 없는 경우 "ERROR":""라는 메시지가 반환됩니다.</block>
-  <block id="9cd50eff9a14760e909290797605084c" category="inline-xref">${post_edited_translations.segment}</block>
   <block id="796a4f6ec2971ef44bdae8b21bc39347" category="paragraph">해당 객체를 찾을 수 없는 경우, <block ref="87d492173c452998785dc6caa5f9ccd2" category="inline-xref-macro-rx"></block>경고를 해제하십시오. 객체가 없다는 것은 해당 객체가 의도적으로 삭제되었음을 나타냅니다.</block>
   <block id="41fa6d05848a39b83bdf1e0eda3a219f" category="paragraph">위치 &gt; 0</block>
   <block id="e01e20377a8d80961010a0840ca727cd" category="paragraph">출력에 위치 목록이 있는 경우 *Objects potentially lost* 경고는 오탐일 수 있습니다.</block>
@@ -21457,7 +21376,6 @@
   <block id="2258718e6cdecb20dc5324d00eedaf46" category="paragraph">각 Storage Node에 대한 오브젝트 스토어 정보를 볼 수 있습니다. *Nodes* &gt; *_Storage Node_* &gt; *Storage*를 선택합니다.</block>
   <block id="0bb0107fd6f1324ec84ef668298f1e9f" category="inline-image-macro">노드 페이지 저장소 노드 저장소 테이블</block>
   <block id="8867a65496062fd044b9165edc0fc871" category="paragraph"><block ref="8867a65496062fd044b9165edc0fc871" category="inline-image-macro-rx" type="image"></block></block>
-  <block id="2e9b049b3f64f54a138991a61b5052fe" category="inline-link-macro">${post_edited_translations.segment}</block>
   <block id="ba19e4cdb99d9491c91b1f29dcebf596" category="inline-link-macro">스토리지 노드를 읽기 전용 상태로 설정합니다.</block>
   <block id="ed07cd7ba02735a8e3822350d4b71aa2" category="paragraph">장애 유형에 따라 스토리지 볼륨 오류는 <block ref="a541333a5ed259b47a7fd0ba98cae105" category="inline-link-macro-rx"></block>에 반영될 수 있습니다. 스토리지 볼륨에 오류가 발생하면 해당 스토리지 볼륨을 복구하여 스토리지 노드를 최대한 빨리 정상 작동 상태로 복원해야 합니다. 필요한 경우 *구성* 탭으로 이동하여 <block ref="a68392bb502d775684be387a1ce22845" category="inline-link-macro-rx"></block> StorageGRID 시스템이 서버의 전체 복구를 준비하는 동안 데이터를 검색할 수 있도록 설정할 수 있습니다.</block>
   <block id="dd96ae749bb3d390736f57caa9ff71e1" category="summary">저장 볼륨 워터마크에 사용자 지정 값을 사용하는 경우, '낮은 읽기 전용 워터마크 재정의' 경고를 해결해야 할 수 있습니다. 가능하면 시스템을 업데이트하여 최적화된 값을 사용하도록 하십시오.</block>
@@ -21478,7 +21396,6 @@
   <block id="409d77b68d3e62d2e2e21fe75590492c" category="paragraph">제3권</block>
   <block id="9f101c0e6e5929a04c9e7663fdf91eda" category="paragraph">15 GB</block>
   <block id="c879a08b9e2284106efefea152a3b3e4" category="paragraph">사용자 지정 워터마크(5GB)가 해당 노드의 모든 볼륨에 대한 최소 최적화 값(11GB)보다 작기 때문에 Storage Node A에 대해 *Low read-only watermark override* 경고가 트리거됩니다. 사용자 지정 설정을 계속 사용하는 경우, 노드가 읽기 전용 상태로 안전하게 전환되기 전에 노드의 여유 공간이 심각하게 부족해질 수 있습니다.</block>
-  <block id="8f53eff36f564cd695f4e4881564b48c" category="section-title">${post_edited_translations.segment}</block>
   <block id="a27fbf411908221bd33fb72c36e18b52" category="paragraph">*낮은 읽기 전용 워터마크 재정의* 알림이 하나 이상 발생한 경우 다음 단계를 따르십시오. 현재 사용자 지정 워터마크 설정을 사용 중이고 알림이 발생하지 않았더라도 최적화된 설정을 사용하려는 경우에도 이 지침을 활용할 수 있습니다.</block>
   <block id="f66a4dfea247b753ba38c7a13ef80bd4" category="paragraph">*읽기 전용 워터마크 재정의 부족* 경고는 사용자 지정 워터마크 설정을 새 워터마크 재정의로 업데이트하여 해결할 수 있습니다. 하지만 하나 이상의 스토리지 노드 용량이 거의 가득 찼거나 특별한 ILM 요구 사항이 있는 경우, 먼저 최적화된 스토리지 워터마크를 확인하고 사용해도 안전한지 판단해야 합니다.</block>
   <block id="33883d345e99706cef4889c3edd3caee" category="section-title">전체 그리드의 객체 데이터 사용량 평가</block>
@@ -21640,17 +21557,13 @@
   <block id="9d9ff624ec8745ca97420dd9200d1ef4" category="paragraph">*Low object data storage* 경고는 각 스토리지 노드에서 객체 데이터를 저장하는 데 사용할 수 있는 공간이 얼마나 되는지 모니터링합니다.</block>
   <block id="37aa556ddfd495dc83a243ba26020cf1" category="paragraph">*Low object data storage* 경고는 스토리지 노드에 복제되고 소거 코딩된 객체 데이터의 총량이 경고 규칙에 구성된 조건 중 하나를 충족할 때 발생합니다.</block>
   <block id="acea0d7d9f35ae10547c7c3debad87b5" category="paragraph">기본적으로 이 조건이 참으로 평가될 경우 주요 경고가 발생합니다.</block>
-  <block id="4cea76ec9a62ee048316984426020a2f" category="paragraph">${post_edited_translations.segment}</block>
   <block id="8d7bc24c79cd177933164d8f7102a6a1" category="list-text"><block ref="d03f1abf7ff8fbd270c69396e9c0337b" prefix="" category="inline-code"></block>은 Storage Node의 복제 및 이레이저 코딩된 오브젝트 데이터 총 크기의 추정치입니다.</block>
   <block id="0d10f52e3ac07cb6efce854c7cee569b" category="list-text"><block ref="7feb69a85f8a628d2ec7f5d09a8829b2" prefix="" category="inline-code"></block>은(는) 스토리지 노드에 남아 있는 객체 스토리지 공간의 총량입니다.</block>
   <block id="7b85af319a72fdd764ec0fd314d9e5ae" category="paragraph">주요 또는 부 *객체 데이터 저장 용량 부족* 경고가 트리거되면 가능한 한 빨리 확장 절차를 수행해야 합니다.</block>
-  <block id="3f2c42283defb9d5c10a31c33aaa2658" category="list-text">${post_edited_translations.segment}</block>
-  <block id="9d425c6001c325d2240cf2219c5c8111" category="paragraph">${post_edited_translations.segment}</block>
   <block id="a7ef6f53369a4a367a910d24652f4f8f" category="list-text">알림 표에서 필요한 경우 *객체 데이터 저장 용량 부족* 알림 그룹을 확장하고 보려는 알림을 선택합니다.</block>
   <block id="043d028a35b42d100d2f7dcf8b2ecf15" category="admonition">여러 알림이 포함된 그룹의 경우, 제목이 아닌 개별 알림을 선택하세요.</block>
   <block id="343de9cf952a6973eff90fae25cf5ad5" category="list-text">대화 상자의 세부 정보를 검토하고 다음 사항을 기록해 두십시오.</block>
   <block id="d56df4a34be2de632eec2062b8cfa9ac" category="list-text">사이트 및 노드 이름</block>
-  <block id="cccfa18de56a7ae0b4374a7878e0ad3f" category="list-text">${post_edited_translations.segment}</block>
   <block id="c3e8a97abda0eb02c53736635a0f4f79" category="list-text">*노드* &gt; *_스토리지 노드 또는 사이트_* &gt; *스토리지*를 선택합니다.</block>
   <block id="aaa5e021a825c262e57f2cdc4420eb38" category="list-text">저장 공간 사용량 - 객체 데이터 그래프 위에 커서를 올려놓으십시오.</block>
   <block id="a9d9d742357784c96043906975025ec2" category="list-text">그래프 위에 있는 시간 조절 버튼을 선택하여 다양한 기간 동안의 스토리지 공간 사용량을 확인하십시오.</block>
@@ -21845,7 +21758,6 @@
   <block id="660a7e3c5be47c5510b06c94f98e7ea9" category="list-text">CA 인증서 번들 및 클라이언트 인증서(있는 경우)가 syslog 서버의 서버 인증서와 호환되는지 확인하십시오.</block>
   <block id="785c032d73a065632f96b6d063cd4c67" category="list-text">syslog 서버에서 발급받은 서버 인증서에 있는 ID가 예상되는 IP 또는 FQDN 값을 포함하는지 확인하십시오.</block>
   <block id="1446195813897697bad7148ce294e2e8" category="paragraph">전달 중단됨</block>
-  <block id="d111264227bb1a69fac973a38b32f887" category="paragraph">${post_edited_translations.segment}</block>
   <block id="c5bcd646fd971425db380bbb33fa8f5f" category="paragraph">이 오류와 함께 제공된 디버깅 로그를 검토하여 근본 원인을 파악해 보십시오.</block>
   <block id="6c2b39919494ee9a1b34549e089019b0" category="paragraph">TLS 세션이 종료되었습니다.</block>
   <block id="519b99fcea256fa4627a98ca53a5e778" category="paragraph">syslog 서버가 TLS 세션을 종료했으며 StorageGRID는 그 이유를 감지할 수 없습니다.</block>
@@ -21879,12 +21791,10 @@
   <block id="611528ae01d78785c17fff8ec9193ec0" category="list-text">확인하려는 스토리지 노드가 모두 온라인 상태인지 확인하십시오. 노드 목록을 보려면 *노드*를 선택하십시오. 확인하려는 노드의 노드 이름 옆에 경고 아이콘이 표시되지 않는지 확인하십시오.</block>
   <block id="bb0a563c4ad383bdf9170d3b88566dbd" category="list-text">확인하려는 노드에서 다음 절차가 실행되고 있지 않은지 확인했습니다.</block>
   <block id="c895c0715a15afed146c92c135bc6ad9" category="list-text">스토리지 노드를 추가하기 위한 그리드 확장</block>
-  <block id="d9f0b788b1530a17d65386edf38b11dc" category="list-text">${post_edited_translations.segment}</block>
   <block id="1652cbe79356be6bb7504464c1bcf284" category="list-text">손상된 스토리지 볼륨 복구</block>
   <block id="a5f7850285236749bf95f17087f748dd" category="list-text">시스템 드라이브 오류가 발생한 스토리지 노드 복구</block>
   <block id="54d9d1a5455e1484135aa377fe4973f2" category="list-text">EC 리밸런스</block>
   <block id="f83dab2dc4f8fe67956ad1c2facd79b9" category="list-text">어플라이언스 노드 클론</block>
-  <block id="72771371d63f8664fb186f7d8f23dea4" category="paragraph">${post_edited_translations.segment}</block>
   <block id="a23807493170692c9db2bac96b169fa6" category="paragraph">객체 존재 여부 확인 작업은 그리드에 있는 객체 수, 선택한 스토리지 노드 및 볼륨, 선택한 일관성 수준에 따라 완료하는 데 며칠 또는 몇 주가 걸릴 수 있습니다. 한 번에 하나의 작업만 실행할 수 있지만, 여러 스토리지 노드와 볼륨을 동시에 선택할 수 있습니다.</block>
   <block id="ff32a100f97be264625b5144544a6aab" category="list-text">*유지 관리* &gt; *작업* &gt; *객체 존재 확인*을 선택합니다.</block>
   <block id="90e74075564b746a4f2e592cbbac0bc6" category="list-text">*작업 생성*을 선택합니다. 객체 존재 확인 작업 생성 마법사가 나타납니다.</block>
@@ -22017,7 +21927,6 @@
   <block id="3919f10f66919d0b02e1c487b63f3141" category="paragraph">업그레이드가 완료되면 Grid Manager 대시보드에서 *최근에 해결된 알림* 또는 *현재 알림* 을 선택하여 업그레이드 관련 알림을 검토할 수 있습니다.</block>
   <block id="907a569b4f912e53a26a053317b7b3b3" category="admonition">이 목록은 StorageGRID 11.9에서 StorageGRID 12.0으로의 업그레이드에 특별히 적용됩니다. 다른 StorageGRID 릴리스로 업그레이드하는 경우 해당 릴리스의 업그레이드 지침에 있는 제한된 변경 사항 목록을 참조하십시오.</block>
   <block id="a0e73ee239ca1893de6b3c3f22dcafb4" category="paragraph">*새 기능 활성화* 작업이 완료될 때까지:</block>
-  <block id="122b5b3835b77a3d04b382a64bbbd7c7" category="list-text">${post_edited_translations.segment}</block>
   <block id="0e7b8c22c9b4a4e083a4dd0551b74ec7" category="list-text">새로운 기능을 활성화하거나 비활성화하지 마십시오.</block>
   <block id="843a9e8c8a02be5d831cb0bbba69decd" category="list-text">ILM 구성을 업데이트하지 마십시오. 그렇지 않으면 ILM이 일관되지 않고 예기치 않은 동작을 보일 수 있습니다.</block>
   <block id="1ff3cb12a86b2e89bdd803a5fd3bf452" category="list-text">핫픽스를 적용하거나 그리드 노드를 복구하지 마십시오.</block>
@@ -22028,11 +21937,8 @@
   <block id="570282c61cacbc182894ccba912a88ec" category="list-text">확장 절차를 수행하지 마십시오.</block>
   <block id="4e141f27ac8f3eaf4bf24efc2d81b70f" category="list-text">폐기 절차를 수행하지 마십시오.</block>
   <block id="27fc8f5128c2b27e5ce1200d3a7d1f36" category="summary">StorageGRID 시스템을 새 버전으로 업그레이드하려면 다음 지침을 따르십시오.</block>
-  <block id="81c57fb41b83d9ce9fbb0be21b5a7236" category="doc">${post_edited_translations.segment}</block>
-  <block id="4c0b2305d5d82090bf58ef8690f6cc66" category="paragraph">${post_edited_translations.segment}</block>
   <block id="4f2ebe827527ce6dd61f163a96f839e8" category="admonition">용량을 늘리기 위해 스토리지를 급히 확장해야 하는 경우(스토리지가 거의 가득 찬 경우)에는 업그레이드를 시작하지 마십시오. 업그레이드 절차를 적시에 완료하십시오. 복구가 필요한 경우 기술 지원에 문의하십시오.</block>
   <block id="41aa7ac603a319f8d24077826da7dd5b" category="section-title">업그레이드하기 전에</block>
-  <block id="fcb72f1b650324bb9b71cd13eb987ff1" category="paragraph">${post_edited_translations.segment}</block>
   <block id="bf17d2c8375079fbb8d2d41a0641a38d" category="inline-link-macro">업그레이드 중 시스템에 미치는 영향</block>
   <block id="ce7b5c9b507b4e4fd32cc18894b8980d" category="list-text"><block ref="ce7b5c9b507b4e4fd32cc18894b8980d" category="inline-link-macro-rx"></block></block>
   <block id="264d9394225a70ce81d779a300ac9a5b" category="inline-link-macro">StorageGRID 12.0의 새로운 기능</block>
@@ -22071,7 +21977,6 @@
   <block id="400a1d3a3294eedda632d79065c939f3" category="paragraph">Linux용 StorageGRID 호스트 서비스 설치 단계는 <block ref="ea700204522a74715de0496f08fa5158" category="inline-link-macro-rx"></block>을 참조하십시오.</block>
   <block id="0b6860c6f0433f3293110c3e264cfd74" category="paragraph">새 패키지는 추가 패키지로 설치됩니다.</block>
   <block id="6dad1155cb7b7790186d38bfc16bcc15" category="section-title">이전 버전의 설치 아카이브를 제거합니다.</block>
-  <block id="6f8ea3a3707e396571fa97327db4e9c0" category="paragraph">${post_edited_translations.segment}</block>
   <block id="2da47f1e4beb4b2c688f7ae03ba8a4f9" category="list-text">기존 StorageGRID 설치 아카이브를 삭제하십시오.</block>
   <block id="d8acab08d2a6c32ec060ab818b7503d3" category="list-text">설치된 StorageGRID 패키지 목록을 캡처합니다:<block ref="374fd406e93b12ea135da1796fe89504" prefix=" " category="inline-code"></block>.</block>
   <block id="81eeab9506186e2dca8faefa78d54067" category="paragraph">예:</block>
@@ -22104,12 +22009,10 @@
   <block id="0a22408415b4a4bb07e0ecef11210172" category="doc">StorageGRID 업그레이드를 수행하십시오</block>
   <block id="7aaba7fd734fa7bfcf919ba2bfe0f7df" category="paragraph">모든 고려 사항을 검토하셨고, 계획 및 준비 단계를 모두 완료하셨습니다.</block>
   <block id="3b843352f71390d10a1791d51303326e" category="section-title">StorageGRID 업그레이드 페이지에 액세스합니다</block>
-  <block id="2db94cdd9919044cdccf6cd1d4d77cfd" category="paragraph">${post_edited_translations.segment}</block>
   <block id="00080969dce221774a95fe2d70301de3" category="list-text">StorageGRID 업그레이드 타일에서 *업그레이드*를 선택합니다.</block>
   <block id="1afe200fa26ba361f59b603b22ad6392" category="section-title">파일을 선택합니다</block>
   <block id="afb6756a233f1b6f245c03a3ac530620" category="paragraph">StorageGRID 업그레이드 페이지의 업데이트 경로는 최신 StorageGRID 릴리스로 업그레이드하기 위해 설치해야 하는 주요 버전(예: 12.0.0) 및 핫픽스(예: 12.0.0.1)를 나타냅니다. 표시된 순서대로 권장 버전과 핫픽스를 설치하십시오.</block>
   <block id="6424cae34593a5536b4d1af1a8ed963d" category="admonition">업데이트 경로가 표시되지 않으면 브라우저가 NetApp 지원 사이트에 액세스할 수 없거나 AutoSupport 페이지(*지원* &gt; *도구* &gt; *AutoSupport* &gt; *설정*)의 *소프트웨어 업데이트 확인* 확인란이 비활성화되어 있을 수 있습니다.</block>
-  <block id="d6a9af18b56ebb20f3eaa3d49197fb56" category="list-text">${post_edited_translations.segment}</block>
   <block id="985aa88c67b7a1f008e8667ee6c9a2c1" category="list-text">다운로드 파일 섹션에서 각 *다운로드* 링크를 선택하여 NetApp 지원 사이트에서 필요한 파일을 다운로드하십시오.</block>
   <block id="5bbd14220946b81877c471995a34108f" category="paragraph">업데이트 경로가 표시되지 않으면 <block ref="3a735a799daac20e9917a1b7027a5825" category="inline-link-rx"></block>로 이동하여 새 버전이나 핫픽스를 사용할 수 있는지 확인하고 필요한 파일을 다운로드하십시오.</block>
   <block id="757ffa3b7ac45417d96738ce547d5ef1" category="admonition">모든 Linux 호스트에 RPM 또는 DEB 패키지를 다운로드하여 설치해야 하는 경우, 업데이트 경로에 StorageGRID 업그레이드 및 핫픽스 파일이 이미 나열되어 있을 수 있습니다.</block>
@@ -22538,14 +22441,11 @@
   <block id="50afb0045a7590a535362f7f16ab8e49" category="sidebar">그리드 페더레이션이란 무엇인가요?</block>
   <block id="064c7d8840ac3011d63b748e377ecdbd" category="sidebar">보안 구성 요소</block>
   <block id="c4765f6b267fba40cf06437f5c30ffe3" category="sidebar">지원되는 서버 인증서 유형</block>
-  <block id="24b532e04f2600b7c2e900a23fbf9944" category="sidebar">${post_edited_translations.segment}</block>
-  <block id="2bd0e3a490ccf2a391e03fe0f26c851d" category="sidebar">${post_edited_translations.segment}</block>
   <block id="d1a370663cfc64e032d9de289cd342a4" category="sidebar">네트워크 및 객체 보안 구성</block>
   <block id="177f40b77faeeb5e39d02a4e71091926" category="sidebar">인터페이스 보안 설정 변경</block>
   <block id="ae072b38029db1cbcb8074ba834bf207" category="sidebar">키 관리 서버란 무엇인가요?</block>
   <block id="37f067de539d00c4fa8969c9da730bc3" category="sidebar">KMS 및 어플라이언스 구성</block>
   <block id="e6ff445302b54ca5e3c1903fed224731" category="sidebar">키 관리 서버 사용 시 고려 사항 및 요구 사항</block>
-  <block id="b9a079c98a41168993557b200663b34c" category="sidebar">${post_edited_translations.segment}</block>
   <block id="e3df9fe47247f265c8a1f4a6d05a3c97" category="sidebar">스토리지 프록시 구성</block>
   <block id="3d69a8644f6085f9fe1d49ae00e8c2a1" category="sidebar">관리자 프록시 구성</block>
   <block id="2ae65b67cd95dd6f5c198e97097580f3" category="sidebar">내부 방화벽 관리</block>
@@ -22556,14 +22456,8 @@
   <block id="13f04a7f2dd4ce9262b78593be6c84fd" category="sidebar">플랫폼 서비스용 네트워크 및 포트</block>
   <block id="a957332672987f51a9ce1578a8808a3d" category="sidebar">사이트별 플랫폼 서비스 메시지 전달</block>
   <block id="f42c73bd3f5b39bb071954a94da6eb49" category="sidebar">S3 설정 마법사 고려 사항 및 요구 사항</block>
-  <block id="e5256c397ad416ef236b6c65a82aeb42" category="sidebar">${post_edited_translations.segment}</block>
   <block id="36bdd59e81cc410a8e4405f6b89bd75d" category="sidebar">HA 그룹 관리</block>
-  <block id="ff2ec8a8517859297752a88be4e642e5" category="sidebar">${post_edited_translations.segment}</block>
-  <block id="a26052d98fc7162c7dc1effd73b46fdf" category="sidebar">${post_edited_translations.segment}</block>
   <block id="22c9a5f47b1c4dda540440b99f8efc3f" category="sidebar">HA 그룹 구성</block>
-  <block id="4b78c647b2f30938e559c9392e58ce70" category="sidebar">${post_edited_translations.segment}</block>
-  <block id="7f93c34e8eb36bab99ef5cf026d4b926" category="sidebar">${post_edited_translations.segment}</block>
-  <block id="e2a7e1b0e5f6f59b627d2fc40fab294f" category="sidebar">${post_edited_translations.segment}</block>
   <block id="62ed4b0a61f62c977216fc9d416892da" category="sidebar">관리 인터페이스에 대해 CORS 활성화</block>
   <block id="f8e43cd2ef46874eb07a173dae69f177" category="sidebar">트래픽 분류 정책이란 무엇입니까?</block>
   <block id="4ff6ba066d86d0740dd1e3236d683e95" category="sidebar">트래픽 분류 정책 생성</block>
@@ -22574,40 +22468,24 @@
   <block id="ced03c4408f7266567aaad2d848994d3" category="sidebar">AutoSupport 사용</block>
   <block id="0f39f4240371d8ece7d1695a2c16fc9b" category="sidebar">AutoSupport란 무엇입니까</block>
   <block id="433fdcdd89fa69e3a6cc0d66071bbb25" category="sidebar">AutoSupport 패키지 문제 해결</block>
-  <block id="7fe57dc7b83566b3573d1b2010b8469c" category="sidebar">${post_edited_translations.segment}</block>
   <block id="062ec1383f13884f09bc6ca9429aa929" category="sidebar">저장 옵션 사용</block>
   <block id="7e846f2f3f57633c0ee24b5ca781db5c" category="sidebar">객체 분할이란 무엇인가</block>
-  <block id="b8c6122ad2b1950751f02ecb3fddfbe8" category="sidebar">${post_edited_translations.segment}</block>
-  <block id="bc262af29d5550b05669719db323afca" category="sidebar">${post_edited_translations.segment}</block>
   <block id="9bc69b63f95529be3701a14d4239acd4" category="sidebar">관리자 노드 관리</block>
-  <block id="1e68f720ef5957cd537e6eb5ebdf3cc0" category="sidebar">${post_edited_translations.segment}</block>
-  <block id="03b227459e4fde42a54ff92673c0ed9e" category="sidebar">${post_edited_translations.segment}</block>
   <block id="7e03a2c49a8bdb2bd46f7b0b2c6286a9" category="sidebar">StorageGRID 감사 로그 검토</block>
-  <block id="72f6cba2c28aaaec8794f67649f45bd9" category="sidebar">${post_edited_translations.segment}</block>
   <block id="d1997a1c076feb6ce17b8d0108681e76" category="sidebar">감사 로그 파일 순환</block>
   <block id="d76574c791df4d50682ba57c63497bf1" category="sidebar">감사 로그 파일 형식</block>
   <block id="b96fdbfd8ddd83b0610fbda7ac27cd95" category="sidebar">감사 로그 형식 예시</block>
   <block id="f5be904143ed898c4fea2f28b31135cc" category="sidebar">audit-explain 도구 사용</block>
   <block id="3539db799365db37f7139222cc7c8583" category="sidebar">감사 합계 도구 사용</block>
-  <block id="ad0635e034a4a3632dd61483a3e1bb72" category="sidebar">${post_edited_translations.segment}</block>
   <block id="83bcaa2658347167d950cf06decfc23d" category="sidebar">예시 감사 메시지</block>
-  <block id="43e9c4a674688908c439631161649671" category="sidebar">${post_edited_translations.segment}</block>
-  <block id="cfe4a602ab6ac6eb1b5c860001ab7257" category="sidebar">${post_edited_translations.segment}</block>
   <block id="371450dc458e0a9bd0c265c612dacac4" category="sidebar">감사 메시지 예시</block>
-  <block id="6ac7aa726e17c0618b6d0c4fd5f1870d" category="sidebar">${post_edited_translations.segment}</block>
   <block id="393309d52f508f408924714af1ece832" category="sidebar">감사 메시지는 언제 생성됩니까?</block>
-  <block id="8ecb9cd99d96fe52b21124497a1c6dd9" category="sidebar">${post_edited_translations.segment}</block>
   <block id="7b0e76e3dbc13cfb17ee66ec0dd3b7ad" category="sidebar">메타데이터 업데이트 메시지</block>
-  <block id="1f5a3352a4f930406964a8ab4676ab7f" category="sidebar">${post_edited_translations.segment}</block>
   <block id="6de1afa3cf1550ab26dedcd5f261ba67" category="sidebar">감사 메시지 범주</block>
-  <block id="afc29737a400dada15106eef4528477c" category="sidebar">${post_edited_translations.segment}</block>
-  <block id="db2e7ccd80194f16efbb9ff3b88fa25d" category="sidebar">${post_edited_translations.segment}</block>
   <block id="551919d421cedc8acd9144a923b3cf61" category="sidebar">CBSB: 객체 전송 시작</block>
   <block id="129ad6e8f50f73be0fa0a5a6b8b40cc8" category="sidebar">LKDM: 유출된 객체 정리</block>
-  <block id="283480314f6ec8df609d8c133fd93dad" category="sidebar">${post_edited_translations.segment}</block>
   <block id="857181ae00dedddaee408195c79ebfcc" category="sidebar">그리드 확장</block>
   <block id="3b457f25d61c3797b404a7ae6ad6077a" category="sidebar">확장에 대해 알아보기</block>
-  <block id="0f3aa4e9ff7d459390158f9cedb9e457" category="sidebar">${post_edited_translations.segment}</block>
   <block id="8cfa3ba172fe9cccceb586ab3a874258" category="sidebar">확장 계획</block>
   <block id="54a21b9b68e61d77c932e0139bee64d8" category="sidebar">복제 데이터 확장 계획</block>
   <block id="cc26fd735cff28b2db143c44c02317fd" category="sidebar">이레이저 코딩 데이터의 확장 계획</block>
@@ -22626,19 +22504,16 @@
   <block id="7a7a963110f9ae62cce544133ba8e7ce" category="sidebar">스토리지 노드가 활성화되어 있는지 확인하십시오.</block>
   <block id="609dd6d6881ea957ff87d5c47cd020b6" category="sidebar">관리자 노드 데이터베이스 복사</block>
   <block id="84937182b41664790a3d510e3937a6aa" category="sidebar">소거 부호화 데이터의 재균형 조정</block>
-  <block id="79b23afb97ee05790731fc38c8f128a0" category="sidebar">${post_edited_translations.segment}</block>
   <block id="699445f9935032773e429163602d0956" category="sidebar">FabricPool가 있는 StorageGRID</block>
   <block id="ee4737a99df1f82d6dbc164235a6ae68" category="sidebar">구성 워크플로우</block>
   <block id="5ff075650637fe2852f24c989f1ce8aa" category="sidebar">FabricPool 클라우드 계층에 대한 정보</block>
   <block id="b991b22614a9cc2b043d061094459745" category="sidebar">설정 마법사 개요</block>
-  <block id="cc56a49e35aeb7f396fbb9e0c04c4216" category="sidebar">${post_edited_translations.segment}</block>
   <block id="38d35cd42f1d10729ce8519c163363eb" category="sidebar">StorageGRID 수동으로 구성</block>
   <block id="1b4578ce5d20514edb8659b72e2a6f1d" category="sidebar">S3 버킷 생성 및 액세스 키 얻기</block>
   <block id="b502dabad48662354f2527e47864cd58" category="sidebar">트래픽 분류 정책 생성</block>
   <block id="4090cf847fbc39487edb64f200ef8346" category="sidebar">StorageGRID용 ONTAP 구성</block>
   <block id="80f6089b7d0b806076795ac56421e39a" category="sidebar">DNS 서버 항목을 구성합니다</block>
   <block id="44a94f21d420046ece8c6b28350ef8c8" category="sidebar">StorageGRID의 FabricPool 모범 사례</block>
-  <block id="bade42d23dccad83b7ffd49f6f0a3159" category="sidebar">${post_edited_translations.segment}</block>
   <block id="53a6b25eab0c91ffb60f62add6c9d4bc" category="sidebar">로드 밸런싱 모범 사례</block>
   <block id="dacddf74926a64e3d163b945eb6c6beb" category="sidebar">ILM을 위한 모범 사례</block>
   <block id="53b7c2e08fa92b2fac3bccae217803a5" category="sidebar">글로벌 설정에 대한 모범 사례</block>
@@ -22762,7 +22637,6 @@
   <block id="b2eb68e37f145d5845a6151fdcb80024" category="sidebar">사용 중단 예정 - CreateBucket 규정 준수를 위한 요청 수정</block>
   <block id="5d5c44ce6fee5a7f9a9882fa64adf494" category="sidebar">더 이상 사용되지 않음 - GET 버킷 규정 준수 요청</block>
   <block id="e3e3b4e68e965c107203cbb5673b51ae" category="sidebar">더 이상 사용되지 않음 - PUT 버킷 규정 준수 요청</block>
-  <block id="f83e2e7c993092c3eb38c2a2aae88107" category="sidebar">${post_edited_translations.segment}</block>
   <block id="44ba47746c894b6428a84c4055c7d755" category="sidebar">예시 세션 정책</block>
   <block id="cd65228815385b6822786eaca38a0c7e" category="sidebar">감사 로그에 기록된 S3 작업</block>
   <block id="ca900f4351c6cc03061e99a9da3d9498" category="sidebar">Swift REST API</block>
@@ -22782,7 +22656,6 @@
   <block id="959022b7cadbb44099db32f6b5ca7b95" category="sidebar">자동 설치(VMware)</block>
   <block id="bcb0c78985658dbc723e97444e02e5ce" category="sidebar">가상 그리드 노드 배포</block>
   <block id="8693b53dee76e3c74a7f2a23365ae09f" category="sidebar">배포 환경(VMware)에 대한 정보를 수집합니다.</block>
-  <block id="6328e23edf1afec149199687f81701e8" category="sidebar">${post_edited_translations.segment}</block>
   <block id="1cc98231538b6e90860ed662772ece29" category="sidebar">StorageGRID 노드를 가상 머신(VMware)으로 배포</block>
   <block id="80954c7d37e239944ac5ecf8c7414b68" category="sidebar">예시 노드 구성 파일(Linux)</block>
   <block id="aa37e18b1283bb19bb0881bcd17db173" category="sidebar">StorageGRID 구성 확인(Linux)</block>
@@ -22811,7 +22684,6 @@
   <block id="5d10fe3401d52b56670b203b20ddb6bf" category="sidebar">그룹 관리</block>
   <block id="630c431f8c81838166a74bd64db32273" category="sidebar">테넌트 액세스 키</block>
   <block id="36fa6e532dbe9bb4287b5fda182c85f1" category="sidebar">S3 액세스 키 생성</block>
-  <block id="56a33b6ffec57c53fa5926a8f8497fb3" category="sidebar">${post_edited_translations.segment}</block>
   <block id="5ad67d725b3afe558f276b757c000ce2" category="sidebar">S3 액세스 키 삭제</block>
   <block id="cbcab49051c9d9db41d1c8ac6a3b5dfc" category="sidebar">다른 사용자의 S3 액세스 키 생성</block>
   <block id="19eef91b23d68fcb0f128b28ec294283" category="sidebar">다른 사용자의 S3 액세스 키 보기</block>
@@ -22848,10 +22720,138 @@
   <block id="48918682a3af4122b5019391353307ee" category="sidebar">업그레이드 계획 및 준비</block>
   <block id="bc108aeb1ee219f9cec70c55d37583c1" category="sidebar">업그레이드 완료 예상 시간</block>
   <block id="560c354df6232ad70f0ba58c9e9aebb1" category="sidebar">설치된 StorageGRID 버전 확인</block>
-  <block id="2922cd2aeff9b3dacb695262e29c55ef" category="sidebar">${post_edited_translations.segment}</block>
   <block id="7b873f3e2d53fbd90808684794da8248" category="sidebar">시스템 확인</block>
   <block id="04042e05ac1e677588b24adde7a89afd" category="sidebar">소프트웨어 업그레이드</block>
   <block id="8116d8dac2d473026d0ebe98ef012889" category="sidebar">Linux: RPM 또는 DEB 패키지 다운로드 및 설치</block>
   <block id="82716c406e53eb61022ea446465bdfa6" category="sidebar">업그레이드 수행</block>
   <block id="78681f15c170b0854c0fdeae71cf21b4" category="sidebar">업그레이드 문제 해결</block>
+  <block id="5a6eb601930dd1cdf7cec00663e9cf30" category="section-title">정책 설명에 ARN 사용</block>
+  <block id="33cc041c7751c0367a46702db2944922" category="list-text">S3 리소스 ARN을 지정하려면 다음 구문을 사용하십시오.</block>
+  <block id="5fd454cc381d6f990a6ce13f9769fbc3" category="list-text">별표(*)는 와일드카드로 사용하여 오브젝트 키 내에서 0개 이상의 문자와 일치시킬 수 있습니다.</block>
+  <block id="fe6793f820ee329160747c28c2d2199c" category="list-text">CHAR_LENGTH, CHARACTER_LENGTH</block>
+  <block id="a7c48ba367e019d004bfb0239b85f2b3" category="list-text">하위</block>
+  <block id="a07774c4ba1e6908ad5aed2b17a03db5" category="list-text">SUBSTRING</block>
+  <block id="9e43f5291e6fcb2ad99c8e3f91acd179" category="list-text">대문자</block>
+  <block id="8bf318ad4a97582f294facd4e0fe397e" category="paragraph">서버 측 암호화를 사용하려면 암호화 키 관리 방식에 따라 상호 배타적인 두 가지 옵션 중 하나를 선택할 수 있습니다.</block>
+  <block id="62c59ef2e3b5de99282c01988af52440" category="paragraph">StorageGRID가 모든 오브젝트 암호화 및 복호화 작업을 관리하지만, 사용자가 제공하는 암호화 키는 직접 관리해야 합니다.</block>
+  <block id="d0839b9e2f6cfe92ab6d6d7a2674a9e6" category="section-title">SSE 사용</block>
+  <block id="fe61d480929799af5116611fceafdafc" category="paragraph">StorageGRID에서 관리하는 고유 키로 오브젝트를 암호화하려면 다음 요청 헤더를 사용합니다.</block>
+  <block id="42864bda216a9bbc6c1c90c73955718d" category="paragraph">사용자가 관리하는 고유 키로 오브젝트를 암호화하려면 세 가지 요청 헤더를 사용합니다.</block>
+  <block id="25e24193d2ef85a88dcd7015f15fceb3" category="paragraph">SSE-C 요청 헤더는 다음 오브젝트 작업에서 지원됩니다.</block>
+  <block id="e3d83b842d25070743601d1731782027" category="section-title">고객이 제공하는 키를 사용하는 서버 측 암호화(SSE-C) 사용 시 고려 사항</block>
+  <block id="037d445a246dc6a532dae39bba904d11" category="list-text">응답의 ETag는 오브젝트 데이터의 MD5가 아닙니다.</block>
+  <block id="4f358682bbd405c1f8afe04ebda90829" category="summary">StorageGRID 환경에서 애플리케이션을 테스트하고 활성화하는 방법을 알아보십시오.</block>
+  <block id="4acae57d3119f0b81d2bfd14c9585f13" category="doc">StorageGRID 솔루션 및 리소스</block>
+  <block id="f9749857b99f9d96dd27eb669ac6b880" category="list-text">사이트 페이지에서 *사이트 이름*을 입력합니다.</block>
+  <block id="970e25014a85a62f70b28759ed5eb95b" category="list-text">사이트를 추가하려면 마지막 사이트 항목 옆에 있는 더하기 기호를 클릭하고 새 *사이트 이름* 텍스트 상자에 이름을 입력하세요.</block>
+  <block id="91c6994be17ffcfaf259d4034ace875f" category="admonition">그리드 노드가 누락된 경우, 해당 노드가 성공적으로 배포되었는지, 그리고 ADMIN_IP에 기본 관리 노드의 올바른 그리드 네트워크 IP 주소가 설정되어 있는지 확인하십시오.</block>
+  <block id="4a787029148683e3f2493463b8721eca" category="list-text">*승인*을 클릭합니다.</block>
+  <block id="d1b8f8ac0b3119eeb6ea110a4db884e9" category="list-text">그리드 노드의 관리 네트워크를 구성하려면 필요에 따라 관리 네트워크 섹션에서 설정을 추가하거나 업데이트하십시오.</block>
+  <block id="26d3cd377b1dae83774d756f08cac070" category="list-text">어플라이언스를 재부팅하십시오. 어플라이언스 설치 프로그램에서 *Advanced* &gt; *Reboot*을 선택하십시오.</block>
+  <block id="54345591a2a9c83a0c2b8dce80187304" category="paragraph">재부팅에는 몇 분 정도 소요될 수 있습니다.</block>
+  <block id="b0c4cff02578bc18154c8be8dc452f1e" category="paragraph">관리 노드나 게이트웨이 노드 등 다른 유형의 노드는 동일한 호스트에 배포하거나 필요에 따라 전용 호스트에 배포할 수 있습니다.</block>
+  <block id="553ce76e41b15044745c302f9ec38760" category="cell">LUN 목적</block>
+  <block id="ebec00d780c203d65a562e9b286cc908" category="cell">스토리지 카테고리</block>
+  <block id="26234ea46aa9bb1d4c4a2f6a21477d90" category="paragraph">총 노드 수 × 100GB</block>
+  <block id="7d3a49cf894d799795ce950c6315ec33" category="paragraph">이 호스트의 각 스토리지 노드당 3개</block>
+  <block id="589e7c1e974044ee2fe5ab6ebeab2ef8" category="paragraph">300 GB (노드당 100 GB)</block>
+  <block id="cb006c0fe8fe039a9d9441c441fdaacf" category="paragraph">12 TB (4 TB/LUN)</block>
+  <block id="ffcebbd41f4b2a93c29a0739039a2ed9" category="list-text">Linux 소프트웨어 기반 스토리지 노드는 1개에서 48개까지의 스토리지 볼륨을 가질 수 있습니다.</block>
+  <block id="795abd8527d2016d28484dbc5e818ccd" category="list-text">다중 사이트 그리드의 경우, 사이트당 하나 이상의 스토리지 노드가 오브젝트 및 메타데이터에 대해 구성됩니다.</block>
+  <block id="ab3bf05bbef49b3cdf87640599f3327b" category="paragraph">새 스토리지 노드의 볼륨 0에 공간을 할당할 때는 해당 노드의 모든 오브젝트 메타데이터 부분에 충분한 공간이 있는지 확인해야 합니다.</block>
+  <block id="fa0f2bd6681fde47bfcec08cdb1b5373" category="list-text">최소한 볼륨 0에는 4TB 이상을 할당해야 합니다.</block>
+  <block id="3a87772b372d3aab898a45a623113d18" category="paragraph">호스트에서 다음 설치 로그 파일을 확인할 수 있습니다.</block>
+  <block id="c4a6cb3032dad3689133693bb07cecf9" category="paragraph">*가상 머신 리소스 예약에 조정이 필요합니다*</block>
+  <block id="15448e788bf843024eb3bee5c3ec87de" category="paragraph">VM 호스트에 각 그리드 노드에 필요한 리소스가 충분히 확보되어 있다고 확신하는 경우, 각 가상 머신에 할당된 리소스를 수동으로 조정한 다음 가상 머신을 시작해 보십시오.</block>
+  <block id="39eeb4682c7a76aee1a3995961e8b1fd" category="list-text">가상 머신을 마우스 오른쪽 버튼으로 클릭하고 *설정 편집*을 선택합니다.</block>
+  <block id="ea2447f11604cf1132aa31ea739556aa" category="list-text">가상 머신 속성 창에서 *리소스* 탭을 선택합니다.</block>
+  <block id="2e4613f7392a95f40684ef91f4dff098" category="paragraph">그룹에 속한 사용자는 텍스트 상자에 지정한 권한을 부여받습니다.</block>
+  <block id="a35ca2d883a26c1d83440dcd59d855ec" category="list-text">플랫폼 서비스 엔드포인트에서 참조하는 리소스가 생성되었습니다.</block>
+  <block id="5f318e3f912769cfef1ac0d143e915ba" category="list-text">CAP(C2S Access Portal): 임시 자격 증명 URL, 서버 및 클라이언트 인증서, 클라이언트 키, 그리고 선택 사항인 클라이언트 개인 키 암호.</block>
+  <block id="2291502121a451acf21f13fceb58a2bb" category="paragraph">Kafka 엔드포인트의 경우 다음 자격 증명을 사용할 수 있습니다.</block>
+  <block id="ba6220efd7998f014b1b0cc067a07cae" category="list-text">SASL/SCRAM-SHA-512: 사용자 이름 및 비밀번호</block>
+  <block id="3a211cfae441c579685eec621f0aafbc" category="paragraph">엔드포인트가 지원하는 플랫폼 서비스 유형은 엔드포인트 페이지에 나열될 때 엔드포인트 이름 옆에 표시되므로 이름에 해당 정보를 포함할 필요가 없습니다.</block>
+  <block id="1a0780ab75598e4a8b6a8c97077cb5c3" category="list-text">*URI* 필드에 엔드포인트의 고유 리소스 식별자(URI)를 지정합니다.</block>
+  <block id="ed55c806c81e1e402cf834c707df2f2b" category="paragraph">다음 형식 중 하나를 사용하십시오.</block>
+  <block id="188c9bad27f84e6fa6749495bf816b7c" category="cell">인증 유형</block>
+  <block id="2daf1cb573c2c61422faf64610cf9402" category="cell">자격 증명</block>
+  <block id="864021d1cb190319b62722e58e59a8bf" category="list-text">비밀 액세스 키</block>
+  <block id="886e1f6bb18d64d485b417253d120b1f" category="paragraph">대상에 대한 연결을 인증하기 위해 사용자 이름과 비밀번호를 사용합니다.</block>
+  <block id="f8899d8393deb2622a5d1168c73cbfe7" category="paragraph">CAP (C2S Access Portal)</block>
+  <block id="9590ba32e1ab584e072ce2c2e4bde722" category="list-text">서버 CA 인증서(PEM 파일 업로드)</block>
+  <block id="57b40f4823494c9760e4b52e012fdaa7" category="paragraph">대상에 대한 연결을 인증하기 위해 일반 텍스트로 된 사용자 이름과 비밀번호를 사용합니다.</block>
+  <block id="bfdcc87be421824ef4e46bd55d1c3b9f" category="paragraph">챌린지-응답 프로토콜과 SHA-256 해싱을 사용하는 사용자 이름과 암호를 사용하여 대상에 대한 연결을 인증합니다.</block>
+  <block id="322732c6ced0ff86e60223b96ea7caa8" category="paragraph">연결을 보호하려면 운영 체제에 설치된 기본 Grid CA 인증서를 사용하십시오.</block>
+  <block id="c49be126ca0ab99ca3fdbbdeca07fc03" category="paragraph">*mTLS*를 선택하면 이러한 옵션을 사용할 수 있습니다.</block>
+  <block id="00e2d9115e4d41a5bdeca4f805111cae" category="list-text">이 버킷의 오브젝트에 대해 수행되는 작업의 일관성을 선택하십시오.</block>
+  <block id="00df0bf95754971fb6e908e21bd757eb" category="inline-link-macro">백그라운드 빈 버킷 삭제</block>
+  <block id="33c2a864ae2ddf6f74c76a649b9f364e" category="list-text">버킷 세부 정보 페이지에서 *버킷 액세스* &gt; *버킷 정책*을 선택합니다.</block>
+  <block id="4486b1fbe28a92fee2e2624c871f9151" category="summary">필요에 따라 테넌트 그룹을 관리하여 그룹을 보고, 편집하고, 복제하는 등의 작업을 수행할 수 있습니다.</block>
+  <block id="52735b57afe1bcf7e761b2bd7ad05f9b" category="paragraph">모든 버킷 관리</block>
+  <block id="b2d014899b71e474abc60f742e307824" category="section-title">권한이 부족한 엔드포인트 자격 증명</block>
+  <block id="b113b51a42f6cb20b3cbe4a50684ca0a" category="inline-link-macro">새 키 생성</block>
+  <block id="3b1045776171686a82fd2936f37f3242" category="inline-link-macro">접근 정책</block>
+  <block id="18893b82f67f6a7fbebd0b0aeb0c8e68" category="list-text">브랜치 버킷의 경우 그리드 간 복제가 지원되지 않습니다.</block>
+  <block id="fd96f5504cda6cc9a5c54973a3c685e1" category="section-title">브랜치 버킷 사용 예시</block>
+  <block id="50fbcd9e1976e7c0c41e4805582b2a54" category="section-title">브랜치 버킷의 오브젝트에 대한 작업</block>
+  <block id="010a1606882b7fabb77577145f6b67c3" category="paragraph">특정 오브젝트 버전은 브랜치 버킷에 대해서만 삭제됩니다.</block>
+  <block id="9dd439dfc2ba8a57ed0ad7924476238f" category="paragraph">HEAD/GET은 특정 오브젝트 버전을 반환합니다(기본 버킷 오브젝트에는 영향을 미치지 않음).</block>
+  <block id="352ac6f8c0f6a9aab7d95ac7fbd1ee66" category="paragraph">이 표는 문제를 정의하기 위해 수집할 수 있는 정보 유형의 예시를 제공합니다.</block>
+  <block id="9c3ac4c8258e905311ecdf144caf02ed" category="paragraph">이런 문제는 처음 봅니다.</block>
+  <block id="85f35fd39704e588acd8b04f62f6b199" category="paragraph">평균 쿼리 지연 시간</block>
+  <block id="10cc29c22dd3d521c95c18985100aad5" category="list-text">클라이언트가 이전에 성공적으로 연결된 적이 있습니까?</block>
+  <block id="603976aeba9bfdad981f52c1ffac942a" category="paragraph">그리드 관리자 상단에서 도움말 아이콘을 선택한 다음 *정보*를 선택하면 StorageGRID 버전을 확인할 수 있습니다.</block>
+  <block id="a1e581c3b69f6a41f7b075cd8275c503" category="paragraph">기본 정보</block>
+  <block id="54a70cd052bd55727f712c0e4bd8f19a" category="paragraph">시스템 또는 시스템 환경에 대한 최근 변경 사항을 요약한 타임라인을 만드십시오.</block>
+  <block id="e296ae2c06db7d039be70a412b2c22a7" category="list-text">메시지에 포함된 UUID 값을 확인하십시오.</block>
+  <block id="8c4d3c282730ed58400dc2b25ab80a28" category="list-text">UUID를 사용하여 손실된 오브젝트의 메타데이터를 조회합니다.</block>
+  <block id="9cd50eff9a14760e909290797605084c" category="inline-xref">분실 가능성이 있는 오브젝트 카운터를 재설정합니다.</block>
+  <block id="2e9b049b3f64f54a138991a61b5052fe" category="inline-link-macro">스토리지 볼륨 알림</block>
+  <block id="8f53eff36f564cd695f4e4881564b48c" category="section-title">경고 해결</block>
+  <block id="4cea76ec9a62ee048316984426020a2f" category="paragraph">이러한 조건에서:</block>
+  <block id="3f2c42283defb9d5c10a31c33aaa2658" category="list-text">*알림* &gt; *현재*를 선택합니다.</block>
+  <block id="9d425c6001c325d2240cf2219c5c8111" category="paragraph">알림 페이지가 나타납니다.</block>
+  <block id="cccfa18de56a7ae0b4374a7878e0ad3f" category="list-text">이 알림에 대한 지표의 현재 값</block>
+  <block id="d111264227bb1a69fac973a38b32f887" category="paragraph">Syslog 레코드가 더 이상 syslog 서버로 전달되지 않으며 StorageGRID가 그 원인을 파악할 수 없습니다.</block>
+  <block id="d9f0b788b1530a17d65386edf38b11dc" category="list-text">스토리지 노드 서비스 해제</block>
+  <block id="72771371d63f8664fb186f7d8f23dea4" category="paragraph">이러한 절차가 진행되는 동안 오브젝트 존재 여부 확인은 유용한 정보를 제공하지 않습니다.</block>
+  <block id="122b5b3835b77a3d04b382a64bbbd7c7" category="list-text">그리드 구성을 변경하지 마십시오.</block>
+  <block id="81c57fb41b83d9ce9fbb0be21b5a7236" category="doc">StorageGRID 소프트웨어 업그레이드</block>
+  <block id="4c0b2305d5d82090bf58ef8690f6cc66" category="paragraph">업그레이드를 수행하면 StorageGRID 시스템의 모든 노드가 업그레이드됩니다.</block>
+  <block id="fcb72f1b650324bb9b71cd13eb987ff1" category="paragraph">StorageGRID 12.0의 새로운 기능 및 개선 사항을 알아보려면 다음 항목을 검토하고, 더 이상 사용되지 않거나 제거된 기능이 있는지 확인하고, StorageGRID API의 변경 사항을 알아보십시오.</block>
+  <block id="6f8ea3a3707e396571fa97327db4e9c0" category="paragraph">Linux 호스트의 공간을 확보하려면 더 이상 필요하지 않은 이전 버전의 StorageGRID 설치 아카이브를 제거할 수 있습니다.</block>
+  <block id="2db94cdd9919044cdccf6cd1d4d77cfd" category="paragraph">첫 번째 단계로, Grid Manager에서 StorageGRID 업그레이드 페이지에 액세스하십시오.</block>
+  <block id="d6a9af18b56ebb20f3eaa3d49197fb56" category="list-text">*파일 선택* 단계에서 업데이트 경로를 검토합니다.</block>
+  <block id="24b532e04f2600b7c2e900a23fbf9944" category="sidebar">Grid CA 인증서 복사 또는 다운로드</block>
+  <block id="2bd0e3a490ccf2a391e03fe0f26c851d" category="sidebar">보안 설정 구성</block>
+  <block id="b9a079c98a41168993557b200663b34c" category="sidebar">KMS 관리</block>
+  <block id="e5256c397ad416ef236b6c65a82aeb42" category="sidebar">S3 애플리케이션 설정 마법사에 액세스하고 완료합니다</block>
+  <block id="ff2ec8a8517859297752a88be4e642e5" category="sidebar">HA 그룹이란 무엇인가요?</block>
+  <block id="a26052d98fc7162c7dc1effd73b46fdf" category="sidebar">HA 그룹은 어떻게 사용되나요?</block>
+  <block id="4b78c647b2f30938e559c9392e58ce70" category="sidebar">로드 밸런싱 관리</block>
+  <block id="7f93c34e8eb36bab99ef5cf026d4b926" category="sidebar">네트워크 및 연결 관리</block>
+  <block id="e2a7e1b0e5f6f59b627d2fc40fab294f" category="sidebar">네트워크 설정 구성</block>
+  <block id="7fe57dc7b83566b3573d1b2010b8469c" category="sidebar">스토리지 노드 관리</block>
+  <block id="b8c6122ad2b1950751f02ecb3fddfbe8" category="sidebar">스토리지 볼륨 워터마크란 무엇입니까?</block>
+  <block id="bc262af29d5550b05669719db323afca" category="sidebar">메타데이터 예약 공간 설정 늘리기</block>
+  <block id="1e68f720ef5957cd537e6eb5ebdf3cc0" category="sidebar">여러 관리 노드 사용</block>
+  <block id="03b227459e4fde42a54ff92673c0ed9e" category="sidebar">기본 관리 노드 식별</block>
+  <block id="72f6cba2c28aaaec8794f67649f45bd9" category="sidebar">감사 메시지 흐름 및 보존</block>
+  <block id="ad0635e034a4a3632dd61483a3e1bb72" category="sidebar">감사 메시지 형식</block>
+  <block id="43e9c4a674688908c439631161649671" category="sidebar">이벤트별 데이터</block>
+  <block id="cfe4a602ab6ac6eb1b5c860001ab7257" category="sidebar">감사 메시지의 공통 요소</block>
+  <block id="6ac7aa726e17c0618b6d0c4fd5f1870d" category="sidebar">감사 메시지 및 오브젝트 수명 주기</block>
+  <block id="8ecb9cd99d96fe52b21124497a1c6dd9" category="sidebar">오브젝트 검색 트랜잭션</block>
+  <block id="1f5a3352a4f930406964a8ab4676ab7f" category="sidebar">메시지 설명</block>
+  <block id="afc29737a400dada15106eef4528477c" category="sidebar">감사 메시지 참조</block>
+  <block id="db2e7ccd80194f16efbb9ff3b88fa25d" category="sidebar">CBRB: 오브젝트 수신 시작</block>
+  <block id="283480314f6ec8df609d8c133fd93dad" category="sidebar">SCMT: 오브젝트 저장소 커밋</block>
+  <block id="0f3aa4e9ff7d459390158f9cedb9e457" category="sidebar">StorageGRID 시스템 확장</block>
+  <block id="79b23afb97ee05790731fc38c8f128a0" category="sidebar">확장 오류 해결</block>
+  <block id="cc56a49e35aeb7f396fbb9e0c04c4216" category="sidebar">마법사에 액세스하여 완료합니다.</block>
+  <block id="bade42d23dccad83b7ffd49f6f0a3159" category="sidebar">HA 그룹을 위한 모범 사례</block>
+  <block id="f83e2e7c993092c3eb38c2a2aae88107" category="sidebar">액세스 정책 관리</block>
+  <block id="6328e23edf1afec149199687f81701e8" category="sidebar">배포를 위한 노드 구성 파일 생성(Linux)</block>
+  <block id="56a33b6ffec57c53fa5926a8f8497fb3" category="sidebar">S3 액세스 키 보기</block>
+  <block id="2922cd2aeff9b3dacb695262e29c55ef" category="sidebar">필요한 자료를 준비합니다</block>
 </blocks>

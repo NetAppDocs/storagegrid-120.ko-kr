@@ -120,7 +120,7 @@ syslog 서버에서 수신한 서버 인증서가 사용자가 제공한 CA 인�
  a| 
 전달 중단됨
  a| 
-${post_edited_translations.segment}
+Syslog 레코드가 더 이상 syslog 서버로 전달되지 않으며 StorageGRID가 그 원인을 파악할 수 없습니다.
 
 이 오류와 함께 제공된 디버깅 로그를 검토하여 근본 원인을 파악해 보십시오.
 

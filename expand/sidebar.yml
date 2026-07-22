@@ -4,7 +4,7 @@ title: 그리드 확장
 url: "/landing-expand/index.html"
 entries:
 - title: 확장에 대해 알아보기
-  pdf-filename: "${post_edited_translations.segment}"
+  pdf-filename: StorageGRID 시스템 확장
   url: "/expand/index.html"
 - title: 확장 계획
   entries:
@@ -58,5 +58,5 @@ entries:
     url: "/expand/copying-audit-logs.html"
   - title: 소거 부호화 데이터의 재균형 조정
     url: "/expand/rebalancing-erasure-coded-data-after-adding-storage-nodes.html"
-- title: "${post_edited_translations.segment}"
+- title: 확장 오류 해결
   url: "/expand/contacting-technical-support.html"

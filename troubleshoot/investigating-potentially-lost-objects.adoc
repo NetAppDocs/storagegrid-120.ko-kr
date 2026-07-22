@@ -82,7 +82,7 @@ CAUTION: 분실된 오브젝트가 10개 이상인 경우 기술 지원에 문�
 
 --
 .. grep을 사용하여 Object Lost(OLST) 감사 로그 메시지를 추출합니다. 입력하십시오: `grep OLST audit_file_name`
-.. ${post_edited_translations.segment}
+.. 메시지에 포함된 UUID 값을 확인하십시오.
 +
 [listing]
 ----
@@ -93,7 +93,7 @@ Admin: # grep OLST audit.log
 ----
 
 
-. ${post_edited_translations.segment}
+. UUID를 사용하여 손실된 오브젝트의 메타데이터를 조회합니다.
 +
 .. *ILM* > *객체 메타데이터 조회*를 선택합니다.
 .. UUID를 입력하고 *조회*를 선택합니다.
@@ -109,7 +109,7 @@ Admin: # grep OLST audit.log
  a| 
 해당 객체를 찾을 수 없는 경우 "ERROR":""라는 메시지가 반환됩니다.
 
-해당 객체를 찾을 수 없는 경우, <<reset-lost-obj-count,${post_edited_translations.segment}>>경고를 해제하십시오. 객체가 없다는 것은 해당 객체가 의도적으로 삭제되었음을 나타냅니다.
+해당 객체를 찾을 수 없는 경우, <<reset-lost-obj-count,분실 가능성이 있는 오브젝트 카운터를 재설정합니다.>>경고를 해제하십시오. 객체가 없다는 것은 해당 객체가 의도적으로 삭제되었음을 나타냅니다.
 
 
 
@@ -120,7 +120,7 @@ Admin: # grep OLST audit.log
 
 객체가 존재하는지 확인하십시오. 출력에 표시된 노드 ID와 파일 경로를 사용하여 객체 파일이 지정된 위치에 있는지 확인하십시오.
 
-객체가 존재하는 경우, <<reset-lost-obj-count,${post_edited_translations.segment}>> 경고를 해제하십시오.
+객체가 존재하는 경우, <<reset-lost-obj-count,분실 가능성이 있는 오브젝트 카운터를 재설정합니다.>> 경고를 해제하십시오.
 
 
 

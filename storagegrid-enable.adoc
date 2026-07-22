@@ -2,9 +2,9 @@
 sidebar: sidebar 
 permalink: storagegrid-enable.html 
 keywords: storagegrid, how to enable, third-party solutions, tools, applications, examples, resources 
-summary: ${post_edited_translations.segment} 
+summary: StorageGRID 환경에서 애플리케이션을 테스트하고 활성화하는 방법을 알아보십시오. 
 ---
-= ${post_edited_translations.segment}
+= StorageGRID 솔루션 및 리소스
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,4 +14,4 @@ summary: ${post_edited_translations.segment}
 
 
 [role="lead"]
- https://docs.netapp.com/us-en/storagegrid-enable/index.html["${post_edited_translations.segment}"^]로 이동하여 StorageGRID 환경에서 애플리케이션을 테스트하고 활성화하는 방법을 알아보십시오.
+ https://docs.netapp.com/us-en/storagegrid-enable/index.html["StorageGRID 솔루션 및 리소스"^]로 이동하여 StorageGRID 환경에서 애플리케이션을 테스트하고 활성화하는 방법을 알아보십시오.

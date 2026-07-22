@@ -11,7 +11,7 @@ entries:
   entries:
   - title: 설정 마법사 개요
     url: "/fabricpool/use-fabricpool-setup-wizard.html"
-  - title: "${post_edited_translations.segment}"
+  - title: 마법사에 액세스하여 완료합니다.
     url: "/fabricpool/use-fabricpool-setup-wizard-steps.html"
 - title: StorageGRID 수동으로 구성
   entries:
@@ -33,7 +33,7 @@ entries:
   url: "/fabricpool/configure-dns-server.html"
 - title: StorageGRID의 FabricPool 모범 사례
   entries:
-  - title: "${post_edited_translations.segment}"
+  - title: HA 그룹을 위한 모범 사례
     url: "/fabricpool/best-practices-for-high-availability-groups.html"
   - title: 로드 밸런싱 모범 사례
     url: "/fabricpool/best-practices-for-load-balancing.html"

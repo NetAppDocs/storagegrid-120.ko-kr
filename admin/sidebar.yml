@@ -118,13 +118,13 @@ entries:
       url: "/admin/configuring-custom-server-certificate-for-grid-manager-tenant-manager.html"
     - title: S3 API 인증서 구성
       url: "/admin/configuring-custom-server-certificate-for-storage-node.html"
-    - title: "${post_edited_translations.segment}"
+    - title: Grid CA 인증서 복사 또는 다운로드
       url: "/admin/copying-storagegrid-system-ca-certificate.html"
     - title: FabricPool을 위한 StorageGRID 인증서 구성
       url: "/admin/configuring-storagegrid-certificates-for-fabricpool.html"
     - title: 클라이언트 인증서 구성
       url: "/admin/configuring-administrator-client-certificates.html"
-  - title: "${post_edited_translations.segment}"
+  - title: 보안 설정 구성
     entries:
     - title: TLS 및 SSH 정책 관리
       url: "/admin/manage-tls-ssh-policy.html"
@@ -149,7 +149,7 @@ entries:
       url: "/admin/kms-configuring-storagegrid-as-client.html"
     - title: 키 관리 서버(KMS) 추가
       url: "/admin/kms-adding.html"
-    - title: "${post_edited_translations.segment}"
+    - title: KMS 관리
       url: "/admin/kms-managing.html"
   - title: 프록시 설정 관리
     entries:
@@ -202,20 +202,20 @@ entries:
     entries:
     - title: S3 설정 마법사 고려 사항 및 요구 사항
       url: "/admin/use-s3-setup-wizard.html"
-    - title: "${post_edited_translations.segment}"
+    - title: S3 애플리케이션 설정 마법사에 액세스하고 완료합니다
       url: "/admin/use-s3-setup-wizard-steps.html"
   - title: HA 그룹 관리
     entries:
-    - title: "${post_edited_translations.segment}"
+    - title: HA 그룹이란 무엇인가요?
       pdf-filename: 고가용성(HA) 그룹 관리
       url: "/admin/managing-high-availability-groups.html"
-    - title: "${post_edited_translations.segment}"
+    - title: HA 그룹은 어떻게 사용되나요?
       url: "/admin/how-ha-groups-are-used.html"
     - title: HA 그룹에 대한 구성 옵션
       url: "/admin/configuration-options-for-ha-groups.html"
     - title: HA 그룹 구성
       url: "/admin/configure-high-availability-group.html"
-  - title: "${post_edited_translations.segment}"
+  - title: 로드 밸런싱 관리
     entries:
     - title: 로드 밸런싱 고려 사항
       url: "/admin/managing-load-balancing.html"
@@ -225,10 +225,10 @@ entries:
     url: "/admin/configuring-s3-api-endpoint-domain-names.html"
   - title: '요약: 클라이언트 연결을 위한 IP 주소 및 포트'
     url: "/admin/summary-ip-addresses-and-ports-for-client-connections.html"
-- title: "${post_edited_translations.segment}"
+- title: 네트워크 및 연결 관리
   entries:
-  - title: "${post_edited_translations.segment}"
-    pdf-filename: "${post_edited_translations.segment}"
+  - title: 네트워크 설정 구성
+    pdf-filename: 네트워크 및 연결 관리
     url: "/admin/configuring-network-settings.html"
   - title: StorageGRID 네트워크 가이드라인
     url: "/admin/guidelines-for-storagegrid-networks.html"
@@ -270,18 +270,18 @@ entries:
     url: "/admin/troubleshooting-autosupport-messages.html"
   - title: StorageGRID를 통해 E-Series AutoSupport 패키지 전송
     url: "/admin/sending-eseries-autosupport-messages-through-storagegrid.html"
-- title: "${post_edited_translations.segment}"
+- title: 스토리지 노드 관리
   entries:
   - title: 저장 옵션 사용
-    pdf-filename: "${post_edited_translations.segment}"
+    pdf-filename: 스토리지 노드 관리
     entries:
     - title: 객체 분할이란 무엇인가
       url: "/admin/what-object-segmentation-is.html"
-    - title: "${post_edited_translations.segment}"
+    - title: 스토리지 볼륨 워터마크란 무엇입니까?
       url: "/admin/what-storage-volume-watermarks-are.html"
   - title: 객체 메타데이터 저장소 관리
     url: "/admin/managing-object-metadata-storage.html"
-  - title: "${post_edited_translations.segment}"
+  - title: 메타데이터 예약 공간 설정 늘리기
     url: "/admin/increasing-metadata-reserved-space-setting.html"
   - title: 저장된 객체 압축
     url: "/admin/configuring-stored-object-compression.html"
@@ -289,7 +289,7 @@ entries:
     url: "/admin/managing-full-storage-nodes.html"
 - title: 관리자 노드 관리
   entries:
-  - title: "${post_edited_translations.segment}"
+  - title: 여러 관리 노드 사용
     url: "/admin/using-multiple-admin-nodes.html"
-  - title: "${post_edited_translations.segment}"
+  - title: 기본 관리 노드 식별
     url: "/admin/identifying-primary-admin-node.html"

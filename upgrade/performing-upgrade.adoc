@@ -24,7 +24,7 @@ CAUTION: 용량을 늘리기 위해 스토리지를 급히 확장해야 하는 �
 [[access-storagegrid-upgrade-page]]
 == StorageGRID 업그레이드 페이지에 액세스합니다
 
-${post_edited_translations.segment}
+첫 번째 단계로, Grid Manager에서 StorageGRID 업그레이드 페이지에 액세스하십시오.
 
 .단계
 . link:../admin/web-browser-requirements.html["지원되는 웹 브라우저"]을(를) 사용하여 Grid Manager에 로그인합니다.
@@ -43,7 +43,7 @@ StorageGRID 업그레이드 페이지의 업데이트 경로는 최신 StorageGR
 TIP: 업데이트 경로가 표시되지 않으면 브라우저가 NetApp 지원 사이트에 액세스할 수 없거나 AutoSupport 페이지(*지원* > *도구* > *AutoSupport* > *설정*)의 *소프트웨어 업데이트 확인* 확인란이 비활성화되어 있을 수 있습니다.
 
 .단계
-. ${post_edited_translations.segment}
+. *파일 선택* 단계에서 업데이트 경로를 검토합니다.
 . 다운로드 파일 섹션에서 각 *다운로드* 링크를 선택하여 NetApp 지원 사이트에서 필요한 파일을 다운로드하십시오.
 +
 업데이트 경로가 표시되지 않으면  https://mysupport.netapp.com/site/products/all/details/storagegrid/downloads-tab["NetApp 다운로드: StorageGRID"^]로 이동하여 새 버전이나 핫픽스를 사용할 수 있는지 확인하고 필요한 파일을 다운로드하십시오.

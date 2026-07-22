@@ -102,7 +102,7 @@ entries:
       url: "/s3/deprecated-get-bucket-compliance-request.html"
     - title: 더 이상 사용되지 않음 - PUT 버킷 규정 준수 요청
       url: "/s3/deprecated-put-bucket-compliance-request.html"
-- title: "${post_edited_translations.segment}"
+- title: 액세스 정책 관리
   entries:
   - title: 액세스 정책 사용
     url: "/s3/use-access-policies.html"

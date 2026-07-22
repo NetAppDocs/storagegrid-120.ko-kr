@@ -42,7 +42,7 @@ NOTE: 버킷의 일관성을 변경하면 변경 이후에 수집된 객체만 �
 버킷 상세 정보 페이지가 나타납니다.
 
 . *버킷 옵션* 탭에서 ** 아코디언을 선택합니다.
-. ${post_edited_translations.segment}
+. 이 버킷의 오브젝트에 대해 수행되는 작업의 일관성을 선택하십시오.
 +
 ** *모두*: 최고 수준의 일관성을 제공합니다. 모든 노드가 데이터를 즉시 수신하며, 그렇지 않을 경우 요청이 실패합니다.
 ** *Strong-global*: 모든 사이트에서 모든 클라이언트 요청에 대해 쓰기 후 읽기 일관성을 보장합니다.
@@ -63,7 +63,7 @@ NOTE: 버킷의 일관성을 변경하면 변경 이후에 수집된 객체만 �
 
 다음 버킷 설정은 기본적으로 *강력한* 일관성을 사용합니다. 사이트 내에서 두 개 이상의 스토리지 노드를 사용할 수 없거나 사이트를 사용할 수 없는 경우 이러한 설정을 변경해도 적용되지 않을 수 있습니다.
 
-* link:deleting-s3-bucket-objects.html["${post_edited_translations.segment}"]
+* link:deleting-s3-bucket-objects.html["백그라운드 빈 버킷 삭제"]
 * link:enabling-or-disabling-last-access-time-updates.html["최종 액세스 시간"]
 * link:../s3/create-s3-lifecycle-configuration.html["버킷 수명 주기"]
 * link:../s3/use-access-policies.html["버킷 정책"]

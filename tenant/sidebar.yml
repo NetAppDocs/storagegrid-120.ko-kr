@@ -52,7 +52,7 @@ entries:
     url: "/tenant/managing-s3-access-keys.html"
   - title: S3 액세스 키 생성
     url: "/tenant/creating-your-own-s3-access-keys.html"
-  - title: "${post_edited_translations.segment}"
+  - title: S3 액세스 키 보기
     url: "/tenant/viewing-your-s3-access-keys.html"
   - title: S3 액세스 키 삭제
     url: "/tenant/deleting-your-own-s3-access-keys.html"
