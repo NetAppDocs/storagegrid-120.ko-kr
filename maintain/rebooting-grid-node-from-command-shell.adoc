@@ -1,0 +1,37 @@
+---
+permalink: maintain/rebooting-grid-node-from-command-shell.html 
+sidebar: sidebar 
+keywords: storagegrid, recover, reboot node, command shell reboot 
+summary: 재부팅 작업을 더 자세히 모니터링해야 하거나 Grid Manager에 액세스할 수 없는 경우 그리드 노드에 로그인하여 명령 셸에서 서버 관리자 재부팅 명령을 실행할 수 있습니다. 
+---
+= 명령 셸에서 StorageGRID 노드 재부팅
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+재부팅 작업을 더 자세히 모니터링해야 하거나 Grid Manager에 액세스할 수 없는 경우 그리드 노드에 로그인하여 명령 셸에서 서버 관리자 재부팅 명령을 실행할 수 있습니다.
+
+.시작하기 전에
+You have the `Passwords.txt` 파일을 가지고 계시네요.
+
+.단계
+. 그리드 노드에 로그인합니다.
++
+.. 다음 명령을 입력합니다. `ssh admin@_grid_node_IP_`
+..  `Passwords.txt` 파일에 나와 있는 비밀번호를 입력하십시오.
+.. 루트 권한으로 전환하려면 다음 명령을 입력하십시오. `su -`
+..  `Passwords.txt` 파일에 나와 있는 비밀번호를 입력하십시오.
+
+
++
+루트 계정으로 로그인하면 프롬프트가  `$`에서  `#`로 변경됩니다.
+
+. 선택적으로 서비스를 중지할 수 있습니다. `service servermanager stop`
++
+서비스 중지는 선택 사항이지만 권장되는 단계입니다. 서비스 종료에는 최대 15분이 소요될 수 있으며, 다음 단계에서 노드를 재부팅하기 전에 시스템에 원격으로 로그인하여 종료 프로세스를 모니터링하는 것이 좋습니다.
+
+. 그리드 노드를 재부팅하세요: `reboot`
+. 명령 셸에서 로그아웃합니다. `exit`
+

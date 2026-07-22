@@ -1,0 +1,39 @@
+---
+permalink: tenant/editing-group-name.html 
+sidebar: sidebar 
+keywords: how to edit tenant group name 
+summary: 그룹의 표시 이름은 수정할 수 있습니다. 하지만 그룹의 고유 이름은 수정할 수 없습니다. 
+---
+= StorageGRID에서 테넌트 그룹 이름 편집
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+그룹의 표시 이름은 수정할 수 있습니다. 하지만 그룹의 고유 이름은 수정할 수 없습니다.
+
+.시작하기 전에
+* 현재 link:../admin/web-browser-requirements.html["지원되는 웹 브라우저"]을(를) 사용하여 테넌트 관리자에 로그인했습니다.
+* 귀하는 루트 액세스 권한이 있는 사용자 그룹에 속해 있습니다. link:tenant-management-permissions.html["테넌트 관리 권한"]을 참조하십시오.
+
+
+.단계
+. *액세스 관리* > *그룹*을 선택합니다.
+. 표시 이름을 수정하려는 그룹의 확인란을 선택하세요.
+. * 작업 * > * 그룹 이름 편집 * 을 선택합니다.
++
+그룹 이름 편집 대화 상자가 나타납니다.
+
++
+image:edit_group_name.png["그룹 이름 편집"]
+
+. 로컬 그룹을 편집하는 경우 필요에 따라 표시 이름을 업데이트하십시오.
++
+그룹의 고유 이름은 변경할 수 없습니다. 연합 그룹의 표시 이름은 편집할 수 없습니다.
+
+. *변경 사항 저장*을 선택합니다.
++
+페이지 오른쪽 상단에 확인 메시지가 나타납니다.
+
+

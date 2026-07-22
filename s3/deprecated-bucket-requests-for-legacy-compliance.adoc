@@ -1,0 +1,44 @@
+---
+permalink: s3/deprecated-bucket-requests-for-legacy-compliance.html 
+sidebar: sidebar 
+keywords: S3 REST API, S3 operations, deprecated bucket requests 
+summary: StorageGRID 기존 규정 준수 기능을 사용하여 생성된 버킷을 관리하려면 StorageGRID S3 REST API를 사용해야 할 수도 있습니다. 
+---
+= 기존 StorageGRID 규정 준수를 위한 더 이상 사용되지 않는 버킷 요청
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+StorageGRID 기존 규정 준수 기능을 사용하여 생성된 버킷을 관리하려면 StorageGRID S3 REST API를 사용해야 할 수도 있습니다.
+
+
+
+[[compliance-feature-deprecated]]
+== 규정 준수 기능이 더 이상 사용되지 않습니다.
+
+이전 StorageGRID 버전에서 제공되었던 StorageGRID 규정 준수 기능은 더 이상 사용되지 않으며 S3 Object Lock으로 대체되었습니다.
+
+이전에 전역 규정 준수 설정을 활성화한 경우, StorageGRID 11.6에서는 전역 S3 객체 잠금 설정이 활성화됩니다. 규정 준수가 활성화된 새 버킷은 더 이상 생성할 수 없습니다. 하지만 필요한 경우 StorageGRID S3 REST API를 사용하여 기존의 레거시 규정 준수 버킷을 관리할 수 있습니다.
+
+* link:use-s3-api-for-s3-object-lock.html["S3 REST API를 사용하여 S3 Object Lock 구성"]
+* link:../ilm/index.html["ILM을 사용하여 객체 관리"]
+* https://kb.netapp.com/Advice_and_Troubleshooting/Hybrid_Cloud_Infrastructure/StorageGRID/How_to_manage_legacy_Compliant_buckets_in_StorageGRID_11.5["NetApp 기술 자료: StorageGRID 11.5에서 기존 규정 준수 버킷을 관리하는 방법"^]
+
+
+더 이상 사용되지 않는 규정 준수 요청:
+
+* link:../s3/deprecated-put-bucket-request-modifications-for-compliance.html["사용 중단됨 - 규정 준수를 위한 PUT 버킷 요청 수정"]
++
+SGCompliance XML 요소는 더 이상 사용되지 않습니다. 이전에는 PUT Bucket 요청의 선택적 XML 요청 본문에 이 StorageGRID 사용자 지정 요소를 포함하여 규정 준수 버킷을 생성할 수 있었습니다.
+
+* link:../s3/deprecated-get-bucket-compliance-request.html["사용 중단됨 - GET 버킷 규정 준수"]
++
+GET 버킷 규정 준수 요청은 더 이상 사용되지 않습니다. 하지만 기존 레거시 규정 준수 버킷에 현재 적용 중인 규정 준수 설정을 확인하려면 이 요청을 계속 사용할 수 있습니다.
+
+* link:../s3/deprecated-put-bucket-compliance-request.html["사용 중단됨 - PUT Bucket compliance"]
++
+PUT 버킷 규정 준수 요청은 더 이상 사용되지 않습니다. 하지만 기존의 레거시 규정 준수 버킷에 대한 규정 준수 설정을 수정하는 데에는 이 요청을 계속 사용할 수 있습니다. 예를 들어 기존 버킷에 법적 보존 조치를 적용하거나 보존 기간을 늘릴 수 있습니다.
+
+

@@ -1,0 +1,148 @@
+---
+section: audit
+title: 감사 로그 검토
+entries:
+- title: 감사 메시지 및 로그
+  pdf-filename: StorageGRID 감사 로그 검토
+  url: "/audit/index.html"
+- title: "${post_edited_translations.segment}"
+  url: "/audit/audit-message-flow-and-retention.html"
+- title: 감사 로그 파일 액세스
+  url: "/audit/accessing-audit-log-file.html"
+- title: 감사 로그 파일 순환
+  url: "/audit/audit-log-file-rotation.html"
+- title: 감사 로그 파일 형식
+  entries:
+  - title: 감사 로그 형식 예시
+    pdf-filename: 감사 로그 파일 형식
+    url: "/audit/audit-log-file-format.html"
+  - title: audit-explain 도구 사용
+    url: "/audit/using-audit-explain-tool.html"
+  - title: 감사 합계 도구 사용
+    url: "/audit/using-audit-sum-tool.html"
+- title: "${post_edited_translations.segment}"
+  entries:
+  - title: 예시 감사 메시지
+    pdf-filename: "${post_edited_translations.segment}"
+    url: "/audit/audit-message-format.html"
+  - title: 데이터 유형
+    url: "/audit/data-types.html"
+  - title: "${post_edited_translations.segment}"
+    url: "/audit/event-specific-data.html"
+  - title: "${post_edited_translations.segment}"
+    url: "/audit/common-elements-in-audit-messages.html"
+  - title: 감사 메시지 예시
+    url: "/audit/audit-message-examples.html"
+- title: "${post_edited_translations.segment}"
+  entries:
+  - title: 감사 메시지는 언제 생성됩니까?
+    url: "/audit/audit-messages-and-object-lifecycle.html"
+  - title: 객체 수집 트랜잭션
+    url: "/audit/object-ingest-transactions.html"
+  - title: 객체 삭제 트랜잭션
+    url: "/audit/object-delete-transactions.html"
+  - title: "${post_edited_translations.segment}"
+    url: "/audit/object-retrieve-transactions.html"
+  - title: 메타데이터 업데이트 메시지
+    url: "/audit/metadata-update-messages.html"
+- title: 감사 메시지
+  entries:
+  - title: "${post_edited_translations.segment}"
+    pdf-filename: 감사 메시지
+    url: "/audit/audit-messages-main.html"
+  - title: 감사 메시지 범주
+    entries:
+    - title: 시스템 감사 메시지
+      url: "/audit/system-audit-messages.html"
+    - title: 객체 저장소 감사 메시지
+      url: "/audit/object-storage-audit-messages.html"
+    - title: 클라이언트 읽기 감사 메시지
+      url: "/audit/client-read-audit-messages.html"
+    - title: 클라이언트 쓰기 감사 메시지
+      url: "/audit/client-write-audit-messages.html"
+    - title: 관리 감사 메시지
+      url: "/audit/management-audit-message.html"
+    - title: ILM 감사 메시지
+      url: "/audit/ilm-audit-messages.html"
+  - title: "${post_edited_translations.segment}"
+    entries:
+    - title: 'BROR: 버킷 읽기 전용 요청'
+      url: "/audit/bror-bucket-read-only-request.html"
+    - title: "${post_edited_translations.segment}"
+      url: "/audit/cbrb-object-receive-begin.html"
+    - title: 'CBRE: 객체 수신 종료'
+      url: "/audit/cbre-object-receive-end.html"
+    - title: 'CBSB: 객체 전송 시작'
+      url: "/audit/cbsb-object-send-begin.html"
+    - title: 'CBSE: 객체 전송 종료'
+      url: "/audit/cbse-object-send-end.html"
+    - title: 'CGRR: 그리드 간 복제 요청'
+      url: "/audit/cgrr-cross-grid-replication-request.html"
+    - title: 'EBDL: 빈 버킷 삭제'
+      url: "/audit/ebdl-empty-bucket-delete.html"
+    - title: 'EBKR: 빈 버킷 요청'
+      url: "/audit/ebkr-empty-bucket-request.html"
+    - title: 'ECMC: 누락된 소거 부호화 데이터 조각'
+      url: "/audit/ecmc-missing-erasure-coded-data-fragment.html"
+    - title: 'ECOC: 손상된 소거 부호화 데이터 조각'
+      url: "/audit/ecoc-corrupt-erasure-coded-data-fragment.html"
+    - title: 'ETAF: 보안 인증 실패'
+      url: "/audit/etaf-security-authentication-failed.html"
+    - title: 'GNRG: GNDS 등록'
+      url: "/audit/gnrg-gnds-registration.html"
+    - title: 'GNUR: GNDS 등록 취소'
+      url: "/audit/gnur-gnds-unregistration.html"
+    - title: 'GTED: 그리드 작업 종료됨'
+      url: "/audit/gted-grid-task-ended.html"
+    - title: 'GTST: 그리드 작업 시작됨'
+      url: "/audit/gtst-grid-task-started.html"
+    - title: 'GTSU: 그리드 작업 제출됨'
+      url: "/audit/gtsu-grid-task-submitted.html"
+    - title: 'IDEL: ILM 시작 삭제'
+      url: "/audit/idel-ilm-initiated-delete.html"
+    - title: 'LKCU: 덮어쓰기된 객체 정리'
+      url: "/audit/lkcu-overwritten-object-cleanup.html"
+    - title: 'LKDM: 유출된 객체 정리'
+      url: "/audit/lkdm-leaked-object-cleanup.html"
+    - title: 'LLST: 위치 상실'
+      url: "/audit/llst-location-lost.html"
+    - title: 'MGAU: 관리 감사 메시지'
+      url: "/audit/mgau-management-audit-message.html"
+    - title: 'OLST: 시스템이 손실된 개체를 감지했습니다'
+      url: "/audit/olst-system-detected-lost-object.html"
+    - title: 'ORLM: 객체 규칙 충족'
+      url: "/audit/orlm-object-rules-met.html"
+    - title: 'OVWR: 객체 덮어쓰기'
+      url: "/audit/ovwr-object-overwrite.html"
+    - title: 'S3SL: S3 Select 요청'
+      url: "/audit/s3-select-request.html"
+    - title: 'SADD: 보안 감사 비활성화'
+      url: "/audit/sadd-security-audit-disable.html"
+    - title: 'SADE: 보안 감사 활성화'
+      url: "/audit/sade-security-audit-enable.html"
+    - title: "${post_edited_translations.segment}"
+      url: "/audit/scmt-object-store-commit.html"
+    - title: 'SDEL: S3 DELETE'
+      url: "/audit/sdel-s3-delete.html"
+    - title: 'SGET: S3 GET'
+      url: "/audit/sget-s3-get.html"
+    - title: 'SHEA: S3 HEAD'
+      url: "/audit/shea-s3-head.html"
+    - title: 'SPOS: S3 POST'
+      url: "/audit/spos-s3-post.html"
+    - title: 'SPUT: S3 PUT'
+      url: "/audit/sput-s3-put.html"
+    - title: 'SREM: 객체 저장소 제거'
+      url: "/audit/srem-object-store-remove.html"
+    - title: 'SUPD: S3 메타데이터 업데이트됨'
+      url: "/audit/supd-s3-metadata-updated.html"
+    - title: 'SVRF: 객체 저장소 검증 실패'
+      url: "/audit/svrf-object-store-verify-fail.html"
+    - title: 'SVRU: 오브젝트 스토어 검증 알 수 없음'
+      url: "/audit/svru-object-store-verify-unknown.html"
+    - title: 'SYSD: 노드 정지'
+      url: "/audit/sysd-node-stop.html"
+    - title: 'SYST: 노드 정지'
+      url: "/audit/syst-node-stopping.html"
+    - title: 'SYSU: 노드 시작'
+      url: "/audit/sysu-node-start.html"

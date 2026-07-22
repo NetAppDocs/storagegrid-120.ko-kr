@@ -1,0 +1,41 @@
+---
+permalink: ilm/index.html 
+sidebar: sidebar 
+keywords: information lifecycle management overview, about information lifecycle management, ilm overview, about ilm 
+summary: '정보 라이프사이클 관리(ILM) 정책의 ILM 규칙은 StorageGRID에 객체 데이터의 복사본을 생성 및 배포하는 방법과 시간이 지남에 따라 이러한 복사본을 관리하는 방법을 지시합니다.' 
+---
+= StorageGRID에서 ILM을 사용하여 오브젝트 관리
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+정보 라이프사이클 관리(ILM) 정책의 ILM 규칙은 StorageGRID에 객체 데이터의 복사본을 생성 및 배포하는 방법과 시간이 지남에 따라 이러한 복사본을 관리하는 방법을 지시합니다.
+
+
+
+[[about-these-instructions]]
+== 이 지침에 관하여
+
+ILM 규칙 및 정책을 설계하고 구현하려면 신중한 계획이 필요합니다. 운영 요구 사항, StorageGRID 시스템의 토폴로지, 객체 보호 요구 사항 및 사용 가능한 스토리지 유형을 이해해야 합니다. 그런 다음 다양한 유형의 객체를 복사, 분산 및 저장하는 방법을 결정해야 합니다.
+
+다음 지침을 사용하여 수행할 작업:
+
+* link:how-ilm-operates-throughout-objects-life.html["ILM이 객체의 수명 주기 동안 작동하는 방식"]을 포함한 StorageGRID ILM에 대해 알아보십시오.
+* link:what-storage-pool-is.html["스토리지 풀"], link:what-cloud-storage-pool-is.html["클라우드 스토리지 풀"] 및 link:what-ilm-rule-is.html["ILM 규칙"] 설정을 구성하는 방법을 알아보십시오.
+* 하나 이상의 사이트에 걸쳐 객체 데이터를 보호할 link:creating-ilm-policy.html["ILM 정책 생성, 시뮬레이션 및 활성화"] 방법을 알아보십시오.
+* 지정된 기간 동안 특정 S3 버킷의 객체가 삭제되거나 덮어쓰여지지 않도록 하는 link:managing-objects-with-s3-object-lock.html["S3 Object Lock으로 객체 관리"] 방법을 알아보세요.
+
+
+
+
+[[learn-more]]
+== 더 알아보기
+
+더 자세히 알아보려면 다음 영상을 참고하세요.
+
+.ILM 규칙 개요
+video::9872d38f-80b3-4ad4-9f79-b1ff008760c7[panopto]
+.ILM 정책 개요
+video::e768d4da-da88-413c-bbaa-b1ff00874d10[panopto]

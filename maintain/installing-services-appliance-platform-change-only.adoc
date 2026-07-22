@@ -1,0 +1,29 @@
+---
+permalink: maintain/installing-services-appliance-platform-change-only.html 
+sidebar: sidebar 
+keywords: storagegrid, recover services appliance, recover appliance, recovering appliance, recovering services appliance, install services appliance, installing services appliance, services appliance 
+summary: 'VMware 또는 Linux 호스트에서 호스팅되는 장애가 발생한 그리드 노드를 복구하고 대체 노드로 서비스 어플라이언스를 사용하는 경우, 먼저 장애가 발생한 노드와 동일한 노드 이름(시스템 이름)을 사용하여 새 어플라이언스 하드웨어를 설치해야 합니다.' 
+---
+= StorageGRID 서비스 어플라이언스 설치(플랫폼 변경만)
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+VMware 또는 Linux 호스트에서 호스팅되는 장애가 발생한 그리드 노드를 복구하고 대체 노드로 서비스 어플라이언스를 사용하는 경우, 먼저 장애가 발생한 노드와 동일한 노드 이름(시스템 이름)을 사용하여 새 어플라이언스 하드웨어를 설치해야 합니다.
+
+.시작하기 전에
+오류가 발생한 노드에 대한 정보는 다음과 같습니다.
+
+* *노드 이름*: 장애가 발생한 노드와 동일한 노드 이름을 사용하여 서비스 어플라이언스를 설치해야 합니다. 노드 이름은 호스트 이름(시스템 이름)입니다.
+* *IP 주소*: 서비스 어플라이언스에 장애가 발생한 노드와 동일한 IP 주소를 할당할 수 있으며, 이것이 권장되는 옵션입니다. 또는 각 네트워크에서 사용되지 않는 새 IP 주소를 선택할 수도 있습니다.
+
+
+.이 작업 정보
+이 절차는 VMware 또는 Linux에서 호스팅되던 노드의 장애를 복구하고 서비스 어플라이언스에서 호스팅되는 노드로 교체하는 경우에만 수행하십시오.
+
+.단계
+. 새 서비스 장비 설치 지침을 따르십시오. 을 참조하십시오 https://docs.netapp.com/us-en/storagegrid-appliances/installconfig/index.html["하드웨어 설치 빠른 시작"^].
+. 노드 이름을 묻는 메시지가 표시되면 오류가 발생한 노드의 노드 이름을 사용하십시오.
+

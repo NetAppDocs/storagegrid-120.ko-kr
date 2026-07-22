@@ -1,0 +1,98 @@
+---
+permalink: audit/cgrr-cross-grid-replication-request.html 
+sidebar: sidebar 
+keywords: cgrr, cross-grid replication request, audit message, 
+summary: 이 메시지는 StorageGRID가 그리드 페더레이션 연결의 버킷 간에 객체를 복제하기 위한 그리드 간 복제 작업을 시도할 때 생성됩니다. 
+---
+= StorageGRID의 교차 그리드 복제 요청에 대한 CGRR 감사 메시지
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+이 메시지는 StorageGRID가 그리드 페더레이션 연결의 버킷 간에 객체를 복제하기 위한 그리드 간 복제 작업을 시도할 때 생성됩니다.
+
+[cols="1a,1a,4a"]
+|===
+| 코드 | 필드 | 설명 
+
+
+ a| 
+CSIZ
+ a| 
+객체 크기
+ a| 
+객체의 크기(바이트).
+
+CSIZ 속성은 StorageGRID 11.8에서 도입되었습니다. 따라서 StorageGRID 11.7에서 11.8로 업그레이드하는 과정에서 발생하는 그리드 간 복제 요청의 경우, 객체의 총 크기가 정확하지 않을 수 있습니다.
+
+
+
+ a| 
+S3AI
+ a| 
+S3 테넌트 계정 ID
+ a| 
+객체가 복제되는 버킷을 소유한 테넌트 계정의 ID입니다.
+
+
+
+ a| 
+GFID
+ a| 
+그리드 페더레이션 연결 ID
+ a| 
+그리드 간 복제에 사용되는 그리드 페더레이션 연결의 ID입니다.
+
+
+
+ a| 
+운영
+ a| 
+CGR 작동
+ a| 
+시도된 그리드 간 복제 작업 유형:
+
+* 0 = 객체 복제
+* 1 = 멀티파트 객체 복제
+* 2 = 삭제 마커 복제
+
+
+
+
+ a| 
+S3BK
+ a| 
+S3 버킷
+ a| 
+S3 버킷 이름입니다.
+
+
+
+ a| 
+S3KY
+ a| 
+S3 키
+ a| 
+버킷 이름을 제외한 S3 키 이름입니다.
+
+
+
+ a| 
+VSID
+ a| 
+버전 ID
+ a| 
+복제 중인 개체의 특정 버전의 버전 ID입니다.
+
+
+
+ a| 
+RSLT
+ a| 
+결과 코드
+ a| 
+성공(SUCS) 또는 일반 오류(GERR)를 반환합니다.
+
+|===

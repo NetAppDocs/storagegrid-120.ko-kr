@@ -1,0 +1,97 @@
+---
+permalink: s3/get-bucket-consistency-request.html 
+sidebar: sidebar 
+keywords: S3 REST API, S3 operations, GET bucket consistency 
+summary: GET 버킷 일관성 요청을 사용하면 특정 버킷에 적용되는 일관성 수준을 확인할 수 있습니다. 
+---
+= GET Bucket consistency 요청을 사용하여 StorageGRID에서 버킷 정합성 보장 수준을 검색합니다
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+GET 버킷 일관성 요청을 사용하면 특정 버킷에 적용되는 일관성 수준을 확인할 수 있습니다.
+
+기본 일관성은 새로 생성된 객체에 대해 쓰기 후 읽기를 보장하도록 설정되어 있습니다.
+
+이 작업을 완료하려면 s3:GetBucketConsistency 권한이 있거나 루트 계정이어야 합니다.
+
+
+
+[[request-example]]
+== 요청 예시
+
+[listing, subs="specialcharacters,quotes"]
+----
+GET /bucket?x-ntap-sg-consistency HTTP/1.1
+Date: _date_
+Authorization: _authorization string_
+Host: _host_
+----
+
+
+[[response]]
+== 응답
+
+응답 XML에서  `<Consistency>`은(는) 다음 값 중 하나를 반환합니다.
+
+[cols="1a,2a"]
+|===
+| 일관성 | 설명 
+
+
+ a| 
+모두
+ a| 
+모든 노드가 데이터를 즉시 수신해야 하며, 그렇지 않으면 요청이 실패합니다.
+
+
+
+ a| 
+strong-global
+ a| 
+모든 사이트에서 모든 클라이언트 요청에 대해 쓰기 후 읽기 일관성을 보장합니다.
+
+
+
+ a| 
+strong-site
+ a| 
+사이트 내 모든 클라이언트 요청에 대해 쓰기 후 읽기 일관성을 보장합니다.
+
+
+
+ a| 
+새 쓰기 후 읽기
+ a| 
+(기본값) 새 객체에 대해서는 쓰기 후 읽기 일관성을, 객체 업데이트에 대해서는 최종 일관성을 제공합니다. 높은 가용성과 데이터 보호를 보장합니다. 대부분의 경우에 권장됩니다.
+
+
+
+ a| 
+사용 가능
+ a| 
+새로운 객체 생성 및 객체 업데이트 모두에 대해 최종 일관성을 제공합니다. S3 버킷의 경우, 필요한 경우에만 사용하십시오(예: 거의 읽지 않는 로그 값이 포함된 버킷 또는 존재하지 않는 키에 대한 HEAD 또는 GET 작업). S3 FabricPool 버킷에서는 지원되지 않습니다.
+
+|===
+
+
+[[response-example]]
+== 응답 예시
+
+[listing]
+----
+HTTP/1.1 200 OK
+Date: Fri, 18 Sep 2020 01:02:18 GMT
+Connection: CLOSE
+Server: StorageGRID/11.5.0
+x-amz-request-id: 12345
+Content-Length: 127
+Content-Type: application/xml
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Consistency xmlns="http://s3.storagegrid.com/doc/2015-02-01/">read-after-new-write</Consistency>
+----
+.관련 정보
+link:consistency.html["일관성"]

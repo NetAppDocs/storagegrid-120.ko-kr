@@ -1,0 +1,37 @@
+---
+permalink: tenant/manage-bucket-policy.html 
+sidebar: sidebar 
+keywords: bucket policy, S3 bucket policy, manage bucket policy 
+summary: S3 버킷 및 해당 버킷에 있는 객체에 대한 사용자 액세스를 제어할 수 있습니다. 
+---
+= StorageGRID 버킷 정책 관리
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+S3 버킷 및 해당 버킷에 있는 객체에 대한 사용자 액세스를 제어할 수 있습니다.
+
+.시작하기 전에
+* 현재 link:../admin/web-browser-requirements.html["지원되는 웹 브라우저"]을(를) 사용하여 테넌트 관리자에 로그인했습니다.
+* 귀하는 link:tenant-management-permissions.html["루트 액세스 권한"]이(가) 있는 사용자 그룹에 속해 있습니다. 모든 버킷 보기 및 모든 버킷 관리 권한은 보기만 허용합니다.
+* 필요한 스토리지 노드 및 사이트 수가 확보되었는지 확인했습니다. 사이트 내에서 두 개 이상의 스토리지 노드를 사용할 수 없거나 사이트를 사용할 수 없는 경우, 이러한 설정을 변경하지 못할 수 있습니다.
+
+
+.단계
+. *버킷*을 선택한 다음 관리할 버킷을 선택합니다.
+. ${post_edited_translations.segment}
+. 다음 중 하나를 수행하십시오.
++
+** *정책 활성화* 확인란을 선택하여 버킷 정책을 입력합니다. 그런 다음 유효한 JSON 형식의 문자열을 입력합니다.
++
+각 버킷 정책에는 20,480바이트의 크기 제한이 있습니다.
+
+** 기존 정책을 수정하려면 문자열을 편집하세요.
+** *정책 활성화*를 선택 해제하여 정책을 비활성화합니다.
+
+
+
+
+버킷 정책에 대한 자세한 내용(언어 구문 및 예제 포함)은 link:../s3/example-bucket-policies.html["예시 버킷 정책"]을 참조하십시오.

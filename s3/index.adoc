@@ -1,0 +1,227 @@
+---
+permalink: s3/index.html 
+sidebar: sidebar 
+keywords: about s3, s3 rest api, s3 overview 
+summary: 'StorageGRID REST(Representational State Transfer) 웹 서비스 세트로 구현된 S3(Simple Storage Service) API를 지원합니다.' 
+---
+= StorageGRID S3 REST API 지원 버전 및 업데이트
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+StorageGRID REST(Representational State Transfer) 웹 서비스 세트로 구현된 S3(Simple Storage Service) API를 지원합니다.
+
+S3 REST API 지원을 통해 S3 웹 서비스를 위해 개발된 서비스 지향 애플리케이션을 StorageGRID 시스템을 사용하는 온프레미스 객체 스토리지에 연결할 수 있습니다. 클라이언트 애플리케이션에서 현재 S3 REST API 호출을 사용하는 방식에 최소한의 변경만 필요합니다.
+
+
+
+[[supported-versions]]
+== 지원되는 버전
+
+StorageGRID는 다음과 같은 특정 버전의 STS, S3 및 HTTP를 지원합니다.
+
+[cols="1a,1a"]
+|===
+| 항목 | 버전 
+
+
+ a| 
+STS AssumeRole API 사양
+ a| 
+https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html["Amazon Web Services (AWS) 문서: Amazon AssumeRole API 참조"^]
+
+AssumeRole에 대한 자세한 내용은 link:../tenant/manage-groups.html#set-up-assumerole["AssumeRole 설정"]을 참조하십시오.
+
+
+
+ a| 
+S3 API 사양
+ a| 
+http://docs.aws.amazon.com/AmazonS3/latest/API/Welcome.html["AWS 문서: Amazon Simple Storage Service API 참조"^]
+
+
+
+ a| 
+HTTP
+ a| 
+1.1
+
+HTTP에 대한 자세한 내용은 HTTP/1.1(RFC 7230-35)을 참조하십시오.
+
+https://datatracker.ietf.org/doc/html/rfc2616["IETF RFC 2616: Hypertext Transfer Protocol (HTTP/1.1)"^]
+
+*참고*: StorageGRID는 HTTP/1.1 파이프라이닝을 지원하지 않습니다.
+
+|===
+
+
+[[updates-to-s3-rest-api-support]]
+[[updates-to-rest-api-support]]
+== S3 REST API 지원 업데이트
+
+[cols="1a,4a"]
+|===
+| 릴리스 | 댓글 
+
+
+ a| 
+12.0
+ a| 
+* 관리 인터페이스에 대한 CORS(Cross-Origin Resource Sharing)에 대한 지원이 추가되어 다른 도메인에서 관리 API를 사용하여 StorageGRID의 데이터에 액세스할 수 있습니다. link:../admin/enable-cross-origin-resource-sharing-for-management-interface.html["더 알아보기"].
+* STS AssumeRole 및 세션 정책 지원이 추가되었습니다. link:example-session-policies.html["세션 정책의 예시"]을 참조하십시오. 테넌트 그룹에서 AssumeRole을 설정할 수 있습니다.
+
+
+
+
+ a| 
+11.9
+ a| 
+* 다음 요청 및 지원되는 헤더에 대해 미리 계산된 SHA-256 체크섬 값에 대한 지원이 추가되었습니다. 이 기능을 사용하여 업로드된 객체의 무결성을 확인할 수 있습니다.
++
+** CompleteMultipartUpload: `x-amz-checksum-sha256`
+** CreateMultipartUpload: `x-amz-checksum-algorithm`
+** GetObject: `x-amz-checksum-mode`
+** HeadObject: `x-amz-checksum-mode`
+** ListParts
+** PutObject: `x-amz-checksum-sha256`
+** UploadPart: `x-amz-checksum-sha256`
+
+
+* 그리드 관리자가 테넌트 수준의 보존 및 규정 준수 설정을 제어할 수 있는 기능을 추가했습니다. 이러한 설정은 S3 객체 잠금 설정에 영향을 미칩니다.
++
+** 버킷 기본 보존 모드 및 객체 보존 모드: 그리드 관리자가 허용하는 경우 Governance 또는 Compliance.
+** 버킷 기본 보존 기간 및 객체 보존 만료일: 그리드 관리자가 설정한 최대 보존 기간에서 허용하는 값보다 작거나 같아야 합니다.
+
+
+* 향상된  `aws-chunked` 콘텐츠 인코딩 및 스트리밍  `x-amz-content-sha256` 값 지원. 제한 사항:
++
+** 존재하는 경우  `chunk-signature`은 선택 사항이며 유효성 검사를 거치지 않습니다.
+** 존재하는 경우, `x-amz-trailer` 콘텐츠는 무시됩니다
+
+
+
+
+
+
+ a| 
+11.8
+ a| 
+S3 작업 이름을  http://docs.aws.amazon.com/AmazonS3/latest/API/Welcome.html["Amazon Web Services(AWS) 문서: Amazon Simple Storage Service API 참조"^]에 사용된 이름과 일치하도록 업데이트했습니다.
+
+
+
+ a| 
+11.7
+ a| 
+* 추가됨 link:quick-reference-support-for-aws-apis.html["빠른 참조: 지원되는 S3 API 요청"].
+* S3 객체 잠금과 함께 거버넌스 모드를 사용할 수 있도록 지원이 추가되었습니다.
+* GET Object 및 HEAD Object 요청에 대한 StorageGRID 관련 `x-ntap-sg-cgr-replication-status` 응답 헤더 지원이 추가되었습니다. 이 헤더는 그리드 간 복제를 위한 객체의 복제 상태를 제공합니다.
+* SelectObjectContent 요청에서 이제 Parquet 객체를 지원합니다.
+
+
+
+
+ a| 
+11.6
+ a| 
+* GET Object 및 HEAD Object 요청에서 `partNumber` request 매개변수를 사용할 수 있도록 지원이 추가되었습니다.
+* S3 Object Lock에 대해 버킷 수준에서 기본 보존 모드 및 기본 보존 기간에 대한 지원이 추가되었습니다.
+*  `s3:object-lock-remaining-retention-days` 정책 조건 키에 대한 지원이 추가되어 객체에 허용되는 보존 기간 범위를 설정할 수 있습니다.
+* 단일 PUT Object 작업의 최대 _권장_ 크기를 5GiB(5,368,709,120바이트)로 변경했습니다. 5GiB보다 큰 객체가 있는 경우 멀티파트 업로드를 사용하십시오.
+
+
+
+
+ a| 
+11.5
+ a| 
+* 버킷 암호화 관리 지원이 추가되었습니다.
+* S3 객체 잠금 지원이 추가되었으며, 기존의 규정 준수 요청 기능은 더 이상 사용되지 않습니다.
+* 버전 관리 버킷에서 DELETE Multiple Objects 사용에 대한 지원이 추가되었습니다.
+* The `Content-MD5` 요청 헤더가 이제 올바르게 지원됩니다.
+
+
+
+
+ a| 
+11.4
+ a| 
+* DELETE Bucket tagging, GET Bucket tagging 및 PUT Bucket tagging에 대한 지원이 추가되었습니다. 비용 할당 태그는 지원되지 않습니다.
+* StorageGRID 11.4에서 생성된 버킷의 경우, 성능 모범 사례를 충족하기 위해 객체 키 이름을 제한할 필요가 더 이상 없습니다.
+*  `s3:ObjectRestore:Post` 이벤트 유형에 대한 버킷 알림 지원이 추가되었습니다.
+* 이제 AWS 멀티파트 파트의 크기 제한이 적용됩니다. 멀티파트 업로드의 각 파트는 5MiB에서 5GiB 사이여야 합니다. 마지막 파트는 5MiB보다 작을 수 있습니다.
+* TLS 1.3 지원이 추가되었습니다.
+
+
+
+
+ a| 
+11.3
+ a| 
+* 고객이 제공하는 키를 사용한 서버 측 객체 데이터 암호화(SSE-C) 지원이 추가되었습니다.
+* 버킷 수명 주기 작업(만료 작업에만 해당) 및  `x-amz-expiration` 응답 헤더에 대한 DELETE, GET, PUT Bucket 작업 지원이 추가되었습니다.
+* PUT Object, PUT Object - Copy 및 Multipart Upload가 업데이트되어 수집 시 동기 배치를 사용하는 ILM 규칙의 영향을 설명합니다.
+* TLS 1.1 암호화 방식은 더 이상 지원되지 않습니다.
+
+
+
+
+ a| 
+11.2
+ a| 
+클라우드 스토리지 풀에서 사용할 수 있도록 POST 객체 복원 지원이 추가되었습니다. 그룹 및 버킷 정책에서 ARN, 정책 조건 키 및 정책 변수에 AWS 구문을 사용할 수 있도록 지원이 추가되었습니다. StorageGRID 구문을 사용하는 기존 그룹 및 버킷 정책은 계속 지원됩니다.
+
+*참고:* 사용자 지정 StorageGRID 기능에 사용되는 것을 포함하여 다른 구성 JSON/XML에서 ARN/URN의 사용 방식은 변경되지 않았습니다.
+
+
+
+ a| 
+11.1
+ a| 
+CORS(교차 출처 리소스 공유) 지원, 그리드 노드에 대한 S3 클라이언트 연결용 HTTP 지원, 버킷의 규정 준수 설정 기능이 추가되었습니다.
+
+
+
+ a| 
+11.0
+ a| 
+버킷에 대한 플랫폼 서비스(CloudMirror 복제, 알림 및 Elasticsearch 검색 통합) 구성 지원이 추가되었습니다. 또한 버킷에 대한 객체 태깅 위치 제약 조건 및 Available 일관성 지원도 추가되었습니다.
+
+
+
+ a| 
+10.4
+ a| 
+버전 관리, 엔드포인트 도메인 이름 페이지 업데이트, 정책의 조건 및 변수, 정책 예제, PutOverwriteObject 권한에 대한 ILM 스캔 변경 사항에 대한 지원이 추가되었습니다.
+
+
+
+ a| 
+10.3
+ a| 
+버전 관리 기능이 추가되었습니다.
+
+
+
+ a| 
+10.2
+ a| 
+그룹 및 버킷 액세스 정책과 멀티파트 복사(Upload Part - Copy)에 대한 지원이 추가되었습니다.
+
+
+
+ a| 
+10.1
+ a| 
+멀티파트 업로드, 가상 호스팅 방식 요청 및 v4 인증에 대한 지원이 추가되었습니다.
+
+
+
+ a| 
+10.0
+ a| 
+StorageGRID 시스템에서 S3 REST API를 처음으로 지원합니다. 현재 지원되는 _Simple Storage Service API Reference_ 버전은 2006-03-01입니다.
+
+|===

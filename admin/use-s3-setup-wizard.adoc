@@ -1,0 +1,60 @@
+---
+permalink: admin/use-s3-setup-wizard.html 
+sidebar: sidebar 
+keywords: S3, S3 setup wizard 
+summary: S3 설정 마법사를 사용하여 StorageGRID를 S3 애플리케이션의 객체 스토리지 시스템으로 구성할 수 있습니다. 
+---
+= StorageGRID S3 setup wizard 고려 사항 및 요구 사항
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+S3 설정 마법사를 사용하여 StorageGRID를 S3 애플리케이션의 객체 스토리지 시스템으로 구성할 수 있습니다.
+
+
+
+[[when-to-use-the-s3-setup-wizard]]
+== S3 설정 마법사를 사용하는 경우
+
+S3 설정 마법사는 S3 애플리케이션과 함께 사용하도록 StorageGRID를 구성하는 각 단계를 안내합니다. 마법사를 완료하는 과정에서 S3 애플리케이션에 값을 입력하는 데 사용할 파일을 다운로드하게 됩니다. 마법사를 사용하여 시스템을 더 빠르게 구성하고 설정이 StorageGRID 모범 사례를 준수하는지 확인하십시오.
+
+link:admin-group-permissions.html["루트 액세스 권한"]가 있는 경우 StorageGRID Grid Manager를 처음 사용할 때 S3 설정 마법사를 완료하거나, 나중에 언제든지 마법사에 액세스하여 완료할 수 있습니다. 필요에 따라 일부 또는 모든 필수 항목을 수동으로 구성한 다음 마법사를 사용하여 S3 애플리케이션에 필요한 값을 조합할 수도 있습니다.
+
+
+
+[[before-using-the-wizard]]
+== 마법사를 사용하기 전에
+
+마법사를 사용하기 전에 다음 필수 조건을 모두 충족했는지 확인하십시오.
+
+IP 주소를 확보하고 VLAN 인터페이스를 설정합니다.:: 고가용성(HA) 그룹을 구성하려면 S3 애플리케이션이 연결될 노드와 사용할 StorageGRID 네트워크를 알아야 합니다. 또한 서브넷 CIDR, 게이트웨이 IP 주소 및 가상 IP(VIP) 주소에 입력해야 하는 값도 알아야 합니다.
++
+--
+S3 애플리케이션의 트래픽을 분리하기 위해 가상 LAN을 사용할 계획이라면 이미 VLAN 인터페이스를 구성한 상태입니다. link:../admin/configure-vlan-interfaces.html["VLAN 인터페이스 구성"]을 참조하십시오.
+
+--
+ID 페더레이션 및 SSO 구성:: StorageGRID 시스템에 ID 페더레이션 또는 싱글 사인온(SSO)을 사용하려면 이러한 기능을 활성화해야 합니다. 또한 S3 애플리케이션에서 사용할 테넌트 계정에 루트 액세스 권한을 부여해야 하는 페더레이션 그룹도 알고 있어야 합니다. link:../admin/using-identity-federation.html["ID 페더레이션 사용"] 및 link:../admin/how-sso-works.html["싱글 사인온(SSO) 구성"]을 참조하십시오.
+도메인 이름 획득 및 구성:: StorageGRID에 사용할 정규화된 도메인 이름(FQDN)을 알고 있습니다. 도메인 네임 서버(DNS) 항목은 이 FQDN을 마법사를 사용하여 생성하는 HA 그룹의 가상 IP(VIP) 주소에 매핑합니다.
++
+--
+S3 가상 호스팅 방식 요청을 사용하려는 경우 link:../admin/configuring-s3-api-endpoint-domain-names.html["구성된 S3 엔드포인트 도메인 이름"]이(가) 있어야 합니다. 가상 호스팅 방식 요청 사용을 권장합니다.
+
+--
+로드 밸런서 및 보안 인증서 요구 사항 검토:: StorageGRID 로드 밸런서를 사용할 계획이라면 로드 밸런싱에 대한 일반적인 고려 사항을 검토했을 것입니다. 업로드할 인증서 또는 인증서 생성에 필요한 값을 준비했을 것입니다.
++
+--
+외부(타사) 로드 밸런싱 엔드포인트를 사용할 계획이라면 해당 로드 밸런서의 정규화된 도메인 이름(FQDN), 포트 및 인증서를 확보해야 합니다.
+
+--
+그리드 페더레이션 연결 구성:: S3 테넌트가 그리드 페더레이션 연결을 사용하여 계정 데이터를 복제하고 버킷 객체를 다른 그리드로 복제할 수 있도록 허용하려면 마법사를 시작하기 전에 다음 사항을 확인하십시오.
++
+--
+* link:grid-federation-manage-connection.html["그리드 페더레이션 연결을 구성했습니다."]이(가) 있습니다.
+* 연결 상태는 *연결됨*입니다.
+* 루트 액세스 권한이 있습니다.
+
+
+--
+

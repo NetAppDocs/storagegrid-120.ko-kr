@@ -1,0 +1,45 @@
+---
+section: primer
+title: StorageGRID에 대해 알아보기
+entries:
+- title: StorageGRID란 무엇입니까?
+  pdf-filename: StorageGRID 그리드 기본 가이드
+  url: "/primer/index.html"
+- title: StorageGRID를 사용한 하이브리드 클라우드
+  url: "/primer/hybrid-clouds-with-storagegrid.html"
+- title: 아키텍처 및 네트워크 토폴로지
+  url: "/primer/storagegrid-architecture-and-network-topology.html"
+- title: 그리드 노드 및 서비스
+  entries:
+  - title: 노드 및 서비스
+    url: "/primer/nodes-and-services.html"
+    pdf-filename: StorageGRID 노드 및 서비스
+  - title: 관리자 노드란 무엇인가요?
+    url: "/primer/what-admin-node-is.html"
+  - title: 스토리지 노드란 무엇인가요?
+    url: "/primer/what-storage-node-is.html"
+  - title: 게이트웨이 노드란 무엇인가요?
+    url: "/primer/what-gateway-node-is.html"
+- title: StorageGRID의 데이터 관리 방법
+  entries:
+  - title: 오브젝트란 무엇인가
+    pdf-filename: StorageGRID 데이터 관리 방식 - 개요
+    url: "/primer/how-storagegrid-manages-data.html"
+  - title: 객체 수명 주기
+    url: "/primer/life-of-object.html"
+  - title: 데이터 수집
+    url: "/primer/ingest-data-flow.html"
+  - title: 복사 관리
+    url: "/primer/copy-management.html"
+  - title: 데이터 검색
+    url: "/primer/retrieve-data-flow.html"
+  - title: 데이터 삭제
+    url: "/primer/delete-data-flow.html"
+  - title: 정보 수명주기 관리
+    url: "/primer/using-information-lifecycle-management.html"
+- title: StorageGRID 살펴보기
+  entries:
+  - title: 그리드 관리자 살펴보기
+    url: "/primer/exploring-grid-manager.html"
+  - title: 테넌트 관리자 살펴보기
+    url: "/primer/exploring-tenant-manager.html"

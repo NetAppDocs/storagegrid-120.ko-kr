@@ -1,0 +1,131 @@
+---
+section: tenant
+title: 테넌트 계정 사용
+entries:
+- title: 테넌트 계정이란 무엇인가요?
+  pdf-filename: StorageGRID 테넌트 계정 사용
+  url: "/tenant/index.html"
+- title: 로그인 및 로그아웃 방법
+  entries:
+  - title: 테넌트 관리자에 로그인합니다
+    url: "/tenant/signing-in-to-tenant-manager.html"
+  - title: 테넌트 관리자 로그아웃
+    url: "/tenant/signing-out-of-tenant-manager.html"
+- title: 테넌트 관리자 대시보드
+  url: "/tenant/understanding-tenant-manager-dashboard.html"
+- title: 테넌트 관리 API
+  entries:
+  - title: 테넌트 관리 API 이해
+    url: "/tenant/understanding-tenant-management-api.html"
+  - title: 테넌트 관리 API 버전 관리
+    url: "/tenant/tenant-management-api-versioning.html"
+  - title: 교차 사이트 요청 위조(CSRF) 공격으로부터 보호
+    url: "/tenant/protecting-against-cross-site-request-forgery-csrf.html"
+- title: 그리드 페더레이션 연결 사용
+  entries:
+  - title: 테넌트 그룹 및 사용자 복제
+    url: "/tenant/grid-federation-account-clone.html"
+  - title: API를 사용하여 S3 액세스 키 복제
+    url: "/tenant/grid-federation-clone-keys-with-api.html"
+  - title: 그리드 간 복제 관리
+    url: "/tenant/grid-federation-manage-cross-grid-replication.html"
+  - title: 그리드 페더레이션 연결 보기
+    url: "/tenant/grid-federation-view-connections-tenant.html"
+- title: 그룹 및 사용자 관리
+  entries:
+  - title: ID 페더레이션 사용
+    url: "/tenant/using-identity-federation.html"
+  - title: 테넌트 그룹 관리
+    entries:
+    - title: S3 그룹 생성
+      url: "/tenant/creating-groups-for-s3-tenant.html"
+    - title: 테넌트 관리 권한
+      url: "/tenant/tenant-management-permissions.html"
+    - title: 그룹 관리
+      url: "/tenant/manage-groups.html"
+  - title: 사용자 관리
+    url: "/tenant/manage-users.html"
+- title: S3 액세스 키 관리
+  entries:
+  - title: 테넌트 액세스 키
+    pdf-filename: S3 액세스 키 관리
+    url: "/tenant/managing-s3-access-keys.html"
+  - title: S3 액세스 키 생성
+    url: "/tenant/creating-your-own-s3-access-keys.html"
+  - title: "${post_edited_translations.segment}"
+    url: "/tenant/viewing-your-s3-access-keys.html"
+  - title: S3 액세스 키 삭제
+    url: "/tenant/deleting-your-own-s3-access-keys.html"
+  - title: 다른 사용자의 S3 액세스 키 생성
+    url: "/tenant/creating-another-users-s3-access-keys.html"
+  - title: 다른 사용자의 S3 액세스 키 보기
+    url: "/tenant/viewing-another-users-s3-access-keys.html"
+  - title: 다른 사용자의 S3 액세스 키 삭제
+    url: "/tenant/deleting-another-users-s3-access-keys.html"
+- title: S3 버킷 관리
+  entries:
+  - title: 버킷 생성
+    url: "/tenant/creating-s3-bucket.html"
+  - title: 버킷 세부 정보 보기
+    url: "/tenant/viewing-s3-bucket-details.html"
+  - title: 브랜치 버킷이란 무엇입니까?
+    url: "/tenant/what-is-branch-bucket.html"
+  - title: 브랜치 버킷 관리
+    url: "/tenant/manage-branch-buckets.html"
+  - title: 버킷에 ILM 정책 태그 적용
+    url: "/tenant/ilm-policy-tags.html"
+  - title: 버킷 정책 관리
+    url: "/tenant/manage-bucket-policy.html"
+  - title: 버킷 일관성 관리
+    url: "/tenant/manage-bucket-consistency.html"
+  - title: 마지막 액세스 시간 업데이트 활성화 또는 비활성화
+    url: "/tenant/enabling-or-disabling-last-access-time-updates.html"
+  - title: 객체 버전 관리 변경
+    url: "/tenant/changing-bucket-versioning.html"
+  - title: S3 Object Lock 사용
+    url: "/tenant/using-s3-object-lock.html"
+  - title: S3 객체 잠금 기본 보존 기간 업데이트
+    url: "/tenant/update-default-retention-settings.html"
+  - title: 버킷 및 객체에 대한 CORS 구성
+    url: "/tenant/configuring-cross-origin-resource-sharing-for-buckets-and-objects.html"
+  - title: 버킷에서 객체 삭제
+    url: "/tenant/deleting-s3-bucket-objects.html"
+  - title: 버킷 삭제
+    url: "/tenant/deleting-s3-bucket.html"
+  - title: S3 콘솔 사용
+    url: "/tenant/use-s3-console.html"
+- title: S3 플랫폼 서비스 관리
+  entries:
+  - title: S3 플랫폼 서비스
+    pdf-filename: S3 플랫폼 서비스 관리
+    entries:
+    - title: 플랫폼 서비스 관련 고려 사항
+      url: "/tenant/considerations-for-platform-services.html"
+    - title: CloudMirror 복제 서비스
+      url: "/tenant/understanding-cloudmirror-replication-service.html"
+    - title: 버킷에 대한 알림
+      url: "/tenant/understanding-notifications-for-buckets.html"
+    - title: 검색 통합 서비스
+      url: "/tenant/understanding-search-integration-service.html"
+  - title: 플랫폼 서비스 엔드포인트 관리
+    entries:
+    - title: 플랫폼 서비스 엔드포인트 구성
+      url: "/tenant/configuring-platform-services-endpoints.html"
+    - title: URN 지정
+      url: "/tenant/specifying-urn-for-platform-services-endpoint.html"
+    - title: 엔드포인트 생성
+      url: "/tenant/creating-platform-services-endpoint.html"
+    - title: 테스트 연결
+      url: "/tenant/testing-connection-for-platform-services-endpoint.html"
+    - title: 엔드포인트 편집
+      url: "/tenant/editing-platform-services-endpoint.html"
+    - title: 엔드포인트 삭제
+      url: "/tenant/deleting-platform-services-endpoint.html"
+    - title: 플랫폼 서비스 오류 해결
+      url: "/tenant/troubleshooting-platform-services-endpoint-errors.html"
+  - title: CloudMirror 복제 구성
+    url: "/tenant/configuring-cloudmirror-replication.html"
+  - title: 이벤트 알림 구성
+    url: "/tenant/configuring-event-notifications.html"
+  - title: 검색 통합 서비스 구성
+    url: "/tenant/configuring-search-integration-service.html"

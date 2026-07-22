@@ -1,0 +1,124 @@
+---
+permalink: fabricpool/configure-ontap.html 
+sidebar: sidebar 
+keywords: fabricPool, StorageGRID, system manager, ONTAP CLI, add cloud tier 
+summary: 필요한 StorageGRID 정보를 확보한 후에는 ONTAP에서 StorageGRID를 클라우드 계층으로 추가할 수 있습니다. 
+---
+= ONTAP System Manager를 구성하여 StorageGRID를 FabricPool 클라우드 계층으로 추가합니다
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+필요한 StorageGRID 정보를 확보한 후에는 ONTAP에서 StorageGRID를 클라우드 계층으로 추가할 수 있습니다.
+
+.시작하기 전에
+* FabricPool 설정 마법사를 완료했다면 다운로드한 `ONTAP_FabricPool_settings___bucketname__.txt` 파일이 있을 것입니다.
+* StorageGRID를 수동으로 구성한 경우 StorageGRID에 사용 중인 정규화된 도메인 이름(FQDN) 또는 StorageGRID HA 그룹의 가상 IP(VIP) 주소, 로드 밸런서 엔드포인트의 포트 번호, 로드 밸런서 인증서, 테넌트 계정의 루트 사용자에 대한 액세스 키 ID 및 비밀 키, 그리고 ONTAP가 해당 테넌트에서 사용할 버킷 이름이 있어야 합니다.
+
+
+
+
+[[access-ontap-system-manager]]
+== ONTAP System Manager 액세스
+
+이 지침에서는 ONTAP System Manager를 사용하여 StorageGRID를 클라우드 계층으로 추가하는 방법을 설명합니다. ONTAP CLI를 사용하여 동일한 구성을 완료할 수 있습니다. 자세한 내용은 다음을 참조하십시오. https://docs.netapp.com/us-en/ontap/fabricpool/index.html["ONTAP FabricPool 설명서"^]
+
+.단계
+. StorageGRID로 계층화하려는 ONTAP 클러스터의 System Manager에 액세스합니다.
+. 클러스터 관리자로 로그인합니다.
+. *스토리지* > *티어* > *클라우드 티어 추가*로 이동합니다.
+. 객체 저장소 공급자 목록에서 *StorageGRID*를 선택하십시오.
+
+
+
+
+[[enter-storagegrid-values]]
+== StorageGRID 값을 입력합니다
+
+자세한 내용은 https://docs.netapp.com/us-en/ontap/fabricpool/index.html["ONTAP FabricPool 설명서"^]을 참조하십시오.
+
+.단계
+. 클라우드 계층 추가 양식을 작성할 때 `ONTAP_FabricPool_settings___bucketname__.txt` 파일 또는 수동으로 얻은 값을 사용하십시오.
++
+[cols="1a,3a"]
+|===
+| 필드 | 설명 
+
+
+ a| 
+이름
+ a| 
+이 클라우드 계층에 고유한 이름을 입력하세요. 기본값을 그대로 사용할 수도 있습니다.
+
+
+
+ a| 
+URL 스타일
+ a| 
+원하는 경우 link:../admin/configuring-s3-api-endpoint-domain-names.html["구성된 S3 엔드포인트 도메인 이름"], *가상 호스팅 스타일 URL*을 선택하세요.
+
+*경로 스타일 URL*은 ONTAP의 기본값이지만, StorageGRID에는 가상 호스팅 스타일 요청을 사용하는 것이 좋습니다. *서버 이름(FQDN)* 필드에 도메인 이름 대신 IP 주소를 제공하는 경우 *경로 스타일 URL*을 사용해야 합니다.
+
+
+
+ a| 
+서버 이름(FQDN)
+ a| 
+StorageGRID에 사용 중인 정규화된 도메인 이름(FQDN) 또는 StorageGRID HA 그룹의 가상 IP(VIP) 주소를 입력하십시오. 예를 들어, `s3.storagegrid.__company__.com`.
+
+다음 사항에 유의하십시오.
+
+** 여기에 지정하는 IP 주소 또는 도메인 이름은 StorageGRID 로드 밸런서 엔드포인트에 대해 업로드하거나 생성한 인증서와 일치해야 합니다.
+** 도메인 이름을 제공하는 경우 DNS 레코드는 StorageGRID에 연결하는 데 사용할 각 IP 주소에 매핑되어야 합니다. 자세한 내용은 link:configure-dns-server.html["DNS 서버 구성"]을 참조하십시오.
+
+
+
+
+ a| 
+SSL
+ a| 
+활성화됨(기본값).
+
+
+
+ a| 
+객체 저장소 인증서
+ a| 
+StorageGRID 로드 밸런서 엔드포인트에 사용 중인 인증서 PEM을 다음을 포함하여 붙여넣으십시오:
+`-----BEGIN CERTIFICATE-----` 및 `-----END CERTIFICATE-----`.
+
+*참고:* 중간 CA가 StorageGRID 인증서를 발급한 경우, 중간 CA 인증서를 제공해야 합니다. StorageGRID 인증서가 루트 CA에서 직접 발급된 경우, 루트 CA 인증서를 제공해야 합니다.
+
+
+
+ a| 
+포트
+ a| 
+StorageGRID 로드 밸런싱 엔드포인트에서 사용하는 포트를 입력하십시오. ONTAP는 StorageGRID에 연결할 때 이 포트를 사용합니다. 예를 들어 10433입니다.
+
+
+
+ a| 
+액세스 키 및 비밀 키
+ a| 
+StorageGRID 테넌트 계정의 루트 사용자에 대한 액세스 키 ID와 비밀 액세스 키를 입력하십시오.
+
+*팁*: 향후 StorageGRID에서 새 액세스 키와 비밀 액세스 키를 생성하는 경우, StorageGRID에서 이전 값을 삭제하기 전에 새 키를 ONTAP에 입력하십시오. 그렇지 않으면 ONTAP가 StorageGRID에 대한 액세스 권한을 일시적으로 잃을 수 있습니다.
+
+
+
+ a| 
+컨테이너 이름
+ a| 
+이 ONTAP 계층에서 사용하기 위해 생성한 StorageGRID 버킷의 이름을 입력하십시오.
+
+|===
+. ONTAP에서 최종 FabricPool 구성을 완료합니다.
++
+.. 클라우드 계층에 하나 이상의 애그리게이트를 연결합니다.
+.. 선택적으로 볼륨 계층화 정책을 생성할 수 있습니다.
+
+
+

@@ -1,0 +1,33 @@
+---
+permalink: upgrade/index.html 
+sidebar: sidebar 
+keywords: storagegrid software upgrade 
+summary: StorageGRID 시스템을 새 버전으로 업그레이드하려면 다음 지침을 따르십시오. 
+---
+= ${post_edited_translations.segment}
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+StorageGRID 시스템을 새 버전으로 업그레이드하려면 다음 지침을 따르십시오.
+
+${post_edited_translations.segment}
+
+
+CAUTION: 용량을 늘리기 위해 스토리지를 급히 확장해야 하는 경우(스토리지가 거의 가득 찬 경우)에는 업그레이드를 시작하지 마십시오. 업그레이드 절차를 적시에 완료하십시오. 복구가 필요한 경우 기술 지원에 문의하십시오.
+
+
+
+[[before-you-upgrade]]
+== 업그레이드하기 전에
+
+${post_edited_translations.segment}
+
+* link:how-your-system-is-affected-during-upgrade.html["업그레이드 중 시스템에 미치는 영향"]
+* link:../release-notes/whats-new.html["StorageGRID 12.0의 새로운 기능"]
+* link:../release-notes/removed-or-deprecated-features.html["삭제되었거나 더 이상 사용되지 않는 기능"]
+* link:../release-notes/changes-to-grid-management-api.html["그리드 관리 API 변경 사항"]
+* link:../release-notes/changes-to-tenant-management-api.html["테넌트 관리 API 변경 사항"]
+

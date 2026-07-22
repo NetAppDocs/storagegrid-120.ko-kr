@@ -1,0 +1,37 @@
+---
+permalink: admin/index.html 
+sidebar: sidebar 
+keywords: how to administer storagegrid 
+summary: StorageGRID 시스템을 구성하고 관리하려면 다음 지침을 따르십시오. 
+---
+= StorageGRID 관리
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+StorageGRID 시스템을 구성하고 관리하려면 다음 지침을 따르십시오.
+
+
+
+[[about-these-instructions]]
+== 이 지침에 관하여
+
+StorageGRID를 구성하고 관리하기 위한 주요 작업을 통해 다음을 수행할 수 있습니다.
+
+* Grid Manager를 사용하여 그룹과 사용자를 설정합니다.
+* S3 클라이언트 애플리케이션이 객체를 저장하고 검색할 수 있도록 테넌트 계정을 생성합니다
+* StorageGRID 네트워크 구성 및 관리
+* AutoSupport 구성
+* 노드 설정 관리
+
+
+
+
+[[before-you-begin]]
+== 시작하기 전에
+
+* StorageGRID 시스템에 대한 전반적인 이해가 있습니다.
+* Linux 명령 셸, 네트워킹, 서버 하드웨어 설정 및 구성에 대한 상당히 자세한 지식을 갖추고 있습니다.
+

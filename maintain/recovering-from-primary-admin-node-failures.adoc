@@ -1,0 +1,28 @@
+---
+permalink: maintain/recovering-from-primary-admin-node-failures.html 
+sidebar: sidebar 
+keywords: storagegrid, recover, primary admin node failure 
+summary: '기본 관리 노드 장애 발생 시 복구하려면 특정 작업 세트를 완료해야 합니다. 기본 관리 노드는 그리드용 구성 관리 노드(CMN) 서비스를 호스팅합니다.' 
+---
+= 기본 StorageGRID 관리 노드 장애 복구
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+기본 관리 노드 장애 발생 시 복구하려면 특정 작업 세트를 완료해야 합니다. 기본 관리 노드는 그리드용 구성 관리 노드(CMN) 서비스를 호스팅합니다.
+
+
+CAUTION: 기본 관리 노드에 오류가 발생한 경우 즉시 수리하거나 교체해야 합니다. 그렇지 않으면 특정 유지 관리 절차를 수행할 수 없을 수도 있습니다.
+
+기본 관리 노드를 복구하려면 다음의 주요 단계를 따르십시오.
+
+. link:copying-audit-logs-from-failed-primary-admin-node.html["실패한 기본 관리 노드에서 감사 로그 복사"]
+. link:replacing-primary-admin-node.html["기본 관리 노드 교체"]
+. link:configuring-replacement-primary-admin-node.html["교체 기본 관리 노드 구성"]
+. link:assess-hotfix-requirement-during-primary-admin-node-recovery.html["복구된 기본 관리 노드에 핫픽스가 필요한지 여부를 확인합니다."]
+. link:restoring-audit-log-on-recovered-primary-admin-node.html["복구된 기본 관리 노드에서 감사 로그를 복원합니다"]
+. link:restoring-admin-node-database-primary-admin-node.html["기본 관리 노드를 복구할 때 관리 노드 데이터베이스를 복원합니다"]
+. link:restoring-prometheus-metrics-primary-admin-node.html["기본 관리 노드 복구 시 Prometheus 메트릭 복원"]
+

@@ -1,0 +1,24 @@
+---
+permalink: upgrade/checking-systems-condition-before-upgrading-software.html 
+sidebar: sidebar 
+keywords: upgrade, grid tasks, firewall, ports 
+summary: StorageGRID 시스템을 업그레이드하기 전에 시스템이 업그레이드를 수용할 준비가 되었는지 확인하십시오. 시스템이 정상적으로 실행 중이고 모든 그리드 노드가 작동 중인지 확인하십시오. 
+---
+= 업그레이드하기 전에 StorageGRID 시스템의 상태를 확인하십시오
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+StorageGRID 시스템을 업그레이드하기 전에 시스템이 업그레이드를 수용할 준비가 되었는지 확인하십시오. 시스템이 정상적으로 작동 중이고 모든 그리드 노드가 가동 중인지 확인하십시오.
+
+.단계
+. link:../admin/web-browser-requirements.html["지원되는 웹 브라우저"]을(를) 사용하여 Grid Manager에 로그인합니다.
+. 활성화된 경고를 확인하고 해결하십시오.
+. link:../network/internal-grid-node-communications.html["내부 그리드 노드 통신"] 및 link:../network/external-communications.html["외부 통신"]를 참조하여 업그레이드하기 전에 StorageGRID 12.0에 필요한 모든 포트가 열려 있는지 확인하십시오.
++
+
+NOTE: StorageGRID 12.0으로 업그레이드할 때 추가 포트는 필요하지 않습니다.
+
+

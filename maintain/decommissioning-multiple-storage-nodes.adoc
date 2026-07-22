@@ -1,0 +1,21 @@
+---
+permalink: maintain/decommissioning-multiple-storage-nodes.html 
+sidebar: sidebar 
+keywords: storagegrid, decommission nodes, storage node, multiple storage nodes 
+summary: 스토리지 노드를 둘 이상 제거해야 하는 경우 순차적으로 또는 병렬로 제거 작업을 수행할 수 있습니다. 
+---
+= 여러 StorageGRID 스토리지 노드 해제
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+스토리지 노드를 둘 이상 제거해야 하는 경우 순차적으로 또는 병렬로 제거 작업을 수행할 수 있습니다.
+
+
+CAUTION: 소프트웨어 기반 메타데이터 전용 노드가 포함된 그리드에서 스토리지 노드를 해제할 때는 주의해야 합니다. 객체와 메타데이터를 모두 저장하도록 구성된 모든 노드를 해제하면 그리드에서 객체를 저장하는 기능이 제거됩니다. 메타데이터 전용 스토리지 노드에 대한 자세한 내용은 link:../primer/what-storage-node-is.html#types-of-storage-nodes["스토리지 노드의 유형"]을 참조하십시오.
+
+* 스토리지 노드를 순차적으로 해제하는 경우, 첫 번째 스토리지 노드의 해제가 완료될 때까지 기다린 후 다음 스토리지 노드의 해제를 시작해야 합니다.
+* 스토리지 노드를 병렬로 해제하는 경우, 스토리지 노드는 해제 대상인 모든 스토리지 노드에 대한 해제 작업을 동시에 처리합니다. 이로 인해 파일의 모든 영구 복사본이 "읽기 전용"으로 표시되어, 해당 기능이 활성화된 그리드에서 파일 삭제가 일시적으로 비활성화될 수 있습니다.
+

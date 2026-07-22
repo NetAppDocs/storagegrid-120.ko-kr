@@ -1,0 +1,26 @@
+---
+permalink: swnodes/adding-sites.html 
+sidebar: sidebar 
+keywords: how to add sites 
+summary: StorageGRID를 설치할 때 하나 이상의 사이트를 생성해야 합니다. 추가 사이트를 생성하면 StorageGRID 시스템의 안정성과 스토리지 용량을 향상시킬 수 있습니다. 
+---
+= StorageGRID에 사이트 추가
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+StorageGRID를 설치할 때 하나 이상의 사이트를 생성해야 합니다. 추가 사이트를 생성하면 StorageGRID 시스템의 안정성과 스토리지 용량을 향상시킬 수 있습니다.
+
+.단계
+. ${post_edited_translations.segment}
+. ${post_edited_translations.segment}
++
+그리드 토폴로지에 필요한 만큼 추가 사이트를 추가하십시오. 최대 16개의 사이트를 추가할 수 있습니다.
+
++
+image:3_gmi_installer_sites_page.gif["이 이미지는 주변 텍스트로 설명됩니다."]
+
+. *다음*을 클릭합니다.
+

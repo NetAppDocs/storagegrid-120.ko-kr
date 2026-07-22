@@ -1,0 +1,38 @@
+---
+permalink: fabricpool/best-practices-for-high-availability-groups.html 
+sidebar: sidebar 
+keywords: fabricPool, StorageGRID, high availability group, HA group, active-active, active-backup, cloud tier, best practices 
+summary: 'StorageGRID를 FabricPool 클라우드 계층으로 연결하기 전에 StorageGRID 고가용성(HA) 그룹에 대해 알아보고 FabricPool에서 HA 그룹을 사용하기 위한 모범 사례를 검토하십시오.' 
+---
+= FabricPool을 사용하는 StorageGRID 고가용성(HA) 그룹의 모범 사례
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+StorageGRID를 FabricPool 클라우드 계층으로 연결하기 전에 StorageGRID 고가용성(HA) 그룹에 대해 알아보고 FabricPool에서 HA 그룹을 사용하기 위한 모범 사례를 검토하십시오.
+
+
+
+[[what-is-an-ha-group]]
+== HA 그룹이란 무엇인가요?
+
+고가용성(HA) 그룹은 여러 StorageGRID 게이트웨이 노드, 관리 노드 또는 둘 다의 인터페이스 모음입니다. HA 그룹은 클라이언트 데이터 연결을 항상 사용 가능한 상태로 유지하는 데 도움이 됩니다. HA 그룹에서 활성 인터페이스에 장애가 발생하면 백업 인터페이스가 FabricPool 작업에 미치는 영향을 최소화하면서 워크로드를 관리할 수 있습니다.
+
+각 HA 그룹은 연결된 노드의 공유 서비스에 대한 고가용성 액세스를 제공합니다. 예를 들어, 게이트웨이 노드에만 인터페이스가 있는 HA 그룹 또는 관리 노드와 게이트웨이 노드 모두에 인터페이스가 있는 HA 그룹은 공유 로드 밸런서 서비스에 대한 고가용성 액세스를 제공합니다.
+
+고가용성 그룹에 대한 자세한 내용은 link:../admin/managing-high-availability-groups.html["고가용성(HA) 그룹 관리"]을 참조하십시오.
+
+
+
+[[using-ha-groups]]
+== HA 그룹 사용
+
+StorageGRID HA 그룹을 FabricPool에 대해 생성하는 모범 사례는 워크로드에 따라 다릅니다.
+
+* FabricPool을 기본 워크로드 데이터와 함께 사용하려는 경우, 데이터 검색 중단을 방지하기 위해 최소 두 개의 로드 밸런싱 노드가 포함된 HA 그룹을 생성해야 합니다.
+* FabricPool 스냅샷 전용 볼륨 계층화 정책이나 비기본 로컬 성능 계층(예: 재해 복구 위치 또는 NetApp SnapMirror® 대상)을 사용하려는 경우 노드가 하나만 있는 HA 그룹을 구성할 수 있습니다.
+
+
+이 지침에서는 액티브-백업 HA(하나의 노드는 활성, 다른 하나의 노드는 백업)를 위한 HA 그룹 설정 방법을 설명합니다. 하지만 DNS 라운드 로빈 또는 액티브-액티브 HA를 사용하는 것이 더 나을 수도 있습니다. 이러한 다른 HA 구성의 이점에 대해 자세히 알아보려면 link:../admin/configuration-options-for-ha-groups.html["HA 그룹에 대한 구성 옵션"]을 참조하십시오.

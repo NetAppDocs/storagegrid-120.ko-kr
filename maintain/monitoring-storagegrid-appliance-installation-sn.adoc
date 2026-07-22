@@ -1,0 +1,42 @@
+---
+permalink: maintain/monitoring-storagegrid-appliance-installation-sn.html 
+sidebar: sidebar 
+keywords: storagegrid, recover, appliance 
+summary: StorageGRID 어플라이언스 설치 프로그램은 설치가 완료될 때까지 상태를 표시합니다. 소프트웨어 설치가 완료되면 어플라이언스가 재부팅됩니다. 
+---
+= StorageGRID 어플라이언스 설치 모니터링
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+StorageGRID 어플라이언스 설치 프로그램은 설치가 완료될 때까지 상태를 표시합니다. 소프트웨어 설치가 완료되면 어플라이언스가 재부팅됩니다.
+
+.단계
+. 설치 진행 상황을 확인하려면 메뉴 모음에서 *설치 모니터링*을 클릭하십시오.
++
+모니터 설치 페이지에는 설치 진행 상황이 표시됩니다.
+
++
+파란색 상태 표시줄은 현재 진행 중인 작업을 나타냅니다. 녹색 상태 표시줄은 성공적으로 완료된 작업을 나타냅니다.
+
++
+
+NOTE: 설치 프로그램은 이전 설치에서 완료된 작업이 다시 실행되지 않도록 합니다. 설치를 다시 실행하는 경우, 다시 실행할 필요가 없는 작업은 녹색 상태 표시줄과 "건너뜀" 상태로 표시됩니다.
+
+. 첫 두 단계의 설치 진행 상황을 검토하십시오.
++
+** *1. 스토리지 구성*
++
+이 단계에서 설치 프로그램은 스토리지 컨트롤러에 연결하고, 기존 구성을 지우고, SANtricity OS와 통신하여 볼륨을 구성하고, 호스트 설정을 구성합니다.
+
+** *2. 운영체제 설치*
++
+이 단계에서 설치 프로그램은 StorageGRID의 기본 운영 체제 이미지를 어플라이언스에 복사합니다.
+
+
+
+. *Install StorageGRID* 단계가 일시 중지되고 내장 콘솔에 Grid Manager를 사용하여 관리 노드에서 이 노드를 승인하라는 메시지가 나타날 때까지 설치 진행 상황을 계속 모니터링하십시오.
+. link:selecting-start-recovery-to-configure-appliance-storage-node.html["어플라이언스 스토리지 노드를 구성하려면 복구 시작을 선택하십시오."]로 이동하세요.
+

@@ -1,0 +1,140 @@
+---
+permalink: network/linux-deployments.html 
+sidebar: sidebar 
+keywords: linux network, container engine, red hat enterprise linux network, rhel network, ubuntu network 
+summary: StorageGRID 시스템은 효율성, 안정성 및 보안을 위해 Linux 기반 컨테이너 엔진 모음으로 실행됩니다. StorageGRID 시스템에서는 컨테이너 엔진 관련 네트워크 구성이 필요하지 않습니다. 
+---
+= StorageGRID Linux 배포를 위한 네트워크 구성
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+StorageGRID 시스템은 효율성, 안정성 및 보안을 위해 Linux 기반 컨테이너 엔진 모음으로 실행됩니다. StorageGRID 시스템에서는 컨테이너 엔진 관련 네트워크 구성이 필요하지 않습니다.
+
+컨테이너 네트워크 인터페이스에는 VLAN 또는 가상 이더넷(veth) 쌍과 같은 비본드 장치를 사용하십시오. 노드 구성 파일에서 이 장치를 네트워크 인터페이스로 지정하십시오.
+
+
+CAUTION: 본드 또는 브리지 장치를 컨테이너 네트워크 인터페이스로 직접 사용하지 마십시오. 이렇게 하면 컨테이너 네임스페이스에서 본드 및 브리지 장치와 함께 macvlan을 사용할 때 발생하는 커널 문제로 인해 노드 시작이 중단될 수 있습니다.
+
+link:../swnodes/index.html["설치 지침"]을 참조하십시오.
+
+
+
+[[host-network-configuration-for-container-engine-deployments]]
+== 컨테이너 엔진 배포를 위한 호스트 네트워크 구성
+
+컨테이너 엔진 플랫폼에서 StorageGRID 배포를 시작하기 전에 각 노드가 사용할 네트워크(Grid, Admin, Client)를 결정해야 합니다. 각 노드의 네트워크 인터페이스가 올바른 가상 또는 물리적 호스트 인터페이스에 구성되어 있는지, 그리고 각 네트워크에 충분한 대역폭이 있는지 확인해야 합니다.
+
+
+
+[[physical-hosts]]
+=== 물리적 호스트
+
+그리드 노드를 지원하기 위해 물리적 호스트를 사용하는 경우:
+
+* 모든 호스트가 각 노드 인터페이스에 대해 동일한 호스트 인터페이스를 사용하도록 하십시오. 이 전략을 통해 호스트 구성이 간소화되고 향후 노드 마이그레이션이 용이해집니다.
+* 물리적 호스트 자체에 대한 IP 주소를 얻습니다.
++
+
+NOTE: 호스트의 물리적 인터페이스는 호스트 자체와 호스트에서 실행되는 하나 이상의 노드에서 사용할 수 있습니다. 이 인터페이스를 사용하는 호스트 또는 노드에 할당되는 모든 IP 주소는 고유해야 합니다. 호스트와 노드는 IP 주소를 공유할 수 없습니다.
+
+* 호스트에 필요한 포트를 엽니다.
+* StorageGRID에서 VLAN 인터페이스를 사용하려는 경우 호스트에 원하는 VLAN에 액세스할 수 있는 트렁크 인터페이스가 하나 이상 있어야 합니다. 이러한 인터페이스는 노드 컨테이너에 eth0, eth2 또는 추가 인터페이스로 전달할 수 있습니다. 트렁크 또는 액세스 인터페이스를 추가하는 방법은 다음을 참조하십시오.
++
+** *Linux (노드 설치 전)*: link:../swnodes/creating-node-configuration-files.html["노드 구성 파일 생성"]
+** *Linux (노드 설치 후)*: link:../maintain/linux-adding-trunk-or-access-interfaces-to-node.html["노드에 트렁크 또는 액세스 인터페이스 추가"]
+
+
+
+
+
+NOTE: "Linux"는 RHEL, Ubuntu 또는 Debian 배포판을 의미합니다. 지원되는 버전 목록은  https://imt.netapp.com/matrix/#welcome["NetApp 상호 운용성 매트릭스 툴(IMT)"^]을 참조하십시오.
+
+
+
+[[minimum-bandwidth-recommendations]]
+=== 최소 대역폭 권장 사항
+
+다음 표는 각 StorageGRID 노드 유형 및 네트워크 유형에 대한 최소 LAN 대역폭 권장 사항을 제공합니다. 각 물리적 또는 가상 호스트에는 해당 호스트에서 실행하려는 StorageGRID 노드의 총 개수 및 유형에 대한 최소 대역폭 요구 사항을 충족할 수 있도록 충분한 네트워크 대역폭을 프로비저닝해야 합니다.
+
+[cols="1a,1a,1a,1a"]
+|===
+| 노드 유형 3+| 네트워크 유형 
+
+
+ a| 
+ a| 
+그리드
+ a| 
+관리
+ a| 
+클라이언트
+
+
+
+ a| 
+ a| 
+*최소 LAN 대역폭*
+
+
+
+ a| 
+관리
+ a| 
+10 Gbps
+ a| 
+1 Gbps
+ a| 
+1 Gbps
+
+
+
+ a| 
+게이트웨이
+ a| 
+10 Gbps
+ a| 
+1 Gbps
+ a| 
+10 Gbps
+
+
+
+ a| 
+스토리지
+ a| 
+10 Gbps
+ a| 
+1 Gbps
+ a| 
+10 Gbps
+
+
+
+ a| 
+보관소
+ a| 
+10 Gbps
+ a| 
+1 Gbps
+ a| 
+10 Gbps
+
+|===
+
+NOTE: 이 표에는 공유 스토리지에 액세스하는 데 필요한 SAN 대역폭이 포함되어 있지 않습니다. 이더넷(iSCSI 또는 FCoE)을 통해 액세스하는 공유 스토리지를 사용하는 경우, 충분한 SAN 대역폭을 제공하기 위해 각 호스트에 별도의 물리적 인터페이스를 프로비저닝해야 합니다. 병목 현상을 방지하려면 특정 호스트의 SAN 대역폭이 해당 호스트에서 실행 중인 모든 스토리지 노드의 네트워크 대역폭 합계와 거의 일치해야 합니다.
+
+이 표를 사용하여 해당 호스트에서 실행할 StorageGRID 노드의 수와 유형을 기준으로 각 호스트에 프로비저닝해야 하는 최소 네트워크 인터페이스 수를 확인하십시오.
+
+예를 들어, 단일 호스트에서 관리 노드 하나, 게이트웨이 노드 하나, 스토리지 노드 하나를 실행하려면 다음과 같이 합니다.
+
+* 관리 노드에서 그리드 네트워크와 관리 네트워크를 연결합니다(10 + 1 = 11 Gbps 필요).
+* 게이트웨이 노드에서 그리드 네트워크와 클라이언트 네트워크를 연결합니다(10 + 10 = 20Gbps 필요).
+* 스토리지 노드에서 그리드 네트워크에 연결하십시오(10Gbps 필요)
+
+
+이 시나리오에서는 최소 11 + 20 + 10 = 41Gbps의 네트워크 대역폭을 제공해야 하며, 이는 40Gbps 인터페이스 2개 또는 10Gbps 인터페이스 5개를 통해 충족할 수 있습니다. 이러한 인터페이스는 트렁크로 통합된 후 호스트가 있는 물리적 데이터 센터에 위치한 Grid, Admin 및 Client 서브넷을 전송하는 3개 이상의 VLAN에서 공유될 수 있습니다.
+
+StorageGRID 배포를 준비하기 위해 StorageGRID 클러스터의 호스트에서 물리적 및 네트워크 리소스를 구성하는 몇 가지 권장 방법은 link:../swnodes/configuring-host-network.html["호스트 네트워크 구성"]을 참조하십시오.

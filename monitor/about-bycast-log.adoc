@@ -1,0 +1,1398 @@
+---
+permalink: monitor/about-bycast-log.html 
+sidebar: sidebar 
+keywords: bycast, log 
+summary: /var/local/log/bycast.log 파일은 StorageGRID 소프트웨어의 주요 문제 해결 파일입니다. 모든 그리드 노드에 대한 bycast.log 파일이 있습니다. 이 파일에는 해당 그리드 노드와 관련된 메시지가 포함되어 있습니다. 
+---
+= StorageGRID bycast.log에 대해 알아보십시오
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+이 파일 `/var/local/log/bycast.log`은 StorageGRID 소프트웨어의 주요 문제 해결 파일입니다. 모든 그리드 노드마다  `bycast.log` 파일이 있습니다. 이 파일에는 해당 그리드 노드에 특정한 메시지가 포함되어 있습니다.
+
+파일 `/var/local/log/bycast-err.log`은(는)  `bycast.log`의 하위 집합입니다. 여기에는 심각도 ERROR 및 CRITICAL 메시지가 포함되어 있습니다.
+
+선택적으로 감사 로그의 대상을 변경하여 외부 syslog 서버로 감사 정보를 보낼 수 있습니다. 외부 syslog 서버가 구성된 경우에도 감사 기록의 로컬 로그는 계속 생성 및 저장됩니다. link:../monitor/configure-log-management.html["로그 관리 및 외부 syslog 서버 구성"]을 참조하십시오.
+
+
+
+[[file-rotation-for-bycast-log]]
+== bycast.log 파일의 파일 순환
+
+ `bycast.log` 파일이 1GB에 도달하면 기존 파일이 저장되고 새 로그 파일이 시작됩니다.
+
+저장된 파일의 이름이 `bycast.log.1`으로 변경되고, 새 파일의 이름은 `bycast.log`으로 지정됩니다. 새 `bycast.log`가 1GB에 도달하면, `bycast.log.1`의 이름이 변경되고 압축되어 `bycast.log.2.gz`가 되며, `bycast.log`의 이름은 `bycast.log.1`으로 변경됩니다.
+
+ `bycast.log`의 순환 제한은 21개 파일입니다.  `bycast.log` 파일의 22번째 버전이 생성되면 가장 오래된 파일이 삭제됩니다.
+
+ `bycast-err.log`의 순환 제한은 파일 7개입니다.
+
+
+NOTE: 로그 파일이 압축된 경우, 파일이 작성된 위치와 동일한 위치에 압축을 해제해서는 안 됩니다. 동일한 위치에 파일의 압축을 해제하면 로그 순환 스크립트에 문제가 발생할 수 있습니다.
+
+선택적으로 감사 로그의 대상을 변경하여 외부 syslog 서버로 감사 정보를 보낼 수 있습니다. 외부 syslog 서버가 구성된 경우에도 감사 기록의 로컬 로그는 계속 생성 및 저장됩니다. link:../monitor/configure-log-management.html["로그 관리 및 외부 syslog 서버 구성"]을 참조하십시오.
+
+.관련 정보
+link:collecting-log-files-and-system-data.html["로그 파일 및 시스템 데이터 수집"]
+
+
+
+[[messages-in-bycast-log]]
+== bycast.log에 있는 메시지
+
+메시지는  `bycast.log`에서 ADE(비동기 분산 환경)에 의해 작성됩니다. ADE는 각 그리드 노드의 서비스에서 사용하는 런타임 환경입니다.
+
+ADE 메시지 예시:
+
+[listing]
+----
+May 15 14:07:11 um-sec-rg1-agn3 ADE: |12455685    0357819531
+SVMR EVHR 2019-05-05T27T17:10:29.784677| ERROR 0906 SVMR: Health
+check on volume 3 has failed with reason 'TOUT'
+----
+ADE 메시지에는 다음과 같은 정보가 포함되어 있습니다.
+
+[cols="1a,2a"]
+|===
+| 메시지 세그먼트 | 예시의 값 
+
+
+ a| 
+노드 ID
+| 12455685 
+
+
+ a| 
+ADE 프로세스 ID
+| 0357819531 
+
+
+ a| 
+모듈 이름
+| SVMR 
+
+
+ a| 
+메시지 식별자
+| EVHR 
+
+
+ a| 
+UTC 시스템 시간
+| 2019-05-05T27T17:10:29.784677 (YYYY-MM-DDTHH:MM:SS.uuuuuu) 
+
+
+ a| 
+심각도 수준
+| 오류 
+
+
+ a| 
+내부 추적 번호
+| 0906 
+
+
+ a| 
+메시지
+| SVMR: 볼륨 3에 대한 상태 점검이 'TOUT' 이유로 실패했습니다. 
+|===
+
+
+[[message-severities-in-bycast-log]]
+== bycast.log에 기록된 메시지 심각도
+
+ `bycast.log`의 메시지에는 심각도 수준이 지정됩니다.
+
+예를 들면 다음과 같습니다.
+
+* *알림* -- 기록해야 할 이벤트가 발생했습니다. 대부분의 로그 메시지는 이 수준에 있습니다.
+* *경고* -- 예기치 않은 상황이 발생했습니다.
+* *오류* -- 운영에 영향을 미치는 중대한 오류가 발생했습니다.
+* *CRITICAL* -- 비정상적인 상황이 발생하여 정상적인 작동이 중단되었습니다. 근본적인 원인을 즉시 해결해야 합니다.
+
+
+
+
+[[error-codes-in-bycast-log]]
+== 오류 코드 `bycast.log`
+
+대부분의 오류 메시지에는  `bycast.log` 오류 코드가 포함되어 있습니다.
+
+다음 표는  `bycast.log`의 일반적인 비숫자 코드 목록입니다. 비숫자 코드의 정확한 의미는 보고되는 맥락에 따라 다릅니다.
+
+[cols="1a,1a"]
+|===
+| 오류 코드 | 의미 
+
+
+ a| 
+SUCS
+ a| 
+오류 없음
+
+
+
+ a| 
+GERR
+ a| 
+알 수 없음
+
+
+
+ a| 
+취소
+ a| 
+취소
+
+
+
+ a| 
+ABRT
+ a| 
+중단됨
+
+
+
+ a| 
+전체
+ a| 
+시간 초과
+
+
+
+ a| 
+INVL
+ a| 
+유효하지 않은
+
+
+
+ a| 
+NFND
+ a| 
+찾을 수 없음
+
+
+
+ a| 
+VERS
+ a| 
+버전
+
+
+
+ a| 
+CONF
+ a| 
+구성
+
+
+
+ a| 
+실패
+ a| 
+실패
+
+
+
+ a| 
+ICPL
+ a| 
+불완전
+
+
+
+ a| 
+완료
+ a| 
+완료
+
+
+
+ a| 
+SUNV
+ a| 
+서비스 이용 불가
+
+|===
+다음 표는  `bycast.log`의 숫자 오류 코드를 나열합니다.
+
+[cols="1a,2a,3a"]
+|===
+| 오류 번호 | 오류 코드 | 의미 
+
+
+ a| 
+001
+ a| 
+EPERM
+ a| 
+작업이 허용되지 않음
+
+
+
+ a| 
+002
+ a| 
+ENOENT
+ a| 
+해당 파일 또는 디렉터리가 없습니다.
+
+
+
+ a| 
+003
+ a| 
+ESRCH
+ a| 
+해당 프로세스가 없습니다
+
+
+
+ a| 
+004
+ a| 
+EINTR
+ a| 
+시스템 호출이 중단되었습니다
+
+
+
+ a| 
+005
+ a| 
+EIO
+ a| 
+입출력 오류
+
+
+
+ a| 
+006
+ a| 
+ENXIO
+ a| 
+해당 장치 또는 주소가 없습니다.
+
+
+
+ a| 
+007
+ a| 
+E2BIG
+ a| 
+인수 목록이 너무 깁니다
+
+
+
+ a| 
+008
+ a| 
+ENOEXEC
+ a| 
+실행 형식 오류
+
+
+
+ a| 
+009
+ a| 
+EBADF
+ a| 
+잘못된 파일 번호
+
+
+
+ a| 
+010
+ a| 
+ECHILD
+ a| 
+자식 프로세스 없음
+
+
+
+ a| 
+011
+ a| 
+EAGAIN
+ a| 
+다시 시도해 보세요
+
+
+
+ a| 
+012
+ a| 
+ENOMEM
+ a| 
+메모리 부족
+
+
+
+ a| 
+013
+ a| 
+EACCES
+ a| 
+권한이 거부되었습니다
+
+
+
+ a| 
+014
+ a| 
+EFAULT
+ a| 
+잘못된 주소
+
+
+
+ a| 
+015
+ a| 
+ENOTBLK
+ a| 
+블록 장치가 필요합니다
+
+
+
+ a| 
+016
+ a| 
+EBUSY
+ a| 
+기기 또는 리소스 사용 중
+
+
+
+ a| 
+017
+ a| 
+EEXIST
+ a| 
+파일이 존재합니다
+
+
+
+ a| 
+018
+ a| 
+EXDEV
+ a| 
+기기 간 링크
+
+
+
+ a| 
+019
+ a| 
+ENODEV
+ a| 
+그러한 장치가 없습니다
+
+
+
+ a| 
+020
+ a| 
+ENOTDIR
+ a| 
+디렉토리가 아닙니다
+
+
+
+ a| 
+021
+ a| 
+EISDIR
+ a| 
+디렉토리입니다
+
+
+
+ a| 
+022
+ a| 
+EINVAL
+ a| 
+잘못된 인수
+
+
+
+ a| 
+023
+ a| 
+ENFILE
+ a| 
+파일 테이블 오버플로
+
+
+
+ a| 
+024
+ a| 
+EMFILE
+ a| 
+열려있는 파일이 너무 많습니다
+
+
+
+ a| 
+025
+ a| 
+ENOTTY
+ a| 
+타자기가 아닙니다
+
+
+
+ a| 
+026
+ a| 
+ETXTBSY
+ a| 
+텍스트 파일 사용 중
+
+
+
+ a| 
+027
+ a| 
+EFBIG
+ a| 
+파일 크기가 너무 큽니다
+
+
+
+ a| 
+028
+ a| 
+ENOSPC
+ a| 
+기기에 남은 공간이 없습니다
+
+
+
+ a| 
+029
+ a| 
+ESPIPE
+ a| 
+잘못된 검색
+
+
+
+ a| 
+030
+ a| 
+EROFS
+ a| 
+읽기 전용 파일 시스템
+
+
+
+ a| 
+031
+ a| 
+EMLINK
+ a| 
+링크가 너무 많습니다
+
+
+
+ a| 
+032
+ a| 
+EPIPE
+ a| 
+끊어진 파이프
+
+
+
+ a| 
+033
+ a| 
+EDOM
+ a| 
+함수의 정의역 밖의 수학적 인수
+
+
+
+ a| 
+034
+ a| 
+ERANGE
+ a| 
+수학 결과를 표현할 수 없습니다
+
+
+
+ a| 
+035
+ a| 
+EDEADLK
+ a| 
+리소스 교착 상태가 발생합니다.
+
+
+
+ a| 
+036
+ a| 
+ENAMETOOLONG
+ a| 
+파일 이름이 너무 깁니다
+
+
+
+ a| 
+037
+ a| 
+ENOLCK
+ a| 
+사용 가능한 레코드 잠금 기능이 없습니다.
+
+
+
+ a| 
+038
+ a| 
+ENOSYS
+ a| 
+기능이 구현되지 않았습니다
+
+
+
+ a| 
+039
+ a| 
+ENOTEMPTY
+ a| 
+디렉토리가 비어 있지 않습니다
+
+
+
+ a| 
+040
+ a| 
+ELOOP
+ a| 
+너무 많은 심볼릭 링크가 발견되었습니다.
+
+
+
+ a| 
+041
+ a| 
+ a| 
+
+
+
+ a| 
+042
+ a| 
+ENOMSG
+ a| 
+원하는 유형의 메시지가 없습니다
+
+
+
+ a| 
+043
+ a| 
+EIDRM
+ a| 
+식별자가 제거되었습니다
+
+
+
+ a| 
+044
+ a| 
+ECHRNG
+ a| 
+채널 번호가 범위를 벗어났습니다
+
+
+
+ a| 
+045
+ a| 
+EL2NSYNC
+ a| 
+레벨 2가 동기화되지 않았습니다.
+
+
+
+ a| 
+046
+ a| 
+EL3HLT
+ a| 
+3단계 중단됨
+
+
+
+ a| 
+047
+ a| 
+EL3RST
+ a| 
+레벨 3 초기화
+
+
+
+ a| 
+048
+ a| 
+ELNRNG
+ a| 
+링크 번호가 범위를 벗어났습니다
+
+
+
+ a| 
+049
+ a| 
+EUNATCH
+ a| 
+프로토콜 드라이버가 연결되지 않았습니다.
+
+
+
+ a| 
+050
+ a| 
+ENOCSI
+ a| 
+CSI 구조를 사용할 수 없습니다
+
+
+
+ a| 
+051
+ a| 
+EL2HLT
+ a| 
+2단계 중단됨
+
+
+
+ a| 
+052
+ a| 
+EBADE
+ a| 
+잘못된 교환
+
+
+
+ a| 
+053
+ a| 
+EBADR
+ a| 
+잘못된 요청 설명자
+
+
+
+ a| 
+054
+ a| 
+EXFULL
+ a| 
+Exchange 전체
+
+
+
+ a| 
+055
+ a| 
+ENOANO
+ a| 
+양극 없음
+
+
+
+ a| 
+056
+ a| 
+EBADRQC
+ a| 
+잘못된 요청 코드
+
+
+
+ a| 
+057
+ a| 
+EBADSLT
+ a| 
+잘못된 슬롯
+
+
+
+ a| 
+058
+ a| 
+ a| 
+
+
+
+ a| 
+059
+ a| 
+EBFONT
+ a| 
+잘못된 글꼴 파일 형식
+
+
+
+ a| 
+060
+ a| 
+ENOSTR
+ a| 
+기기가 스트림이 아닙니다
+
+
+
+ a| 
+061
+ a| 
+ENODATA
+ a| 
+사용 가능한 데이터가 없습니다.
+
+
+
+ a| 
+062
+ a| 
+ETIME
+ a| 
+타이머가 만료되었습니다
+
+
+
+ a| 
+063
+ a| 
+ENOSR
+ a| 
+스트림 리소스 부족
+
+
+
+ a| 
+064
+ a| 
+ENONET
+ a| 
+기기가 네트워크에 연결되어 있지 않습니다.
+
+
+
+ a| 
+065
+ a| 
+ENOPKG
+ a| 
+패키지가 설치되지 않았습니다.
+
+
+
+ a| 
+066
+ a| 
+EREMOTE
+ a| 
+객체가 원격입니다
+
+
+
+ a| 
+067
+ a| 
+ENOLINK
+ a| 
+링크가 끊어졌습니다.
+
+
+
+ a| 
+068
+ a| 
+EADV
+ a| 
+광고 오류
+
+
+
+ a| 
+069
+ a| 
+ESRMNT
+ a| 
+Srmount 오류
+
+
+
+ a| 
+070
+ a| 
+ECOMM
+ a| 
+전송 중 통신 오류
+
+
+
+ a| 
+071
+ a| 
+EPROTO
+ a| 
+프로토콜 오류
+
+
+
+ a| 
+072
+ a| 
+EMULTIHOP
+ a| 
+멀티홉 시도됨
+
+
+
+ a| 
+073
+ a| 
+EDOTDOT
+ a| 
+RFS 특정 오류
+
+
+
+ a| 
+074
+ a| 
+EBADMSG
+ a| 
+데이터 메시지가 아닙니다
+
+
+
+ a| 
+075
+ a| 
+EOVERFLOW
+ a| 
+정의된 데이터 유형에 비해 값이 너무 큽니다
+
+
+
+ a| 
+076
+ a| 
+ENOTUNIQ
+ a| 
+네트워크에서 이름이 고유하지 않습니다
+
+
+
+ a| 
+077
+ a| 
+EBADFD
+ a| 
+파일 디스크립터 상태가 좋지 않습니다.
+
+
+
+ a| 
+078
+ a| 
+EREMCHG
+ a| 
+원격 주소가 변경되었습니다
+
+
+
+ a| 
+079
+ a| 
+ELIBACC
+ a| 
+필요한 공유 라이브러리에 액세스할 수 없습니다
+
+
+
+ a| 
+080
+ a| 
+ELIBBAD
+ a| 
+손상된 공유 라이브러리에 액세스
+
+
+
+ a| 
+081
+ a| 
+ELIBSCN
+ a| 
+
+
+
+ a| 
+082
+ a| 
+ELIBMAX
+ a| 
+너무 많은 공유 라이브러리를 연결하려고 시도했습니다.
+
+
+
+ a| 
+083
+ a| 
+ELIBEXEC
+ a| 
+공유 라이브러리를 직접 실행할 수 없습니다.
+
+
+
+ a| 
+084
+ a| 
+EILSEQ
+ a| 
+잘못된 바이트 시퀀스
+
+
+
+ a| 
+085
+ a| 
+ERESTART
+ a| 
+중단된 시스템 호출을 다시 시작해야 합니다.
+
+
+
+ a| 
+086
+ a| 
+ESTRPIPE
+ a| 
+스트림 파이프 오류
+
+
+
+ a| 
+087
+ a| 
+EUSERS
+ a| 
+사용자가 너무 많습니다
+
+
+
+ a| 
+088
+ a| 
+ENOTSOCK
+ a| 
+소켓이 아닌 곳에서의 소켓 작동
+
+
+
+ a| 
+089
+ a| 
+EDESTADDRREQ
+ a| 
+목적지 주소가 필요합니다
+
+
+
+ a| 
+090
+ a| 
+EMSGSIZE
+ a| 
+메시지가 너무 깁니다
+
+
+
+ a| 
+091
+ a| 
+EPROTOTYPE
+ a| 
+소켓에 잘못된 프로토콜 유형입니다.
+
+
+
+ a| 
+092
+ a| 
+ENOPROTOOPT
+ a| 
+프로토콜을 사용할 수 없습니다.
+
+
+
+ a| 
+093
+ a| 
+EPROTONOSUPPORT
+ a| 
+지원되지 않는 프로토콜입니다.
+
+
+
+ a| 
+094
+ a| 
+ESOCKTNOSUPPORT
+ a| 
+지원되지 않는 소켓 유형입니다.
+
+
+
+ a| 
+095
+ a| 
+EOPNOTSUPP
+ a| 
+전송 엔드포인트에서 지원되지 않는 작업입니다.
+
+
+
+ a| 
+096
+ a| 
+EPFNOSUPPORT
+ a| 
+지원되지 않는 프로토콜 패밀리
+
+
+
+ a| 
+097
+ a| 
+EAFNOSUPPORT
+ a| 
+프로토콜에서 주소 패밀리를 지원하지 않습니다.
+
+
+
+ a| 
+098
+ a| 
+EADDRINUSE
+ a| 
+주소가 이미 사용 중입니다.
+
+
+
+ a| 
+099
+ a| 
+EADDRNOTAVAIL
+ a| 
+요청된 주소를 할당할 수 없습니다.
+
+
+
+ a| 
+100
+ a| 
+ENETDOWN
+ a| 
+네트워크가 다운되었습니다
+
+
+
+ a| 
+101
+ a| 
+ENETUNREACH
+ a| 
+네트워크에 연결할 수 없습니다.
+
+
+
+ a| 
+102
+ a| 
+ENETRESET
+ a| 
+재설정으로 인해 네트워크 연결이 끊어졌습니다.
+
+
+
+ a| 
+103
+ a| 
+ECONNABORTED
+ a| 
+소프트웨어 문제로 연결이 종료되었습니다.
+
+
+
+ a| 
+104
+ a| 
+ECONNRESET
+ a| 
+상대방에 의해 연결이 재설정되었습니다.
+
+
+
+ a| 
+105
+ a| 
+ENOBUFS
+ a| 
+사용 가능한 버퍼 공간이 없습니다.
+
+
+
+ a| 
+106
+ a| 
+EISCONN
+ a| 
+전송 엔드포인트가 이미 연결되었습니다.
+
+
+
+ a| 
+107
+ a| 
+ENOTCONN
+ a| 
+전송 엔드포인트가 연결되지 않았습니다.
+
+
+
+ a| 
+108
+ a| 
+ESHUTDOWN
+ a| 
+전송 엔드포인트가 종료된 후에는 전송할 수 없습니다
+
+
+
+ a| 
+109
+ a| 
+ETOOMANYREFS
+ a| 
+참조가 너무 많아 붙여넣을 수 없습니다.
+
+
+
+ a| 
+110
+ a| 
+ETIMEDOUT
+ a| 
+연결 시간이 초과되었습니다
+
+
+
+ a| 
+111
+ a| 
+ECONNREFUSED
+ a| 
+연결이 거부되었습니다
+
+
+
+ a| 
+112
+ a| 
+EHOSTDOWN
+ a| 
+호스트가 다운되었습니다
+
+
+
+ a| 
+113
+ a| 
+EHOSTUNREACH
+ a| 
+호스트로 가는 경로가 없습니다
+
+
+
+ a| 
+114
+ a| 
+EALREADY
+ a| 
+이미 진행 중인 작업
+
+
+
+ a| 
+115
+ a| 
+EINPROGRESS
+ a| 
+현재 작업 진행 중
+
+
+
+ a| 
+116
+ a| 
+ a| 
+
+
+
+ a| 
+117
+ a| 
+EUCLEAN
+ a| 
+구조 정리가 필요합니다
+
+
+
+ a| 
+118
+ a| 
+ENOTNAM
+ a| 
+XENIX 명명 형식 파일이 아닙니다.
+
+
+
+ a| 
+119
+ a| 
+ENAVAIL
+ a| 
+XENIX 세마포어를 사용할 수 없습니다.
+
+
+
+ a| 
+120
+ a| 
+EISNAM
+ a| 
+명명된 형식 파일입니다.
+
+
+
+ a| 
+121
+ a| 
+EREMOTEIO
+ a| 
+원격 I/O 오류
+
+
+
+ a| 
+122
+ a| 
+EDQUOT
+ a| 
+할당량을 초과했습니다
+
+
+
+ a| 
+123
+ a| 
+ENOMEDIUM
+ a| 
+매체를 찾을 수 없습니다.
+
+
+
+ a| 
+124
+ a| 
+EMEDIUMTYPE
+ a| 
+매체 유형이 잘못되었습니다
+
+
+
+ a| 
+125
+ a| 
+ECANCELED
+ a| 
+작업 취소됨
+
+
+
+ a| 
+126
+ a| 
+ENOKEY
+ a| 
+필요한 키를 사용할 수 없습니다.
+
+
+
+ a| 
+127
+ a| 
+EKEYEXPIRED
+ a| 
+키가 만료되었습니다
+
+
+
+ a| 
+128
+ a| 
+EKEYREVOKED
+ a| 
+키가 취소되었습니다
+
+
+
+ a| 
+129
+ a| 
+EKEYREJECTED
+ a| 
+서비스에서 키를 거부했습니다.
+
+
+
+ a| 
+130
+ a| 
+EOWNERDEAD
+ a| 
+강력한 뮤텍스의 경우: 소유자가 사망했습니다
+
+
+
+ a| 
+131
+ a| 
+ENOTRECOVERABLE
+ a| 
+강력한 뮤텍스의 경우: 상태를 복구할 수 없습니다.
+
+|===

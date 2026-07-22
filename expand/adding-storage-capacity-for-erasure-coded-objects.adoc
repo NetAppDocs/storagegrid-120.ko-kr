@@ -1,0 +1,29 @@
+---
+permalink: expand/adding-storage-capacity-for-erasure-coded-objects.html 
+sidebar: sidebar 
+keywords: erasure coding, capacity, storage nodes, ec, expand, expansion, StorageGRID 
+summary: ILM 정책에 삭제 코드가 포함된 복사본을 만드는 규칙이 있는 경우, 새 스토리지를 추가할 위치와 시기를 계획해야 합니다. 추가하는 스토리지 용량과 추가 시점은 그리드의 사용 가능한 스토리지 용량에 영향을 줄 수 있습니다. 
+---
+= StorageGRID에서 삭제 코딩(EC) 데이터의 확장 계획
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+ILM 정책에 삭제 코드가 포함된 복사본을 만드는 규칙이 있는 경우, 새 스토리지를 추가할 위치와 시기를 계획해야 합니다. 추가하는 스토리지 용량과 추가 시점은 그리드의 사용 가능한 스토리지 용량에 영향을 줄 수 있습니다.
+
+스토리지 확장 계획의 첫 번째 단계는 ILM 정책에서 소거 코딩된 객체를 생성하는 규칙을 검토하는 것입니다. StorageGRID는 모든 소거 코딩된 객체에 대해 _k+m_개의 조각을 생성하고 각 조각을 서로 다른 스토리지 노드에 저장하므로, 확장 후 최소 _k+m_개의 스토리지 노드에 새 소거 코딩된 데이터를 저장할 공간이 확보되어야 합니다. 소거 코딩 프로필에 사이트 손실 보호 기능이 포함된 경우 각 사이트에 스토리지를 추가해야 합니다. 소거 코딩 프로필에 대한 자세한 내용은 link:../ilm/what-erasure-coding-schemes-are.html["소거 부호화 방식이란 무엇인가요?"]을 참조하십시오.
+
+확장 시 추가해야 하는 노드의 수는 기존 노드의 사용량에 따라 달라집니다.
+
+
+
+[[general-recommendation-for-adding-storage-capacity-for-erasure-coded-objects]]
+== 이레이저 코딩 오브젝트의 스토리지 용량 추가에 대한 일반 권장 사항
+
+복잡한 계산을 피하려면 기존 스토리지 노드의 용량이 70%에 도달했을 때 사이트당 스토리지 노드를 두 개 추가할 수 있습니다.
+
+이 일반적인 권장 사항은 단일 사이트 그리드와 소거 코딩을 통해 사이트 손실 보호 기능을 제공하는 그리드 모두에서 광범위한 소거 코딩 방식에 걸쳐 합리적인 결과를 제공합니다.
+
+이 권장 사항이 나온 요인을 더 잘 이해하거나 사이트에 맞는 보다 정확한 계획을 수립하려면 link:considerations-for-rebalancing-erasure-coded-data.html["소거 부호화된 데이터의 재균형 조정을 위한 고려 사항"]을 참조하십시오. 귀사의 상황에 최적화된 맞춤형 권장 사항을 받으려면 NetApp 전문 서비스 컨설턴트에게 문의하십시오.

@@ -1,0 +1,47 @@
+---
+permalink: swnodes/specifying-network-time-protocol-server-information.html 
+sidebar: sidebar 
+keywords: how to specify Network Time Protocol server information 
+summary: 'StorageGRID 시스템에서 서로 다른 서버에서 수행되는 작업의 동기화를 유지하려면 네트워크 시간 프로토콜(NTP) 구성 정보를 지정해야 합니다.' 
+---
+= StorageGRID에 대한 Network Time Protocol 서버 정보 지정
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+StorageGRID 시스템에서 서로 다른 서버에서 수행되는 작업의 동기화를 유지하려면 네트워크 시간 프로토콜(NTP) 구성 정보를 지정해야 합니다.
+
+.이 작업 정보
+NTP 서버에 대한 IPv4 주소를 지정해야 합니다.
+
+외부 NTP 서버를 지정해야 합니다. 지정된 NTP 서버는 NTP 프로토콜을 사용해야 합니다.
+
+NTP 서버 시간 편차 문제를 방지하려면 Stratum 3 이상의 NTP 서버 참조를 4개 지정해야 합니다.
+
+[NOTE]
+====
+운영 환경 StorageGRID 설치에서 외부 NTP 소스를 지정할 때 Windows Server 2016 이전 버전의 Windows에서는 Windows 시간(W32Time) 서비스를 사용하지 마십시오. 이전 버전의 Windows 시간 서비스는 정확도가 충분하지 않으며 Microsoft에서 StorageGRID와 같은 고정밀 환경에서의 사용을 지원하지 않습니다.
+
+https://support.microsoft.com/en-us/help/939322/support-boundary-to-configure-the-windows-time-service-for-high-accura["높은 정확도 환경을 위해 Windows Time 서비스를 구성하기 위한 지원 경계"^]
+
+====
+외부 NTP 서버는 이전에 기본 NTP 역할을 할당한 노드에서 사용됩니다.
+
+
+CAUTION: 각 사이트에서 최소 두 개의 노드가 최소 네 개의 외부 NTP 소스에 접근할 수 있도록 해야 합니다. 한 사이트에서 하나의 노드만 NTP 소스에 접근할 수 있는 경우, 해당 노드에 장애가 발생하면 타이밍 문제가 발생할 수 있습니다. 또한, 사이트당 두 개의 노드를 기본 NTP 소스로 지정하면 해당 사이트가 그리드의 나머지 부분과 격리된 경우에도 정확한 타이밍을 보장할 수 있습니다.
+
+(VMware에만 해당) VMware의 경우 하이퍼바이저가 가상 머신과 동일한 NTP 소스를 사용하는지 확인하고 VMTools를 사용하여 하이퍼바이저와 StorageGRID 가상 머신 간의 시간 동기화를 비활성화하는 등의 추가 검사를 수행하십시오.
+
+.단계
+. *서버 1*부터 *서버 4*까지의 텍스트 상자에 최소 4개의 NTP 서버에 대한 IPv4 주소를 지정하십시오.
+. 필요한 경우 마지막 항목 옆에 있는 더하기 기호를 선택하여 추가 서버 항목을 추가하십시오.
++
+image:8_gmi_installer_ntp_page.gif["이 이미지는 주변 텍스트로 설명됩니다."]
+
+. * 다음 * 을 선택합니다.
+
+
+.관련 정보
+link:../network/index.html["네트워킹 가이드라인"]

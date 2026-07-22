@@ -1,0 +1,70 @@
+---
+permalink: swnodes/required-materials.html 
+sidebar: sidebar 
+keywords: installation materials 
+summary: StorageGRID를 설치하기 전에 필요한 정보와 자료를 수집하고 준비하십시오. 
+---
+= StorageGRID에 필요한 정보 및 자료
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+StorageGRID를 설치하기 전에 필요한 정보와 자료를 수집하고 준비하십시오.
+
+
+
+[[required-information]]
+== 필수 정보
+
+네트워크 계획:: 각 StorageGRID 노드에 연결할 네트워크를 선택하십시오. StorageGRID는 트래픽 분리, 보안 및 관리 편의성을 위해 여러 네트워크를 지원합니다.
++
+--
+StorageGRID link:../network/index.html["네트워킹 가이드라인"]을 참조하십시오.
+
+--
+네트워크 정보:: 각 그리드 노드에 할당할 IP 주소와 DNS 및 NTP 서버의 IP 주소입니다.
+그리드 노드용 서버:: 배포하려는 StorageGRID 노드의 수와 유형을 지원하기에 충분한 리소스를 집합적으로 제공하는 서버 세트(물리적, 가상 또는 둘 다)를 식별하십시오.
++
+--
+
+NOTE: StorageGRID 설치에 StorageGRID 어플라이언스(하드웨어) 스토리지 노드를 사용하지 않는 경우, 배터리 백업 쓰기 캐시(BBWC)가 있는 하드웨어 RAID 스토리지를 사용해야 합니다. StorageGRID는 가상 스토리지 영역 네트워크(vSAN), 소프트웨어 RAID 또는 RAID 보호 기능이 없는 구성을 지원하지 않습니다.
+
+--
+노드 마이그레이션 (Ubuntu 및 Debian에만 해당, 필요한 경우):: 서비스 중단 없이 물리적 호스트에 대한 예약된 유지 보수를 수행하려면 link:node-container-migration-requirements.html["노드 마이그레이션 요구 사항"]을(를) 이해해야 합니다.
+관련 정보:: https://imt.netapp.com/matrix/#welcome["NetApp 상호 운용성 매트릭스 도구"^]
+
+
+
+
+[[required-materials]]
+== 필수 재료
+
+NetApp StorageGRID 라이선스:: 유효하고 디지털 서명이 된 NetApp 라이선스가 있어야 합니다.
+
+
+
+NOTE: StorageGRID 설치 아카이브에는 테스트 및 개념 증명 그리드에 사용할 수 있는 비프로덕션 라이선스가 포함되어 있습니다.
+
+StorageGRID 설치 아카이브:: link:downloading-and-extracting-storagegrid-installation-files.html["StorageGRID 설치 아카이브를 다운로드하고 파일을 압축 해제합니다."].
+서비스 노트북:: StorageGRID 시스템은 서비스용 노트북을 통해 설치됩니다.
++
+--
+서비스용 노트북은 다음 조건을 충족해야 합니다.
+
+* 네트워크 포트
+* SSH 클라이언트(예: PuTTY)
+* link:../admin/web-browser-requirements.html["지원되는 웹 브라우저"]
+
+
+--
+StorageGRID 문서::
++
+--
+* https://library.netapp.com/ecm/ecm_download_file/ECMLP3351267["릴리스 노트"^]. NetApp 계정으로 로그인하거나 계정을 생성하여 릴리스 노트에 액세스해야 합니다.
+* link:../admin/index.html["StorageGRID 관리 지침"]
+
+
+--
+

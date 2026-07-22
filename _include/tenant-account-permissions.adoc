@@ -1,0 +1,31 @@
+= 
+:allow-uri-read: 
+
+
+[cols="1a,3a"]
+|===
+| 권한 | 선택한 경우... 
+
+
+ a| 
+플랫폼 서비스 허용
+ a| 
+테넌트는 CloudMirror와 같은 S3 플랫폼 서비스를 사용할 수 있습니다. 을(를) 참조하십시오.link:../admin/manage-platform-services-for-tenants.html["S3 테넌트 계정에 대한 플랫폼 서비스 관리"]
+
+
+
+ a| 
+자체 ID 소스 사용
+ a| 
+테넌트는 페더레이션 그룹 및 사용자에 대한 자체 ID 소스를 구성하고 관리할 수 있습니다. StorageGRID 시스템에 대해 link:../admin/how-sso-works.html["구성된 SSO"]한 경우 이 옵션은 비활성화됩니다.
+
+
+
+ a| 
+S3 Select 허용
+ a| 
+테넌트는 S3 SelectObjectContent API 요청을 통해 객체 데이터를 필터링하고 검색할 수 있습니다. 을 참조하십시오.link:../admin/manage-s3-select-for-tenant-accounts.html["테넌트 계정에 대한 S3 Select 관리"]
+
+*중요*: SelectObjectContent 요청은 모든 S3 클라이언트와 모든 테넌트의 로드 밸런서 성능을 저하시킬 수 있습니다. 이 기능은 필요한 경우에만, 그리고 신뢰할 수 있는 테넌트에 대해서만 활성화하십시오.
+
+|===

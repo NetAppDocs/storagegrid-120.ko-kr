@@ -1,0 +1,31 @@
+= 
+:allow-uri-read: 
+
+
+.단계
+. 각 호스트에서 다음 명령을 실행하십시오.
++
+[listing]
+----
+sudo systemctl enable storagegrid
+sudo systemctl start storagegrid
+----
+. 배포가 제대로 진행되고 있는지 확인하려면 다음 명령을 실행하십시오.
++
+[listing]
+----
+sudo storagegrid node status node-name
+----
+. 어떤 노드라도 상태가 "Not Running" 또는 "Stopped"로 표시되면 다음 명령을 실행하십시오.
++
+[listing]
+----
+sudo storagegrid node start node-name
+----
+. 이전에 StorageGRID 호스트 서비스를 활성화하고 시작한 경우(또는 서비스가 활성화되고 시작되었는지 확실하지 않은 경우) 다음 명령도 실행하십시오.
++
+[listing]
+----
+sudo systemctl reload-or-restart storagegrid
+----
+

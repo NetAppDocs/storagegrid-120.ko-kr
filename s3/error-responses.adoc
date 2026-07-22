@@ -1,0 +1,380 @@
+---
+permalink: s3/error-responses.html 
+sidebar: sidebar 
+keywords: error, error responses 
+summary: StorageGRID 시스템은 적용 가능한 모든 표준 S3 REST API 오류 응답을 지원합니다. 또한 StorageGRID 구현은 몇 가지 사용자 지정 응답을 추가로 제공합니다. 
+---
+= StorageGRID S3 REST API 오류 응답
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+StorageGRID 시스템은 적용 가능한 모든 표준 S3 REST API 오류 응답을 지원합니다. 또한 StorageGRID 구현은 몇 가지 사용자 지정 응답을 추가로 제공합니다.
+
+
+
+[[supported-s3-api-error-codes]]
+== 지원되는 S3 API 오류 코드
+
+[cols="1a,1a"]
+|===
+| 이름 | HTTP 상태 
+
+
+ a| 
+AccessDenied
+ a| 
+403 Forbidden
+
+
+
+ a| 
+BadDigest
+ a| 
+400 잘못된 요청
+
+
+
+ a| 
+BucketAlreadyExists
+ a| 
+409 충돌
+
+
+
+ a| 
+BucketNotEmpty
+ a| 
+409 충돌
+
+
+
+ a| 
+IncompleteBody
+ a| 
+400 잘못된 요청
+
+
+
+ a| 
+InternalError
+ a| 
+500 내부 서버 오류
+
+
+
+ a| 
+InvalidAccessKeyId
+ a| 
+403 Forbidden
+
+
+
+ a| 
+InvalidArgument
+ a| 
+400 잘못된 요청
+
+
+
+ a| 
+InvalidBucketName
+ a| 
+400 잘못된 요청
+
+
+
+ a| 
+InvalidBucketState
+ a| 
+409 충돌
+
+
+
+ a| 
+InvalidDigest
+ a| 
+400 잘못된 요청
+
+
+
+ a| 
+InvalidEncryptionAlgorithmError
+ a| 
+400 잘못된 요청
+
+
+
+ a| 
+InvalidPart
+ a| 
+400 잘못된 요청
+
+
+
+ a| 
+InvalidPartOrder
+ a| 
+400 잘못된 요청
+
+
+
+ a| 
+InvalidRange
+ a| 
+416 요청한 범위가 만족스럽지 않음
+
+
+
+ a| 
+InvalidRequest
+ a| 
+400 잘못된 요청
+
+
+
+ a| 
+InvalidStorageClass
+ a| 
+400 잘못된 요청
+
+
+
+ a| 
+InvalidTag
+ a| 
+400 잘못된 요청
+
+
+
+ a| 
+InvalidURI
+ a| 
+400 잘못된 요청
+
+
+
+ a| 
+KeyTooLong
+ a| 
+400 잘못된 요청
+
+
+
+ a| 
+MalformedXML
+ a| 
+400 잘못된 요청
+
+
+
+ a| 
+MetadataTooLarge
+ a| 
+400 잘못된 요청
+
+
+
+ a| 
+MethodNotAllowed
+ a| 
+405 허용되지 않는 메서드
+
+
+
+ a| 
+MissingContentLength
+ a| 
+411 길이가 필요함
+
+
+
+ a| 
+MissingRequestBodyError
+ a| 
+400 잘못된 요청
+
+
+
+ a| 
+MissingSecurityHeader
+ a| 
+400 잘못된 요청
+
+
+
+ a| 
+NoSuchBucket
+ a| 
+404 찾을 수 없음
+
+
+
+ a| 
+NoSuchKey
+ a| 
+404 찾을 수 없음
+
+
+
+ a| 
+NoSuchUpload
+ a| 
+404 찾을 수 없음
+
+
+
+ a| 
+NotImplemented
+ a| 
+501 구현되지 않음
+
+
+
+ a| 
+NoSuchBucketPolicy
+ a| 
+404 찾을 수 없음
+
+
+
+ a| 
+ObjectLockConfigurationNotFoundError
+ a| 
+404 찾을 수 없음
+
+
+
+ a| 
+PreconditionFailed
+ a| 
+412 사전 조건 실패
+
+
+
+ a| 
+RequestTimeTooSkewed
+ a| 
+403 Forbidden
+
+
+
+ a| 
+ServiceUnavailable
+ a| 
+503 서비스를 사용할 수 없음
+
+
+
+ a| 
+SignatureDoesNotMatch
+ a| 
+403 Forbidden
+
+
+
+ a| 
+TooManyBuckets
+ a| 
+400 잘못된 요청
+
+
+
+ a| 
+UserKeyMustBeSpecified
+ a| 
+400 잘못된 요청
+
+|===
+
+
+[[storagegrid-custom-error-codes]]
+== StorageGRID 사용자 지정 오류 코드
+
+[cols="2a,2a,1a"]
+|===
+| 이름 | 설명 | HTTP 상태 
+
+
+ a| 
+XBucketLifecycleNotAllowed
+ a| 
+기존 규정 준수 버킷에서는 버킷 수명 주기 구성이 허용되지 않습니다.
+ a| 
+400 잘못된 요청
+
+
+
+ a| 
+XBucketPolicyParseException
+ a| 
+수신된 버킷 정책 JSON을 구문 분석하는 데 실패했습니다.
+ a| 
+400 잘못된 요청
+
+
+
+ a| 
+XComplianceConflict
+ a| 
+기존 규정 준수 설정으로 인해 작업이 거부되었습니다.
+ a| 
+403 Forbidden
+
+
+
+ a| 
+XComplianceReducedRedundancyForbidden
+ a| 
+기존 규정 준수 버킷에서는 중복성 감소가 허용되지 않습니다.
+ a| 
+400 잘못된 요청
+
+
+
+ a| 
+XMaxBucketPolicyLengthExceeded
+ a| 
+정책이 허용된 최대 버킷 정책 길이를 초과했습니다.
+ a| 
+400 잘못된 요청
+
+
+
+ a| 
+XMissingInternalRequestHeader
+ a| 
+내부 요청의 헤더가 누락되었습니다.
+ a| 
+400 잘못된 요청
+
+
+
+ a| 
+XNoSuchBucketCompliance
+ a| 
+지정된 버킷에는 레거시 규정 준수 기능이 활성화되어 있지 않습니다.
+ a| 
+404 찾을 수 없음
+
+
+
+ a| 
+XNotAcceptable
+ a| 
+요청에는 충족할 수 없는 하나 이상의 accept 헤더가 포함되어 있습니다.
+ a| 
+406 허용되지 않음
+
+
+
+ a| 
+XNotImplemented
+ a| 
+요청하신 내용은 아직 구현되지 않은 기능을 암시합니다.
+ a| 
+501 구현되지 않음
+
+|===

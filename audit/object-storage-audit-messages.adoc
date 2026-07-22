@@ -1,0 +1,94 @@
+---
+permalink: audit/object-storage-audit-messages.html 
+sidebar: sidebar 
+keywords: audit, object storage, object management, object retrieval, node transfer, verification, BROR, CBSE, CBRE, CGRR, EBDL, EBKR, SCMT, SREM 
+summary: 객체 저장소 감사 범주에 속하는 감사 메시지에 대해 잘 알고 계셔야 합니다. 이러한 메시지는 StorageGRID 시스템 내 객체의 저장 및 관리와 관련된 이벤트입니다. 여기에는 객체 저장 및 검색, 그리드 노드 간 전송, 검증 등이 포함됩니다. 
+---
+= StorageGRID의 오브젝트 스토리지 이벤트에 대한 감사 메시지
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+객체 저장소 감사 범주에 속하는 감사 메시지는 StorageGRID 시스템 내 객체의 저장 및 관리와 관련된 이벤트에 사용됩니다. 이러한 이벤트에는 객체 저장 및 검색, 그리드 노드 간 전송 및 검증이 포함됩니다.
+
+
+NOTE: 감사 코드는 기능이 더 이상 사용되지 않게 되면 제품 및 설명서에서 제거됩니다. 여기에 나열되지 않은 감사 코드를 발견하면 이전 SG 릴리스에 대한 이 항목의 이전 버전을 확인하십시오. 예를 들어, https://docs.netapp.com/us-en/storagegrid-118/audit/object-storage-audit-messages.html["StorageGRID 11.8 객체 스토리지 감사 메시지"^].
+
+[cols="1a,2a,1a"]
+|===
+| 코드 | 설명 | 참조하십시오 
+
+
+ a| 
+BROR
+ a| 
+버킷 읽기 전용 요청: 버킷이 읽기 전용 모드로 진입했거나 종료되었습니다.
+ a| 
+link:bror-bucket-read-only-request.html["BROR: 버킷 읽기 전용 요청"]
+
+
+
+ a| 
+CBSE
+ a| 
+객체 전송 종료: 소스 엔티티가 그리드 노드 간 데이터 전송 작업을 완료했습니다.
+ a| 
+link:cbse-object-send-end.html["CBSE: 객체 전송 종료"]
+
+
+
+ a| 
+CBRE
+ a| 
+객체 수신 종료: 대상 엔티티가 그리드 노드 간 데이터 전송 작업을 완료했습니다.
+ a| 
+link:cbre-object-receive-end.html["CBRE: 객체 수신 종료"]
+
+
+
+ a| 
+CGRR
+ a| 
+그리드 간 복제 요청: StorageGRID가 그리드 페더레이션 연결의 버킷 간에 객체를 복제하기 위해 그리드 간 복제 작업을 시도했습니다.
+ a| 
+link:cgrr-cross-grid-replication-request.html["CGRR: 그리드 간 복제 요청"]
+
+
+
+ a| 
+EBDL
+ a| 
+버킷 비우기 삭제: ILM 스캐너가 모든 객체를 삭제하는 버킷(버킷 비우기 작업)에서 객체를 삭제했습니다.
+ a| 
+link:ebdl-empty-bucket-delete.html["EBDL: 빈 버킷 삭제"]
+
+
+
+ a| 
+EBKR
+ a| 
+버킷 비우기 요청: 사용자가 버킷 비우기 기능을 켜거나 끄도록(즉, 버킷 객체를 삭제하거나 객체 삭제를 중지하도록) 요청을 보냈습니다.
+ a| 
+link:ebkr-empty-bucket-request.html["EBKR: 빈 버킷 요청"]
+
+
+
+ a| 
+SCMT
+ a| 
+객체 저장소 커밋: 콘텐츠 블록이 완전히 저장 및 검증되었으며, 이제 요청할 수 있습니다.
+ a| 
+link:scmt-object-store-commit.html["SCMT: 객체 저장소 커밋 요청"]
+
+
+
+ a| 
+SREM
+ a| 
+객체 저장소 제거: 콘텐츠 블록이 그리드 노드에서 삭제되어 더 이상 직접 요청할 수 없습니다.
+ a| 
+link:srem-object-store-remove.html["SREM: 객체 저장소 제거"]
+
+|===

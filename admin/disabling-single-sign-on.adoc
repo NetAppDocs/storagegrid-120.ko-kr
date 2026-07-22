@@ -1,0 +1,33 @@
+---
+permalink: admin/disabling-single-sign-on.html 
+sidebar: sidebar 
+keywords: disable sso, disable single sign on 
+summary: '싱글 사인온(SSO) 기능을 더 이상 사용하지 않으려면 비활성화할 수 있습니다. ID 페더레이션을 비활성화하려면 먼저 싱글 사인온을 비활성화해야 합니다.' 
+---
+= StorageGRID에서 SSO 비활성화
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+싱글 사인온(SSO) 기능을 더 이상 사용하지 않으려면 비활성화할 수 있습니다. ID 페더레이션을 비활성화하려면 먼저 싱글 사인온을 비활성화해야 합니다.
+
+.시작하기 전에
+* 현재 Grid Manager에 link:../admin/web-browser-requirements.html["지원되는 웹 브라우저"]을(를) 사용하여 로그인되어 있습니다.
+* link:admin-group-permissions.html["특정 액세스 권한"]이(가) 있습니다.
+
+
+.단계
+. * 구성 * > * 액세스 제어 * > * 싱글 사인온 * 을 선택합니다.
++
+싱글 사인온 페이지가 나타납니다.
+
+. *SSO 비활성화*를 선택합니다.
+. *예*를 선택합니다.
++
+로컬 사용자가 이제 로그인할 수 있다는 경고 메시지가 나타납니다.
+
+
+
+다음에 StorageGRID에 로그인하면 StorageGRID 로그인 페이지가 나타나고 로컬 또는 페더레이션 StorageGRID 사용자의 사용자 이름과 암호를 입력해야 합니다.

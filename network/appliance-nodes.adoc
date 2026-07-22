@@ -1,0 +1,29 @@
+---
+permalink: network/appliance-nodes.html 
+sidebar: sidebar 
+keywords: networking for appliance, port bond mode 
+summary: StorageGRID 어플라이언스의 네트워크 포트를 구성하여 처리량, 이중화 및 장애 조치에 대한 요구 사항을 충족하는 포트 본딩 모드를 사용할 수 있습니다. 
+---
+= StorageGRID 어플라이언스 노드의 네트워크 구성
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+StorageGRID 어플라이언스의 네트워크 포트를 구성하여 처리량, 이중화 및 장애 조치에 대한 요구 사항을 충족하는 포트 본딩 모드를 사용할 수 있습니다.
+
+StorageGRID 어플라이언스의 10/25-GbE 포트는 그리드 네트워크 및 클라이언트 네트워크 연결을 위해 고정 모드 또는 집계 본드 모드로 구성할 수 있습니다.
+
+1-GbE 관리 네트워크 포트는 관리 네트워크 연결에 대해 독립 모드 또는 액티브-백업 모드로 구성할 수 있습니다.
+
+사용 중인 어플라이언스의 포트 본딩 모드에 대한 정보를 확인하십시오.
+
+* https://docs.netapp.com/us-en/storagegrid-appliances/installconfig/gathering-installation-information-sg6100.html#port-bond-modes["포트 본드 모드(SG6160)"^]
+* https://docs.netapp.com/us-en/storagegrid-appliances/installconfig/gathering-installation-information-sg6100.html#port-bond-modes["포트 본드 모드(SGF6112)"^]
+* https://docs.netapp.com/us-en/storagegrid-appliances/installconfig/gathering-installation-information-sg6000.html#port-bond-modes["포트 본딩 모드(SG6000-CN 컨트롤러)"^]
+* https://docs.netapp.com/us-en/storagegrid-appliances/installconfig/gathering-installation-information-sg5800.html#port-bond-modes["포트 본딩 모드(SG5800 컨트롤러)"^]
+* https://docs.netapp.com/us-en/storagegrid-appliances/installconfig/gathering-installation-information-sg5700.html#port-bond-modes["포트 본딩 모드(E5700SG 컨트롤러)"^]
+* https://docs.netapp.com/us-en/storagegrid-appliances/installconfig/gathering-installation-information-sg110-and-sg1100.html#port-bond-modes["포트 본드 모드(SG110 및 SG1100)"^]
+* https://docs.netapp.com/us-en/storagegrid-appliances/installconfig/gathering-installation-information-sg100-and-sg1000.html#port-bond-modes["포트 본드 모드(SG100 및 SG1000)"^]
+

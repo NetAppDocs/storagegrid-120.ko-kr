@@ -1,0 +1,1065 @@
+---
+permalink: s3/quick-reference-support-for-aws-apis.html 
+sidebar: sidebar 
+keywords: Amazon s3, API, request headers, s3 support, request syntax, supported, aws s3 
+summary: '이 페이지에서는 StorageGRID가 Amazon Simple Storage Service(S3) API를 지원하는 방법을 요약합니다.' 
+---
+= StorageGRID에서 지원되는 S3 API 요청
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+이 페이지에서는 StorageGRID가 Amazon Simple Storage Service(S3) API를 지원하는 방법을 요약합니다.
+
+이 페이지에는 StorageGRID에서 지원하는 S3 작업만 포함되어 있습니다.
+
+
+NOTE: 각 작업에 대한 AWS 설명서를 보려면 제목의 링크를 선택하십시오.
+
+
+
+[[common-uri-query-parameters-and-request-headers]]
+[[common-params]]
+== 일반적인 URI 쿼리 매개변수 및 요청 헤더
+
+별도로 명시되지 않은 경우, 다음과 같은 일반적인 URI 쿼리 매개변수가 지원됩니다.
+
+* `versionId` (객체 연산에 필요한 사항)
+
+
+별도로 명시되지 않은 경우, 다음과 같은 일반 요청 헤더가 지원됩니다.
+
+* `Authorization`
+* `Connection`
+* `Content-Length`
+* `Content-MD5`
+* `Content-Type`
+* `Date`
+* `Expect`
+* `Host`
+* `x-amz-date`
+
+
+.관련 정보
+* link:../s3/s3-rest-api-supported-operations-and-limitations.html["S3 REST API 구현 세부 정보"]
+* https://docs.aws.amazon.com/AmazonS3/latest/API/RESTCommonRequestHeaders.html["Amazon Simple Storage Service API 참조: 일반적인 요청 헤더"^]
+
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapiabortmultipartupload-htmlabortmultipartupload]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_AbortMultipartUpload.html["AbortMultipartUpload"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대한 모든 <<common-params,공통 매개변수 및 헤더>> 을 지원하며, 추가적으로 다음 URI 쿼리 매개변수도 지원합니다.
+
+* `uploadId`
+
+
+.요청 본문
+None
+
+.StorageGRID 문서
+link:operations-for-multipart-uploads.html["멀티파트 업로드 작업"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapicompletemultipartupload-htmlcompletemultipartupload]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html["CompleteMultipartUpload"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대한 모든 <<common-params,공통 매개변수 및 헤더>> 을 지원하며, 추가적으로 다음 URI 쿼리 매개변수도 지원합니다.
+
+* `uploadId`
+* `x-amz-checksum-sha256`
+
+
+.요청 본문 XML 태그
+StorageGRID는 다음과 같은 요청 본문 XML 태그를 지원합니다.
+
+* `ChecksumSHA256`
+* `CompleteMultipartUpload`
+* `ETag`
+* `Part`
+* `PartNumber`
+
+
+.StorageGRID 문서
+link:complete-multipart-upload.html["CompleteMultipartUpload"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapicopyobject-htmlcopyobject]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html["CopyObject"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대한 모든 <<common-params,공통 매개변수 및 헤더>> 을 지원하며, 다음과 같은 추가 헤더도 지원합니다.
+
+* `x-amz-copy-source`
+* `x-amz-copy-source-if-match`
+* `x-amz-copy-source-if-modified-since`
+* `x-amz-copy-source-if-none-match`
+* `x-amz-copy-source-if-unmodified-since`
+* `x-amz-copy-source-server-side-encryption-customer-algorithm`
+* `x-amz-copy-source-server-side-encryption-customer-key`
+* `x-amz-copy-source-server-side-encryption-customer-key-MD5`
+* `x-amz-metadata-directive`
+* `x-amz-object-lock-legal-hold`
+* `x-amz-object-lock-mode`
+* `x-amz-object-lock-retain-until-date`
+* `x-amz-server-side-encryption`
+* `x-amz-server-side-encryption-customer-algorithm`
+* `x-amz-server-side-encryption-customer-key`
+* `x-amz-server-side-encryption-customer-key-MD5`
+* `x-amz-storage-class`
+* `x-amz-tagging`
+* `x-amz-tagging-directive`
+* `x-amz-meta-<metadata-name>`
+
+
+.요청 본문
+None
+
+.StorageGRID 문서
+link:put-object-copy.html["CopyObject"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapicreatebucket-htmlcreatebucket]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html["CreateBucket"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대한 모든 <<common-params,공통 매개변수 및 헤더>> 을 지원하며, 다음과 같은 추가 헤더도 지원합니다.
+
+* `x-amz-bucket-object-lock-enabled`
+
+
+.요청 본문
+StorageGRID 구현 당시 Amazon S3 REST API에서 정의한 모든 요청 본문 매개변수를 지원합니다.
+
+.StorageGRID 문서
+link:operations-on-buckets.html["버킷에 대한 작업"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapicreatemultipartupload-htmlcreatemultipartupload]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html["CreateMultipartUpload"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대한 모든 <<common-params,공통 매개변수 및 헤더>> 을 지원하며, 다음과 같은 추가 헤더도 지원합니다.
+
+* `Cache-Control`
+* `Content-Disposition`
+* `Content-Encoding`
+* `Content-Language`
+* `Expires`
+* `x-amz-checksum-algorithm`
+* `x-amz-server-side-encryption`
+* `x-amz-storage-class`
+* `x-amz-server-side-encryption-customer-algorithm`
+* `x-amz-server-side-encryption-customer-key`
+* `x-amz-server-side-encryption-customer-key-MD5`
+* `x-amz-tagging`
+* `x-amz-object-lock-mode`
+* `x-amz-object-lock-retain-until-date`
+* `x-amz-object-lock-legal-hold`
+* `x-amz-meta-<metadata-name>`
+
+
+.요청 본문
+None
+
+.StorageGRID 문서
+link:initiate-multipart-upload.html["CreateMultipartUpload"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapideletebucket-htmldeletebucket]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucket.html["DeleteBucket"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대해 모든 <<common-params,공통 매개변수 및 헤더>>을 지원합니다.
+
+.StorageGRID 문서
+link:operations-on-buckets.html["버킷에 대한 작업"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapideletebucketcors-htmldeletebucketcors]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketCors.html["DeleteBucketCors"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대해 모든 <<common-params,공통 매개변수 및 헤더>>을 지원합니다.
+
+.요청 본문
+None
+
+.StorageGRID 문서
+link:operations-on-buckets.html["버킷에 대한 작업"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapideletebucketencryption-htmldeletebucketencryption]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketEncryption.html["DeleteBucketEncryption"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대해 모든 <<common-params,공통 매개변수 및 헤더>>을 지원합니다.
+
+.요청 본문
+None
+
+.StorageGRID 문서
+link:operations-on-buckets.html["버킷에 대한 작업"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapideletebucketlifecycle-htmldeletebucketlifecycle]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketLifecycle.html["DeleteBucketLifecycle"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대해 모든 <<common-params,공통 매개변수 및 헤더>>을 지원합니다.
+
+.요청 본문
+None
+
+.StorageGRID 문서
+* link:operations-on-buckets.html["버킷에 대한 작업"]
+* link:create-s3-lifecycle-configuration.html["S3 라이프사이클 구성 생성"]
+
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapideletebucketpolicy-htmldeletebucketpolicy]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketPolicy.html["DeleteBucketPolicy"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대해 모든 <<common-params,공통 매개변수 및 헤더>>을 지원합니다.
+
+.요청 본문
+None
+
+.StorageGRID 문서
+link:operations-on-buckets.html["버킷에 대한 작업"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapideletebucketreplication-htmldeletebucketreplication]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketReplication.html["DeleteBucketReplication"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대해 모든 <<common-params,공통 매개변수 및 헤더>>을 지원합니다.
+
+.요청 본문
+None
+
+.StorageGRID 문서
+link:operations-on-buckets.html["버킷에 대한 작업"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapideletebuckettagging-htmldeletebuckettagging]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketTagging.html["DeleteBucketTagging"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대해 모든 <<common-params,공통 매개변수 및 헤더>>을 지원합니다.
+
+.요청 본문
+None
+
+.StorageGRID 문서
+link:operations-on-buckets.html["버킷에 대한 작업"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapideleteobject-htmldeleteobject]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObject.html["DeleteObject"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대한 모든 <<common-params,공통 매개변수 및 헤더>>을 지원하며, 추가로 다음 요청 헤더도 지원합니다.
+
+* `x-amz-bypass-governance-retention`
+
+
+.요청 본문
+None
+
+.StorageGRID 문서
+link:operations-on-objects.html["객체에 대한 연산"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapideleteobjects-htmldeleteobjects]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObjects.html["DeleteObjects"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대한 모든 <<common-params,공통 매개변수 및 헤더>>을 지원하며, 추가로 다음 요청 헤더도 지원합니다.
+
+* `x-amz-bypass-governance-retention`
+
+
+.요청 본문
+StorageGRID 구현 당시 Amazon S3 REST API에서 정의한 모든 요청 본문 매개변수를 지원합니다.
+
+.StorageGRID 문서
+link:operations-on-objects.html["객체에 대한 연산"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapideleteobjecttagging-htmldeleteobjecttagging]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObjectTagging.html["DeleteObjectTagging"^]
+
+StorageGRID는 이 요청에 대해 모든 <<common-params,공통 매개변수 및 헤더>>을 지원합니다.
+
+.요청 본문
+None
+
+.StorageGRID 문서
+link:operations-on-objects.html["객체에 대한 연산"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapigetbucketacl-htmlgetbucketacl]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketAcl.html["GetBucketAcl"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대해 모든 <<common-params,공통 매개변수 및 헤더>>을 지원합니다.
+
+.요청 본문
+None
+
+.StorageGRID 문서
+link:operations-on-buckets.html["버킷에 대한 작업"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapigetbucketcors-htmlgetbucketcors]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketCors.html["GetBucketCors"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대해 모든 <<common-params,공통 매개변수 및 헤더>>을 지원합니다.
+
+.요청 본문
+None
+
+.StorageGRID 문서
+link:operations-on-buckets.html["버킷에 대한 작업"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapigetbucketencryption-htmlgetbucketencryption]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketEncryption.html["GetBucketEncryption"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대해 모든 <<common-params,공통 매개변수 및 헤더>>을 지원합니다.
+
+.요청 본문
+None
+
+.StorageGRID 문서
+link:operations-on-buckets.html["버킷에 대한 작업"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapigetbucketlifecycleconfiguration-htmlgetbucketlifecycleconfiguration]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketLifecycleConfiguration.html["GetBucketLifecycleConfiguration"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대해 모든 <<common-params,공통 매개변수 및 헤더>>을 지원합니다.
+
+.요청 본문
+None
+
+.StorageGRID 문서
+* link:operations-on-buckets.html["버킷에 대한 작업"]
+* link:create-s3-lifecycle-configuration.html["S3 라이프사이클 구성 생성"]
+
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapigetbucketlocation-htmlgetbucketlocation]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketLocation.html["GetBucketLocation"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대해 모든 <<common-params,공통 매개변수 및 헤더>>을 지원합니다.
+
+.요청 본문
+None
+
+.StorageGRID 문서
+link:operations-on-buckets.html["버킷에 대한 작업"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapigetbucketnotificationconfiguration-htmlgetbucketnotificationconfiguration]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketNotificationConfiguration.html["GetBucketNotificationConfiguration"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대해 모든 <<common-params,공통 매개변수 및 헤더>>을 지원합니다.
+
+.요청 본문
+None
+
+.StorageGRID 문서
+link:operations-on-buckets.html["버킷에 대한 작업"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapigetbucketpolicy-htmlgetbucketpolicy]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketPolicy.html["GetBucketPolicy"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대해 모든 <<common-params,공통 매개변수 및 헤더>>을 지원합니다.
+
+.요청 본문
+None
+
+.StorageGRID 문서
+link:operations-on-buckets.html["버킷에 대한 작업"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapigetbucketreplication-htmlgetbucketreplication]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketReplication.html["GetBucketReplication"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대해 모든 <<common-params,공통 매개변수 및 헤더>>을 지원합니다.
+
+.요청 본문
+None
+
+.StorageGRID 문서
+link:operations-on-buckets.html["버킷에 대한 작업"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapigetbuckettagging-htmlgetbuckettagging]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketTagging.html["GetBucketTagging"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대해 모든 <<common-params,공통 매개변수 및 헤더>>을 지원합니다.
+
+.요청 본문
+None
+
+.StorageGRID 문서
+link:operations-on-buckets.html["버킷에 대한 작업"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapigetbucketversioning-htmlgetbucketversioning]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketVersioning.html["GetBucketVersioning"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대해 모든 <<common-params,공통 매개변수 및 헤더>>을 지원합니다.
+
+.요청 본문
+None
+
+.StorageGRID 문서
+link:operations-on-buckets.html["버킷에 대한 작업"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapigetobject-htmlgetobject]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html["GetObject"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대한 모든 <<common-params,공통 매개변수 및 헤더>> URI 쿼리 매개변수를 지원하며, 추가로 다음과 같은 URI 쿼리 매개변수도 지원합니다.
+
+* `x-amz-checksum-mode`
+* `partNumber`
+* `response-cache-control`
+* `response-content-disposition`
+* `response-content-encoding`
+* `response-content-language`
+* `response-content-type`
+* `response-expires`
+
+
+그리고 다음과 같은 추가 요청 헤더가 있습니다.
+
+* `Range`
+* `x-amz-server-side-encryption-customer-algorithm`
+* `x-amz-server-side-encryption-customer-key`
+* `x-amz-server-side-encryption-customer-key-MD5`
+* `If-Match`
+* `If-Modified-Since`
+* `If-None-Match`
+* `If-Unmodified-Since`
+
+
+.요청 본문
+None
+
+.StorageGRID 문서
+link:get-object.html["GetObject"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapigetobjectacl-htmlgetobjectacl]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectAcl.html["GetObjectAcl"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대해 모든 <<common-params,공통 매개변수 및 헤더>>을 지원합니다.
+
+.요청 본문
+None
+
+.StorageGRID 문서
+link:operations-on-objects.html["객체에 대한 연산"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapigetobjectlegalhold-htmlgetobjectlegalhold]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectLegalHold.html["GetObjectLegalHold"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대해 모든 <<common-params,공통 매개변수 및 헤더>>을 지원합니다.
+
+.요청 본문
+None
+
+.StorageGRID 문서
+link:../s3/use-s3-api-for-s3-object-lock.html["S3 REST API를 사용하여 S3 Object Lock 구성"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapigetobjectlockconfiguration-htmlgetobjectlockconfiguration]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectLockConfiguration.html["GetObjectLockConfiguration"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대해 모든 <<common-params,공통 매개변수 및 헤더>>을 지원합니다.
+
+.요청 본문
+None
+
+.StorageGRID 문서
+link:../s3/use-s3-api-for-s3-object-lock.html["S3 REST API를 사용하여 S3 Object Lock 구성"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapigetobjectretention-htmlgetobjectretention]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectRetention.html["GetObjectRetention"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대해 모든 <<common-params,공통 매개변수 및 헤더>>을 지원합니다.
+
+.요청 본문
+None
+
+.StorageGRID 문서
+link:../s3/use-s3-api-for-s3-object-lock.html["S3 REST API를 사용하여 S3 Object Lock 구성"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapigetobjecttagging-htmlgetobjecttagging]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectTagging.html["GetObjectTagging"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대해 모든 <<common-params,공통 매개변수 및 헤더>>을 지원합니다.
+
+.요청 본문
+None
+
+.StorageGRID 문서
+link:operations-on-objects.html["객체에 대한 연산"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapiheadbucket-htmlheadbucket]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_HeadBucket.html["HeadBucket"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대해 모든 <<common-params,공통 매개변수 및 헤더>>을 지원합니다.
+
+.요청 본문
+None
+
+.StorageGRID 문서
+link:operations-on-buckets.html["버킷에 대한 작업"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapiheadobject-htmlheadobject]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_HeadObject.html["HeadObject"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대한 모든 <<common-params,공통 매개변수 및 헤더>> 을 지원하며, 다음과 같은 추가 헤더도 지원합니다.
+
+* `x-amz-checksum-mode`
+* `x-amz-server-side-encryption-customer-algorithm`
+* `x-amz-server-side-encryption-customer-key`
+* `x-amz-server-side-encryption-customer-key-MD5`
+* `If-Match`
+* `If-Modified-Since`
+* `If-None-Match`
+* `If-Unmodified-Since`
+* `Range`
+
+
+.요청 본문
+None
+
+.StorageGRID 문서
+link:head-object.html["HeadObject"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapilistbuckets-htmllistbuckets]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBuckets.html["ListBuckets"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대해 모든 <<common-params,공통 매개변수 및 헤더>>을 지원합니다.
+
+.요청 본문
+None
+
+.StorageGRID 문서
+link:operations-on-the-service.html["서비스 > ListBuckets에 대한 작업"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapilistmultipartuploads-htmllistmultipartuploads]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListMultipartUploads.html["ListMultipartUploads"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대한 모든 <<common-params,공통 매개변수 및 헤더>> 을 지원하며, 다음과 같은 추가 매개변수도 지원합니다.
+
+* `encoding-type`
+* `key-marker`
+* `max-uploads`
+* `prefix`
+* `upload-id-marker`
+
+
+.요청 본문
+None
+
+.StorageGRID 문서
+link:list-multipart-uploads.html["ListMultipartUploads"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapilistobjects-htmllistobjects]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjects.html["ListObjects"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대한 모든 <<common-params,공통 매개변수 및 헤더>> 을 지원하며, 다음과 같은 추가 매개변수도 지원합니다.
+
+* `delimiter`
+* `encoding-type`
+* `marker`
+* `max-keys`
+* `prefix`
+
+
+.요청 본문
+None
+
+.StorageGRID 문서
+link:operations-on-buckets.html["버킷에 대한 작업"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapilistobjectsv2-htmllistobjectsv2]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectsV2.html["ListObjectsV2"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대한 모든 <<common-params,공통 매개변수 및 헤더>> 을 지원하며, 다음과 같은 추가 매개변수도 지원합니다.
+
+* `continuation-token`
+* `delimiter`
+* `encoding-type`
+* `fetch-owner`
+* `max-keys`
+* `prefix`
+* `start-after`
+
+
+.요청 본문
+None
+
+.StorageGRID 문서
+link:operations-on-buckets.html["버킷에 대한 작업"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapilistobjectversions-htmllistobjectversions]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectVersions.html["ListObjectVersions"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대한 모든 <<common-params,공통 매개변수 및 헤더>> 을 지원하며, 다음과 같은 추가 매개변수도 지원합니다.
+
+* `delimiter`
+* `encoding-type`
+* `key-marker`
+* `max-keys`
+* `prefix`
+* `version-id-marker`
+
+
+.요청 본문
+None
+
+.StorageGRID 문서
+link:operations-on-buckets.html["버킷에 대한 작업"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapilistparts-htmllistparts]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListParts.html["ListParts"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대한 모든 <<common-params,공통 매개변수 및 헤더>> 을 지원하며, 다음과 같은 추가 매개변수도 지원합니다.
+
+* `max-parts`
+* `part-number-marker`
+* `uploadId`
+
+
+.요청 본문
+None
+
+.StorageGRID 문서
+link:list-multipart-uploads.html["ListMultipartUploads"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapiputbucketcors-htmlputbucketcors]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketCors.html["PutBucketCors"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대해 모든 <<common-params,공통 매개변수 및 헤더>>을 지원합니다.
+
+.요청 본문
+StorageGRID 구현 당시 Amazon S3 REST API에서 정의한 모든 요청 본문 매개변수를 지원합니다.
+
+.StorageGRID 문서
+link:operations-on-buckets.html["버킷에 대한 작업"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapiputbucketencryption-htmlputbucketencryption]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketEncryption.html["PutBucketEncryption"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대해 모든 <<common-params,공통 매개변수 및 헤더>>을 지원합니다.
+
+.요청 본문 XML 태그
+StorageGRID는 다음과 같은 요청 본문 XML 태그를 지원합니다.
+
+* `ApplyServerSideEncryptionByDefault`
+* `Rule`
+* `ServerSideEncryptionConfiguration`
+* `SSEAlgorithm`
+
+
+.StorageGRID 문서
+link:operations-on-buckets.html["버킷에 대한 작업"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapiputbucketlifecycleconfiguration-htmlputbucketlifecycleconfiguration]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLifecycleConfiguration.html["PutBucketLifecycleConfiguration"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대해 모든 <<common-params,공통 매개변수 및 헤더>>을 지원합니다.
+
+.요청 본문 XML 태그
+StorageGRID는 다음과 같은 요청 본문 XML 태그를 지원합니다.
+
+* `And`
+* `Days`
+* `Expiration`
+* `ExpiredObjectDeleteMarker`
+* `Filter`
+* `ID`
+* `Key`
+* `LifecycleConfiguration`
+* `NewerNoncurrentVersions`
+* `NoncurrentDays`
+* `NoncurrentVersionExpiration`
+* `Prefix`
+* `Rule`
+* `Status`
+* `Tag`
+* `Value`
+
+
+.StorageGRID 문서
+* link:operations-on-buckets.html["버킷에 대한 작업"]
+* link:create-s3-lifecycle-configuration.html["S3 라이프사이클 구성 생성"]
+
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapiputbucketnotificationconfiguration-htmlputbucketnotificationconfiguration]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketNotificationConfiguration.html["PutBucketNotificationConfiguration"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대해 모든 <<common-params,공통 매개변수 및 헤더>>을 지원합니다.
+
+.요청 본문 XML 태그
+StorageGRID는 다음과 같은 요청 본문 XML 태그를 지원합니다.
+
+* `Event`
+* `Filter`
+* `FilterRule`
+* `Id`
+* `Name`
+* `NotificationConfiguration`
+* `Prefix`
+* `S3Key`
+* `Suffix`
+* `Topic`
+* `TopicConfiguration`
+* `Value`
+
+
+.StorageGRID 문서
+link:operations-on-buckets.html["버킷에 대한 작업"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapiputbucketpolicy-htmlputbucketpolicy]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketPolicy.html["PutBucketPolicy"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대해 모든 <<common-params,공통 매개변수 및 헤더>>을 지원합니다.
+
+.요청 본문
+지원되는 JSON 본문 필드에 대한 자세한 내용은 link:use-access-policies.html["버킷 및 그룹 액세스 정책 사용"]을 참조하세요.
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapiputbucketreplication-htmlputbucketreplication]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketReplication.html["PutBucketReplication"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대해 모든 <<common-params,공통 매개변수 및 헤더>>을 지원합니다.
+
+.요청 본문 XML 태그
+* `Bucket`
+* `Destination`
+* `Prefix`
+* `ReplicationConfiguration`
+* `Rule`
+* `Status`
+* `StorageClass`
+
+
+.StorageGRID 문서
+link:operations-on-buckets.html["버킷에 대한 작업"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapiputbuckettagging-htmlputbuckettagging]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketTagging.html["PutBucketTagging"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대해 모든 <<common-params,공통 매개변수 및 헤더>>을 지원합니다.
+
+.요청 본문
+StorageGRID 구현 당시 Amazon S3 REST API에서 정의한 모든 요청 본문 매개변수를 지원합니다.
+
+.StorageGRID 문서
+link:operations-on-buckets.html["버킷에 대한 작업"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapiputbucketversioning-htmlputbucketversioning]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketVersioning.html["PutBucketVersioning"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대해 모든 <<common-params,공통 매개변수 및 헤더>>을 지원합니다.
+
+.요청 본문 매개변수
+StorageGRID는 다음과 같은 요청 본문 매개변수를 지원합니다.
+
+* `VersioningConfiguration`
+* `Status`
+
+
+.StorageGRID 문서
+link:operations-on-buckets.html["버킷에 대한 작업"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapiputobject-htmlputobject]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html["PutObject"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대한 모든 <<common-params,공통 매개변수 및 헤더>> 을 지원하며, 다음과 같은 추가 헤더도 지원합니다.
+
+* `Cache-Control`
+* `Content-Disposition`
+* `Content-Encoding`
+* `Content-Language`
+* `Expires`
+* `x-amz-checksum-sha256`
+* `x-amz-server-side-encryption`
+* `x-amz-storage-class`
+* `x-amz-server-side-encryption-customer-algorithm`
+* `x-amz-server-side-encryption-customer-key`
+* `x-amz-server-side-encryption-customer-key-MD5`
+* `x-amz-tagging`
+* `x-amz-object-lock-mode`
+* `x-amz-object-lock-retain-until-date`
+* `x-amz-object-lock-legal-hold`
+* `x-amz-meta-<metadata-name>`
+
+
+.요청 본문
+* 객체의 이진 데이터
+
+
+.StorageGRID 문서
+link:put-object.html["PutObject"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapiputobjectlegalhold-htmlputobjectlegalhold]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectLegalHold.html["PutObjectLegalHold"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대해 모든 <<common-params,공통 매개변수 및 헤더>>을 지원합니다.
+
+.요청 본문
+StorageGRID 구현 당시 Amazon S3 REST API에서 정의한 모든 요청 본문 매개변수를 지원합니다.
+
+.StorageGRID 문서
+link:use-s3-api-for-s3-object-lock.html["S3 REST API를 사용하여 S3 Object Lock 구성"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapiputobjectlockconfiguration-htmlputobjectlockconfiguration]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectLockConfiguration.html["PutObjectLockConfiguration"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대해 모든 <<common-params,공통 매개변수 및 헤더>>을 지원합니다.
+
+.요청 본문
+StorageGRID 구현 당시 Amazon S3 REST API에서 정의한 모든 요청 본문 매개변수를 지원합니다.
+
+.StorageGRID 문서
+link:use-s3-api-for-s3-object-lock.html["S3 REST API를 사용하여 S3 Object Lock 구성"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapiputobjectretention-htmlputobjectretention]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectRetention.html["PutObjectRetention"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대한 모든 <<common-params,공통 매개변수 및 헤더>> 헤더를 지원하며, 추가적으로 다음 헤더도 지원합니다.
+
+* `x-amz-bypass-governance-retention`
+
+
+.요청 본문
+StorageGRID 구현 당시 Amazon S3 REST API에서 정의한 모든 요청 본문 매개변수를 지원합니다.
+
+.StorageGRID 문서
+link:use-s3-api-for-s3-object-lock.html["S3 REST API를 사용하여 S3 Object Lock 구성"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapiputobjecttagging-htmlputobjecttagging]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectTagging.html["PutObjectTagging"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대해 모든 <<common-params,공통 매개변수 및 헤더>>을 지원합니다.
+
+.요청 본문
+StorageGRID 구현 당시 Amazon S3 REST API에서 정의한 모든 요청 본문 매개변수를 지원합니다.
+
+.StorageGRID 문서
+link:operations-on-objects.html["객체에 대한 연산"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapirestoreobject-htmlrestoreobject]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_RestoreObject.html["RestoreObject"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대해 모든 <<common-params,공통 매개변수 및 헤더>>을 지원합니다.
+
+.요청 본문
+지원되는 본문 필드에 대한 자세한 내용은 link:post-object-restore.html["RestoreObject"]을 참조하십시오.
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapiselectobjectcontent-htmlselectobjectcontent]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_SelectObjectContent.html["SelectObjectContent"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대해 모든 <<common-params,공통 매개변수 및 헤더>>을 지원합니다.
+
+.요청 본문
+지원되는 본문 필드에 대한 자세한 내용은 다음을 참조하십시오.
+
+* link:use-s3-select.html["S3 Select 사용"]
+* link:select-object-content.html["SelectObjectContent"]
+
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapiuploadpart-htmluploadpart]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html["UploadPart"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대한 모든 <<common-params,공통 매개변수 및 헤더>> URI 쿼리 매개변수를 지원하며, 추가로 다음과 같은 URI 쿼리 매개변수도 지원합니다.
+
+* `partNumber`
+* `uploadId`
+
+
+그리고 다음과 같은 추가 요청 헤더가 있습니다.
+
+* `x-amz-checksum-sha256`
+* `x-amz-server-side-encryption-customer-algorithm`
+* `x-amz-server-side-encryption-customer-key`
+* `x-amz-server-side-encryption-customer-key-MD5`
+
+
+.요청 본문
+* 해당 부분의 이진 데이터
+
+
+.StorageGRID 문서
+link:upload-part.html["UploadPart"]
+
+
+
+[[httpsdocs-aws-amazon-comamazons3latestapiapiuploadpartcopy-htmluploadpartcopy]]
+== https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html["UploadPartCopy"^]
+
+.URI 쿼리 매개변수 및 요청 헤더
+StorageGRID는 이 요청에 대한 모든 <<common-params,공통 매개변수 및 헤더>> URI 쿼리 매개변수를 지원하며, 추가로 다음과 같은 URI 쿼리 매개변수도 지원합니다.
+
+* `partNumber`
+* `uploadId`
+
+
+그리고 다음과 같은 추가 요청 헤더가 있습니다.
+
+* `x-amz-copy-source`
+* `x-amz-copy-source-if-match`
+* `x-amz-copy-source-if-modified-since`
+* `x-amz-copy-source-if-none-match`
+* `x-amz-copy-source-if-unmodified-since`
+* `x-amz-copy-source-range`
+* `x-amz-server-side-encryption-customer-algorithm`
+* `x-amz-server-side-encryption-customer-key`
+* `x-amz-server-side-encryption-customer-key-MD5`
+* `x-amz-copy-source-server-side-encryption-customer-algorithm`
+* `x-amz-copy-source-server-side-encryption-customer-key`
+* `x-amz-copy-source-server-side-encryption-customer-key-MD5`
+
+
+.요청 본문
+None
+
+.StorageGRID 문서
+link:upload-part-copy.html["UploadPartCopy"]

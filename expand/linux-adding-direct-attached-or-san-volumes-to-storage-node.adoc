@@ -1,0 +1,174 @@
+---
+permalink: expand/linux-adding-direct-attached-or-san-volumes-to-storage-node.html 
+sidebar: sidebar 
+keywords: expansion, Linux, add storage volumes, StorageGRID 
+summary: 스토리지 노드에 48개 미만의 스토리지 볼륨이 포함된 경우 새 블록 스토리지 장치를 추가하고, 해당 장치를 Linux 호스트에서 볼 수 있도록 설정한 다음, 스토리지 노드에 사용되는 StorageGRID 구성 파일에 새 블록 장치 매핑을 추가하여 용량을 늘릴 수 있습니다. 
+---
+= StorageGRID의 Linux 스토리지 노드에 직접 연결 또는 SAN 볼륨 추가
+:allow-uri-read: 
+:imagesdir: ../media/
+
+
+[role="lead"]
+스토리지 노드에 48개 미만의 스토리지 볼륨이 포함된 경우 새 블록 스토리지 장치를 추가하고, 해당 장치를 Linux 호스트에서 볼 수 있도록 설정한 다음, 스토리지 노드에 사용되는 StorageGRID 구성 파일에 새 블록 장치 매핑을 추가하여 용량을 늘릴 수 있습니다.
+
+.시작하기 전에
+* Linux 플랫폼용 link:../swnodes/index.html["StorageGRID 설치 지침"]에 대한 액세스 권한이 있습니다.
+* You have the `Passwords.txt` 파일을 가지고 계시네요.
+* link:../admin/admin-group-permissions.html["특정 액세스 권한"]이(가) 있습니다.
+
+
+
+CAUTION: 소프트웨어 업그레이드, 복구 절차 또는 기타 확장 절차가 진행 중인 동안 스토리지 노드에 스토리지 볼륨을 추가하지 마십시오.
+
+.이 작업 정보
+스토리지 볼륨을 추가하는 동안 스토리지 노드를 잠시 사용할 수 없습니다. 클라이언트 측 그리드 서비스에 영향을 주지 않도록 한 번에 하나의 스토리지 노드에서 이 절차를 수행해야 합니다.
+
+.단계
+. 새 스토리지 하드웨어를 설치합니다.
++
+자세한 내용은 하드웨어 공급업체에서 제공하는 설명서를 참조하십시오.
+
+. 원하는 크기의 새 블록 스토리지 볼륨을 생성합니다.
++
+** 구성 필요에 따라 새 드라이브를 연결하고 RAID 컨트롤러 구성을 업데이트하거나, 공유 스토리지 어레이에 새 SAN LUN을 할당하고 Linux 호스트가 해당 LUN에 액세스할 수 있도록 허용하십시오.
+** 기존 스토리지 노드의 스토리지 볼륨에 사용했던 것과 동일한 영구 명명 체계를 사용하십시오.
+** StorageGRID 노드 마이그레이션 기능을 사용하는 경우, 이 스토리지 노드의 마이그레이션 대상이 되는 다른 Linux 호스트에서 새 볼륨을 볼 수 있도록 설정하십시오. 자세한 내용은 사용 중인 Linux 플랫폼용 StorageGRID 설치 지침을 참조하십시오.
+
+
+. 스토리지 노드를 지원하는 Linux 호스트에 루트 사용자 또는 sudo 권한이 있는 계정으로 로그인하십시오.
+. 새 스토리지 볼륨이 Linux 호스트에서 보이는지 확인하십시오.
++
+기기를 다시 검색해야 할 수도 있습니다.
+
+. 스토리지 노드를 일시적으로 비활성화하려면 다음 명령을 실행하십시오.
++
+`sudo storagegrid node stop <node-name>`
+
+. vim이나 pico와 같은 텍스트 편집기를 사용하여 스토리지 노드의 노드 구성 파일을 편집합니다. 해당 파일은 `/etc/storagegrid/nodes/<node-name>.conf`에서 찾을 수 있습니다.
+. 기존 객체 스토리지 블록 장치 매핑이 포함된 노드 구성 파일의 섹션을 찾으십시오.
++
+예시에서  `BLOCK_DEVICE_RANGEDB_00`에서  `BLOCK_DEVICE_RANGEDB_03`까지는 기존 객체 스토리지 블록 장치 매핑입니다.
+
++
+[listing, subs="specialcharacters,quotes"]
+----
+NODE_TYPE = VM_Storage_Node
+ADMIN_IP = 10.1.0.2
+BLOCK_DEVICE_VAR_LOCAL = /dev/mapper/sgws-sn1-var-local
+*BLOCK_DEVICE_RANGEDB_00 = /dev/mapper/sgws-sn1-rangedb-0*
+*BLOCK_DEVICE_RANGEDB_01 = /dev/mapper/sgws-sn1-rangedb-1*
+*BLOCK_DEVICE_RANGEDB_02 = /dev/mapper/sgws-sn1-rangedb-2*
+*BLOCK_DEVICE_RANGEDB_03 = /dev/mapper/sgws-sn1-rangedb-3*
+GRID_NETWORK_TARGET = bond0.1001
+ADMIN_NETWORK_TARGET = bond0.1002
+CLIENT_NETWORK_TARGET = bond0.1003
+GRID_NETWORK_IP = 10.1.0.3
+GRID_NETWORK_MASK = 255.255.255.0
+GRID_NETWORK_GATEWAY = 10.1.0.1
+----
+. 이 스토리지 노드에 추가한 블록 스토리지 볼륨에 해당하는 새 객체 스토리지 블록 장치 매핑을 추가합니다.
++
+반드시 다음 `BLOCK_DEVICE_RANGEDB_nn`부터 시작하세요. 빈칸을 남기지 마세요.
+
++
+** 위의 예시를 바탕으로,  `BLOCK_DEVICE_RANGEDB_04`에서 시작하세요.
+** 아래 예시에서는 노드에 4개의 새로운 블록 스토리지 볼륨이 추가되었습니다. `BLOCK_DEVICE_RANGEDB_04`에서 `BLOCK_DEVICE_RANGEDB_07`까지.
+
+
++
+[listing, subs="specialcharacters,quotes"]
+----
+NODE_TYPE = VM_Storage_Node
+ADMIN_IP = 10.1.0.2
+BLOCK_DEVICE_VAR_LOCAL = /dev/mapper/sgws-sn1-var-local
+BLOCK_DEVICE_RANGEDB_00 = /dev/mapper/sgws-sn1-rangedb-0
+BLOCK_DEVICE_RANGEDB_01 = /dev/mapper/sgws-sn1-rangedb-1
+BLOCK_DEVICE_RANGEDB_02 = /dev/mapper/sgws-sn1-rangedb-2
+BLOCK_DEVICE_RANGEDB_03 = /dev/mapper/sgws-sn1-rangedb-3
+*BLOCK_DEVICE_RANGEDB_04 = /dev/mapper/sgws-sn1-rangedb-4*
+*BLOCK_DEVICE_RANGEDB_05 = /dev/mapper/sgws-sn1-rangedb-5*
+*BLOCK_DEVICE_RANGEDB_06 = /dev/mapper/sgws-sn1-rangedb-6*
+*BLOCK_DEVICE_RANGEDB_07 = /dev/mapper/sgws-sn1-rangedb-7*
+GRID_NETWORK_TARGET = bond0.1001
+ADMIN_NETWORK_TARGET = bond0.1002
+CLIENT_NETWORK_TARGET = bond0.1003
+GRID_NETWORK_IP = 10.1.0.3
+GRID_NETWORK_MASK = 255.255.255.0
+GRID_NETWORK_GATEWAY = 10.1.0.1
+----
+. 스토리지 노드의 노드 구성 파일에 대한 변경 사항을 검증하려면 다음 명령을 실행하십시오.
++
+`sudo storagegrid node validate <node-name>`
+
++
+다음 단계로 진행하기 전에 오류나 경고를 해결하십시오.
+
++
+[NOTE]
+====
+다음과 유사한 오류가 발생하는 경우, 이는 노드 구성 파일이  `<node-name>`에서  `<PURPOSE>`에 사용하는 블록 장치를 Linux 파일 시스템의 지정된  `<path-name>`에 매핑하려고 시도하지만 해당 위치에 유효한 블록 장치 특수 파일(또는 블록 장치 특수 파일에 대한 소프트링크)이 없음을 의미합니다.
+
+[listing]
+----
+Checking configuration file for node <node-name>…
+ERROR: BLOCK_DEVICE_<PURPOSE> = <path-name>
+<path-name> is not a valid block device
+----
+올바른 `<path-name>`을(를) 입력했는지 확인하십시오.
+
+====
+. 새 블록 장치 매핑이 적용된 상태로 노드를 다시 시작하려면 다음 명령을 실행하십시오.
++
+`sudo storagegrid node start <node-name>`
+
+.  `Passwords.txt` 파일에 나와 있는 비밀번호를 사용하여 admin으로 스토리지 노드에 로그인하십시오.
+. 서비스가 정상적으로 시작되는지 확인하십시오.
++
+.. 서버의 모든 서비스 상태 목록 보기: +
+`sudo storagegrid-status`
++
+상태는 자동으로 업데이트됩니다.
+
+.. 모든 서비스가 실행 중이거나 확인될 때까지 기다리십시오.
+.. 상태 화면을 종료합니다.
++
+`Ctrl+C`
+
+
+
+. 스토리지 노드에서 사용할 수 있도록 새 스토리지를 구성합니다.
++
+.. 새 스토리지 볼륨을 구성합니다.
++
+`sudo add_rangedbs.rb`
+
++
+이 스크립트는 새로운 스토리지 볼륨을 찾아 포맷할지 여부를 사용자에게 묻습니다.
+
+.. 저장 볼륨을 포맷하려면 *y*를 입력하십시오.
+.. 이전에 포맷된 볼륨이 있는 경우, 다시 포맷할지 여부를 결정하십시오.
++
+*** 형식을 다시 지정하려면 *y*를 입력하세요.
+*** 서식 지정을 건너뛰려면 *n*을 입력하세요.
+
+
+
+
++
+The `setup_rangedbs.sh` 스크립트가 자동으로 실행됩니다.
+
+. 스토리지 노드의 스토리지 상태가 온라인인지 확인하십시오.
++
+.. link:../admin/web-browser-requirements.html["지원되는 웹 브라우저"]을(를) 사용하여 Grid Manager에 로그인합니다.
+.. *노드* > *_Storage Node_* > *작업*을 선택합니다.
+.. *스토리지 상태* 드롭다운 목록이 읽기 전용 또는 오프라인으로 설정되어 있으면 *온라인*을 선택하십시오.
+.. *저장*을 선택하세요.
+
+
+. 새 오브젝트 저장소를 보려면 *스토리지*를 선택합니다.
+. 자세한 내용은 *볼륨* 표를 참조하십시오.
+
+
+.결과
+이제 확장된 스토리지 노드 용량을 활용하여 객체 데이터를 저장할 수 있습니다.

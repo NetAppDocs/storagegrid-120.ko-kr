@@ -1,0 +1,165 @@
+---
+permalink: s3/use-s3-select.html 
+sidebar: sidebar 
+keywords: use S3 Select, S3 Select 
+summary: StorageGRID는 SelectObjectContent 명령에 대해 다음과 같은 Amazon S3 Select 절, 데이터 유형, 연산자 및 예약어를 지원합니다. 
+---
+= StorageGRID에서 지원되는 Amazon S3 Select 작업
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+StorageGRID는 link:select-object-content.html["SelectObjectContent 명령"]에 대해 다음과 같은 Amazon S3 Select 절, 데이터 유형 및 연산자를 지원합니다.
+
+
+NOTE: 목록에 없는 항목은 지원되지 않습니다.
+
+구문에 대해서는 link:select-object-content.html["SelectObjectContent"]을 참조하십시오. S3 Select에 대한 자세한 내용은  https://docs.aws.amazon.com/AmazonS3/latest/userguide/selecting-content-from-objects.html["AWS S3 Select 설명서"^]을 참조하십시오.
+
+S3 Select가 활성화된 테넌트 계정만 SelectObjectContent 쿼리를 실행할 수 있습니다. 자세한 내용은 link:../admin/manage-s3-select-for-tenant-accounts.html["S3 Select 사용을 위한 고려 사항 및 요구 사항"]을 참조하십시오.
+
+
+
+[[clauses]]
+== 조항
+
+* SELECT 목록
+* FROM 절
+* WHERE 절
+* LIMIT 절
+
+
+
+
+[[data-types]]
+== 데이터 유형
+
+* 불
+* 정수
+* 문자열
+* float
+* 십진수, 숫자
+* 타임스탬프
+
+
+
+
+[[operators]]
+== 운영자
+
+
+
+[[logical-operators]]
+=== 논리 연산자
+
+* AND
+* NOT
+* 또는
+
+
+
+
+[[comparison-operators]]
+=== 비교 연산자
+
+* <
+* >
+* <=
+* >=
+* =
+* =
+* <>
+* !=
+* 사이
+* IN
+
+
+
+
+[[pattern-matching-operators]]
+=== 패턴 매칭 연산자
+
+* LIKE
+* _
+* %
+
+
+
+
+[[unitary-operators]]
+=== 단일 연산자
+
+* IS NULL
+* NULL이 아닙니다
+
+
+
+
+[[math-operators]]
+=== 수학 연산자
+
+* +
+* -
+* *
+* /
+* %
+
+
+StorageGRID는 Amazon S3 Select 연산자 우선순위를 따릅니다.
+
+
+
+[[aggregate-functions]]
+== 집계 함수
+
+* AVG()
+* COUNT(*)
+* MAX()
+* MIN()
+* SUM()
+
+
+
+
+[[conditional-functions]]
+== 조건 함수
+
+* 사례
+* COALESCE
+* NULLIF
+
+
+
+
+[[conversion-functions]]
+== 변환 함수
+
+* CAST(지원되는 데이터 형식의 경우)
+
+
+
+
+[[date-functions]]
+== 날짜 함수
+
+* DATE_ADD
+* DATE_DIFF
+* 발췌
+* TO_STRING
+* TO_TIMESTAMP
+* UTCNOW
+
+
+
+
+[[string-functions]]
+== 문자열 함수
+
+* ${post_edited_translations.segment}
+* ${post_edited_translations.segment}
+* ${post_edited_translations.segment}
+* TRIM
+* ${post_edited_translations.segment}
+

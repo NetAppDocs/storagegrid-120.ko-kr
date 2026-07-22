@@ -1,0 +1,52 @@
+---
+permalink: maintain/selecting-start-recovery-to-configure-appliance-storage-node.html 
+sidebar: sidebar 
+keywords: storagegrid, recover, appliance storage node 
+summary: 장애가 발생한 노드를 대체할 어플라이언스 스토리지 노드를 구성하려면 Grid Manager에서 Start Recovery를 선택해야 합니다. 
+---
+= StorageGRID 어플라이언스 스토리지 노드를 구성하려면 복구 시작을 선택하십시오
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+장애가 발생한 노드를 대체할 어플라이언스 스토리지 노드를 구성하려면 Grid Manager에서 Start Recovery를 선택해야 합니다.
+
+.시작하기 전에
+* 현재 Grid Manager에 link:../admin/web-browser-requirements.html["지원되는 웹 브라우저"]을(를) 사용하여 로그인되어 있습니다.
+* 다음이 있습니다. link:../admin/admin-group-permissions.html["유지 관리 또는 루트 액세스 권한"]
+* 프로비저닝 암호를 가지고 계십니다.
+* 복구 어플라이언스 스토리지 노드를 배포했습니다.
+* 삭제 코딩된 데이터에 대한 복구 작업의 시작 날짜를 알고 계십니다.
+
+
+.단계
+. 그리드 관리자에서 *유지 관리* > *작업* > *복구*를 선택합니다.
+. 대기 중인 노드 목록에서 복구할 그리드 노드를 선택하십시오.
++
+노드는 오류가 발생한 후 목록에 나타나지만, 재설치되어 복구 준비가 완료될 때까지는 노드를 선택할 수 없습니다.
+
+. *프로비저닝 암호*를 입력하십시오.
+. *복구 시작*을 클릭합니다.
++
+image:4b_select_recovery_node.png["유지 관리 > 복구 페이지를 보여주는 스크린샷"]
+
+. 복구 중인 그리드 노드 테이블에서 복구 진행 상황을 모니터링하십시오.
++
+그리드 노드가 "수동 단계 대기 중" 단계에 도달하면 다음 항목으로 이동하여 어플라이언스 스토리지 볼륨을 다시 마운트하고 다시 포맷하는 수동 단계를 수행하십시오.
+
++
+image:recovery_reset_button.gif["수동 단계를 기다리는 단계를 보여주는 스크린샷"]
+
++
+
+NOTE: 복구 과정 중 언제든지 *재설정*을 클릭하여 새 복구를 시작할 수 있습니다. 재설정을 선택하면 노드가 불확정 상태로 남게 된다는 대화 상자가 나타납니다.
+
++
+image:recovery_reset_warning.gif["재설정 복구 경고 대화 상자를 보여주는 스크린샷"]
+
++
+절차를 재설정한 후 복구를 다시 시도하려면 노드에서  `sgareinstall`을(를) 실행하여 어플라이언스 노드를 설치 전 상태로 복원해야 합니다.
+
+

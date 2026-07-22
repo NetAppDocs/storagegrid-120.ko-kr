@@ -1,0 +1,78 @@
+---
+permalink: audit/client-write-audit-messages.html 
+sidebar: sidebar 
+keywords: storagegrid, audit, message, messages, client write, OVWR, SDEL, SPOS, SPUT, SUPD, WDEL, WPUT, S3 
+summary: 클라이언트 쓰기 감사 메시지는 S3 클라이언트 애플리케이션이 객체를 생성하거나 수정하기 위한 요청을 할 때 기록됩니다. 
+---
+= StorageGRID의 클라이언트 쓰기 작업에 대한 감사 메시지
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+클라이언트 쓰기 감사 메시지는 S3 클라이언트 애플리케이션이 객체를 생성하거나 수정하기 위한 요청을 할 때 기록됩니다.
+
+[cols="1a,3a,1a,1a"]
+|===
+| 코드 | 설명 | 사용 대상 | 참조하십시오 
+
+
+ a| 
+OVWR
+ a| 
+객체 덮어쓰기: 하나의 객체를 다른 객체로 덮어쓰는 트랜잭션을 기록합니다.
+ a| 
+S3 클라이언트
+ a| 
+link:ovwr-object-overwrite.html["OVWR: 객체 덮어쓰기"]
+
+
+
+ a| 
+SDEL
+ a| 
+S3 DELETE: 객체 또는 버킷 삭제가 성공적으로 완료된 트랜잭션을 로그에 기록합니다.
+
+*참고:* 거래가 하위 리소스에 대해 수행되는 경우 감사 메시지에 S3SR 필드가 포함됩니다.
+ a| 
+S3 클라이언트
+ a| 
+link:sdel-s3-delete.html["SDEL: S3 DELETE"]
+
+
+
+ a| 
+SPOS
+ a| 
+S3 POST: AWS Glacier 스토리지에서 클라우드 스토리지 풀로 객체를 복원하는 성공적인 트랜잭션을 로그에 기록합니다.
+ a| 
+S3 클라이언트
+ a| 
+link:spos-s3-post.html["SPOS: S3 POST"]
+
+
+
+ a| 
+SPUT
+ a| 
+S3 PUT: 새 객체 또는 버킷을 생성하는 성공적인 트랜잭션을 로그에 기록합니다.
+
+*참고:* 거래가 하위 리소스에 대해 수행되는 경우 감사 메시지에 S3SR 필드가 포함됩니다.
+ a| 
+S3 클라이언트
+ a| 
+link:sput-s3-put.html["SPUT: S3 PUT"]
+
+
+
+ a| 
+SUPD
+ a| 
+S3 메타데이터 업데이트됨: 기존 객체 또는 버킷의 메타데이터를 업데이트하는 성공적인 트랜잭션을 로그에 기록합니다.
+ a| 
+S3 클라이언트
+ a| 
+link:supd-s3-metadata-updated.html["SUPD: S3 메타데이터 업데이트됨"]
+
+|===

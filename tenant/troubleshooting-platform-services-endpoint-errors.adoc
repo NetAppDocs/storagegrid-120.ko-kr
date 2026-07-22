@@ -1,0 +1,77 @@
+---
+permalink: tenant/troubleshooting-platform-services-endpoint-errors.html 
+sidebar: sidebar 
+keywords: how to troubleshoot platform services endpoint 
+summary: StorageGRID가 플랫폼 서비스 엔드포인트와 통신을 시도할 때 오류가 발생하면 대시보드에 메시지가 표시됩니다. Platform services endpoints 페이지에서 Last error 열은 오류가 발생한 지 얼마나 되었는지를 나타냅니다. 엔드포인트의 자격 증명과 관련된 권한이 올바르지 않은 경우에는 오류가 표시되지 않습니다. 
+---
+= StorageGRID 플랫폼 서비스 엔드포인트 오류 해결
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+StorageGRID가 플랫폼 서비스 엔드포인트와 통신하려고 할 때 오류가 발생하면 대시보드에 메시지가 표시됩니다. 플랫폼 서비스 엔드포인트 페이지의 마지막 오류 열에는 오류가 발생한 시간이 표시됩니다. 엔드포인트 자격 증명과 연결된 권한이 올바르지 않은 경우에는 오류가 표시되지 않습니다.
+
+
+
+[[determine-if-error-has-occurred]]
+== 오류가 발생했는지 확인합니다.
+
+지난 7일 동안 플랫폼 서비스 엔드포인트 오류가 발생한 경우 테넌트 관리자 대시보드에 알림 메시지가 표시됩니다. 플랫폼 서비스 엔드포인트 페이지에서 오류에 대한 자세한 내용을 확인할 수 있습니다.
+
+image:tenant_dashboard_endpoint_error.png["대시보드의 엔드포인트 오류 메시지"]
+
+대시보드에 표시되는 것과 동일한 오류가 플랫폼 서비스 엔드포인트 페이지 상단에도 나타납니다. 자세한 오류 메시지를 보려면 다음을 참조하십시오.
+
+.단계
+. 엔드포인트 목록에서 오류가 발생한 엔드포인트를 선택합니다.
+. 엔드포인트 세부 정보 페이지에서 *연결*을 선택합니다. 이 탭에는 엔드포인트에 대한 가장 최근 오류만 표시되며 오류 발생 시점이 표시됩니다. 빨간색 X 아이콘 image:icon_alert_red_critical.png["빨간색 X 아이콘"]이 포함된 오류는 지난 7일 이내에 발생한 오류입니다.
+
+
+
+
+[[check-if-error-is-still-current]]
+== 오류가 여전히 유효한지 확인하십시오.
+
+일부 오류는 해결된 후에도 *마지막 오류* 열에 계속 표시될 수 있습니다. 오류가 현재 발생 중인지 확인하거나 해결된 오류를 표에서 강제로 제거하려면 다음 단계를 따르세요.
+
+.단계
+. 엔드포인트를 선택합니다.
++
+엔드포인트 세부 정보 페이지가 나타납니다.
+
+. * 연결* > *연결 테스트*를 선택합니다.
+
+
+*연결 테스트*를 선택하면 StorageGRID가 플랫폼 서비스 엔드포인트가 존재하고 현재 자격 증명으로 연결할 수 있는지 확인합니다. 엔드포인트에 대한 연결은 각 사이트의 한 노드에서 검증됩니다.
+
+
+
+[[resolve-endpoint-errors]]
+== 엔드포인트 오류 해결
+
+엔드포인트 세부 정보 페이지에서 *마지막 오류* 메시지를 확인하여 오류 원인을 파악할 수 있습니다. 일부 오류는 엔드포인트를 수정해야 해결할 수 있습니다. 예를 들어, StorageGRID가 올바른 액세스 권한이 없거나 액세스 키가 만료되어 대상 S3 버킷에 액세스할 수 없는 경우 CloudMirroring 오류가 발생할 수 있습니다. 이 경우 메시지는 "엔드포인트 자격 증명 또는 대상 액세스를 업데이트해야 합니다."이며, 세부 정보는 "AccessDenied" 또는 "InvalidAccessKeyId"로 표시됩니다.
+
+오류를 해결하기 위해 엔드포인트를 수정해야 하는 경우, *테스트 및 변경 사항 저장*을 선택하면 StorageGRID가 업데이트된 엔드포인트를 검증하고 현재 자격 증명으로 연결할 수 있는지 확인합니다. 엔드포인트 연결은 각 사이트의 한 노드에서 검증됩니다.
+
+.단계
+. 엔드포인트를 선택합니다.
+. 엔드포인트 세부 정보 페이지에서 *구성*을 선택합니다.
+. 필요에 따라 엔드포인트 구성을 편집하십시오.
+. * 연결* > *연결 테스트*를 선택합니다.
+
+
+
+
+[[endpoint-credentials-with-insufficient-permissions]]
+== ${post_edited_translations.segment}
+
+StorageGRID 플랫폼 서비스 엔드포인트를 검증할 때, 해당 엔드포인트의 자격 증명을 사용하여 대상 리소스에 연결할 수 있는지 확인하고 기본적인 권한 검사를 수행합니다. 그러나 StorageGRID는 특정 플랫폼 서비스 작업에 필요한 모든 권한을 검증하지는 않습니다. 따라서 플랫폼 서비스를 사용하려고 할 때 오류(예: "403 Forbidden")가 발생하는 경우, 엔드포인트 자격 증명과 연결된 권한을 확인하십시오.
+
+.관련 정보
+* link:../admin/troubleshooting-platform-services.html["StorageGRID 관리 > 플랫폼 서비스 문제 해결"]
+* link:creating-platform-services-endpoint.html["플랫폼 서비스 엔드포인트 생성"]
+* link:testing-connection-for-platform-services-endpoint.html["플랫폼 서비스 엔드포인트에 대한 연결 테스트"]
+* link:editing-platform-services-endpoint.html["플랫폼 서비스 엔드포인트 편집"]
+

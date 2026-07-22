@@ -1,0 +1,55 @@
+= 
+:allow-uri-read: 
+
+
+. 검증 패키지에서 아티팩트를 추출합니다.
++
+`tar -xf StorageGRID_12.0.0_Code_Signature_Verification_Package.tar.gz`
+
+. 이러한 아티팩트가 추출되었는지 확인하십시오.
++
+** 리프 인증서: `Leaf-Cert.pem`
+** 인증서 체인: `CA-Int-Cert.pem`
+** 타임스탬프 응답 체인: `TS-Cert.pem`
+** 체크섬 파일: `sha256sum`
+** 체크섬 서명: `sha256sum.sig`
+** 타임스탬프 응답 파일: `sha256sum.sig.tsr`
+
+
+. 체인을 사용하여 리프 인증서가 유효한지 확인하십시오.
++
+*예*: `openssl verify -CAfile CA-Int-Cert.pem Leaf-Cert.pem`
+
++
+*예상 출력*: `Leaf-Cert.pem: OK`
+
+. 2단계에서 리프 인증서가 만료되어 실패한 경우,  `tsr` 파일을 사용하여 확인하십시오.
++
+*예*: `openssl ts -CAfile CA-Int-Cert.pem -untrusted TS-Cert.pem -verify -data sha256sum.sig -in sha256sum.sig.tsr`
+
++
+*예상 출력 내용*: `Verification: OK`
+
+. 리프 인증서에서 공개 키 파일을 생성합니다.
++
+*예*: `openssl x509 -pubkey -noout -in Leaf-Cert.pem > Leaf-Cert.pub`
+
++
+*예상 출력*: _없음_
+
+. 공개 키를 사용하여  `sha256sum` 파일을  `sha256sum.sig`에 대해 검증하십시오.
++
+*예*: `openssl dgst -sha256 -verify Leaf-Cert.pub -signature sha256sum.sig sha256sum`
+
++
+*예상 출력*: `Verified OK`
+
+. 새로 생성된 체크섬과  `sha256sum` 파일 내용을 대조하여 검증합니다.
++
+*예*: `sha256sum -c sha256sum`
+
++
+*예상 출력*: `_<filename>_: OK` +
+`_<filename>_`는 다운로드한 압축 파일의 이름입니다.
+
+

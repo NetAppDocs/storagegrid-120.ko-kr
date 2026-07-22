@@ -1,0 +1,92 @@
+---
+permalink: tenant/signing-in-to-tenant-manager.html 
+sidebar: sidebar 
+keywords: how to sign in to tenant manager 
+summary: 지원되는 웹 브라우저의 주소 표시줄에 테넌트의 URL을 입력하여 Tenant Manager에 액세스할 수 있습니다. 
+---
+= StorageGRID 테넌트 관리자에 로그인
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+테넌트 관리자에 접속하려면 link:../admin/web-browser-requirements.html["지원되는 웹 브라우저"]의 주소창에 해당 테넌트의 URL을 입력하십시오.
+
+.시작하기 전에
+* 로그인 정보를 가지고 계십니다.
+* 그리드 관리자가 제공한 Tenant Manager 액세스 URL이 있습니다. 해당 URL은 다음 예시 중 하나와 유사합니다.
++
+`\https://FQDN_or_Admin_Node_IP/`
+
++
+`\https://FQDN_or_Admin_Node_IP:port/`
+
++
+`\https://FQDN_or_Admin_Node_IP/?accountId=20-digit-account-id`
+
++
+`\https://FQDN_or_Admin_Node_IP:port/?accountId=20-digit-account-id`
+
++
+URL에는 항상 정규화된 도메인 이름(FQDN), 관리 노드의 IP 주소 또는 관리 노드 HA 그룹의 가상 IP 주소가 포함됩니다. 또한 포트 번호, 20자리 테넌트 계정 ID 또는 둘 다 포함될 수 있습니다.
+
+* URL에 테넌트의 20자리 계정 ID가 포함되어 있지 않으면 해당 계정 ID를 가지고 있습니다.
+* 귀하는 link:../admin/web-browser-requirements.html["지원되는 웹 브라우저"]을(를) 사용하고 있습니다.
+* 웹 브라우저에서 쿠키가 활성화되어 있습니다.
+* 귀하는 link:tenant-management-permissions.html["특정 액세스 권한"]이(가) 있는 사용자 그룹에 속해 있습니다.
+
+
+.단계
+. link:../admin/web-browser-requirements.html["지원되는 웹 브라우저"]을(를) 시작합니다.
+. 브라우저 주소 표시줄에 테넌트 관리자에 액세스하기 위한 URL을 입력합니다.
+. 보안 경고 메시지가 표시되면 브라우저의 설치 마법사를 사용하여 인증서를 설치하십시오.
+. 테넌트 관리자에 로그인합니다.
++
+표시되는 로그인 화면은 입력한 URL과 StorageGRID에 대해 SSO(Single Sign-On)가 구성되었는지 여부에 따라 다릅니다.
+
++
+[role="tabbed-block"]
+====
+.SSO를 사용하지 않음
+--
+StorageGRID가 SSO를 사용하지 않는 경우 다음 화면 중 하나가 나타납니다.
+
+** 그리드 관리자 로그인 페이지입니다. *테넌트 로그인* 링크를 선택합니다.
+** 테넌트 관리자 로그인 페이지입니다. *계정* 필드가 이미 입력되어 있을 수 있습니다.
++
+... 테넌트의 20자리 계정 ID가 표시되지 않으면 최근 계정 목록에 테넌트 계정 이름이 있으면 해당 이름을 선택하거나 계정 ID를 입력하십시오.
+... 사용자 이름과 비밀번호를 입력하십시오.
+... *로그인*을 선택합니다.
++
+테넌트 관리자 대시보드가 나타납니다.
+
+... 다른 사람으로부터 초기 비밀번호를 받은 경우, 계정 보안을 위해 *_username_* > *Change password*를 선택하십시오.
+
+
+
+
+--
+.SSO 사용
+--
+StorageGRID가 SSO를 사용하는 경우 다음 화면 중 하나가 나타납니다.
+
+** 귀사 조직의 SSO 페이지.
++
+표준 SSO 자격 증명을 입력하고 *로그인*을 선택합니다.
+
+** 테넌트 관리자 SSO 로그인 페이지입니다.
++
+... 테넌트의 20자리 계정 ID가 표시되지 않으면 최근 계정 목록에 테넌트 계정 이름이 있으면 해당 이름을 선택하거나 계정 ID를 입력하십시오.
+... *로그인*을 선택합니다.
+... 조직의 SSO 로그인 페이지에서 표준 SSO 자격 증명을 사용하여 로그인하십시오.
++
+테넌트 관리자 대시보드가 나타납니다.
+
+
+
+
+
+--
+====
+

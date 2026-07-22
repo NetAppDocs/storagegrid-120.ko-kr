@@ -1,0 +1,128 @@
+---
+permalink: ilm/example-1-ilm-rules-and-policy-for-object-storage.html 
+sidebar: sidebar 
+keywords: example ILM rule, information lifecycle rule examples 
+summary: 객체 보호 및 보존 요구 사항을 충족하는 ILM 정책을 정의할 때 다음 예시 규칙 및 정책을 시작점으로 활용할 수 있습니다. 
+---
+= StorageGRID의 기본 오브젝트 보호 및 보존을 위한 ILM 규칙 및 정책
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+객체 보호 및 보존 요구 사항을 충족하는 ILM 정책을 정의할 때 다음 예시 규칙 및 정책을 시작점으로 활용할 수 있습니다.
+
+
+CAUTION: 다음 ILM 규칙 및 정책은 예시일 뿐입니다. ILM 규칙을 구성하는 방법은 다양합니다. 새 정책을 활성화하기 전에 시뮬레이션을 통해 콘텐츠 손실을 방지하는 데 의도한 대로 작동하는지 확인하십시오.
+
+
+
+[[ilm-rule-1-for-example-1-copy-object-data-to-two-sites]]
+== ILM 규칙 1 예시 1: 객체 데이터를 두 사이트에 복사
+
+이 예시 ILM 규칙은 객체 데이터를 두 사이트의 스토리지 풀로 복사합니다.
+
+[cols="1a,2a"]
+|===
+| 규칙 정의 | 예시 값 
+
+
+ a| 
+단일 사이트 스토리지 풀
+ a| 
+각각 다른 사이트를 포함하는 두 개의 스토리지 풀(Site 1 및 Site 2)이 있습니다.
+
+
+
+ a| 
+규칙 이름
+ a| 
+두 개의 사본, 두 개의 사이트
+
+
+
+ a| 
+기준 시간
+ a| 
+수집 시간
+
+
+
+ a| 
+배치
+ a| 
+최초 생성일부터 영구적으로 사이트 1과 사이트 2에 각각 복제본 하나씩을 보관하십시오.
+
+|===
+유지 다이어그램의 규칙 분석 섹션에는 다음과 같이 명시되어 있습니다.
+
+* 이 규칙이 적용되는 동안 StorageGRID 사이트 손실 보호가 적용됩니다.
+* 이 규칙에 따라 처리된 객체는 ILM에 의해 삭제되지 않습니다.
+
+
+image:ilm_rule_two_copies_two_data_centers.png["ILM 규칙 1 예시 1: 객체 데이터를 두 사이트에 복사"]
+
+
+
+[[ilm-rule-2-for-example-1-erasure-coding-profile-with-bucket-matching]]
+== 예시 1의 ILM 규칙 2: 버킷 매칭을 사용한 소거 코딩 프로파일
+
+이 예시 ILM 규칙은 소거 코딩 프로파일과 S3 버킷을 사용하여 객체가 저장되는 위치와 기간을 결정합니다.
+
+[cols="1a,2a"]
+|===
+| 규칙 정의 | 예시 값 
+
+
+ a| 
+여러 사이트를 포함하는 스토리지 풀
+ a| 
+* 세 곳의 사이트(사이트 1, 2, 3)에 걸쳐 하나의 스토리지 풀
+* 6+3 소거 부호화 방식 사용
+
+
+
+
+ a| 
+규칙 이름
+ a| 
+S3 버킷 finance-records
+
+
+
+ a| 
+기준 시간
+ a| 
+수집 시간
+
+
+
+ a| 
+배치
+ a| 
+finance-records라는 이름의 S3 버킷에 있는 객체의 경우, 삭제 코딩 프로필에서 지정한 풀에 삭제 코딩된 복사본을 하나 생성합니다. 이 복사본은 영구적으로 보관하십시오.
+
+|===
+image:ilm_rule_ec_for_s3_bucket_finance_records.png["예시 1의 ILM 규칙 2: 버킷 매칭을 사용한 소거 코딩 프로파일"]
+
+
+
+[[ilm-policy-for-example-1]]
+== ILM 정책 예시 1
+
+실제로 대부분의 ILM 정책은 간단하지만, StorageGRID 시스템은 정교하고 복잡한 ILM 정책을 설계할 수 있도록 지원합니다.
+
+다중 사이트 그리드에 대한 일반적인 ILM 정책에는 다음과 같은 ILM 규칙이 포함될 수 있습니다.
+
+* 데이터 수집 시,  `finance-records`라는 이름의 S3 버킷에 속하는 모든 객체를 세 개의 사이트를 포함하는 스토리지 풀에 저장합니다. 6+3 소거 코딩을 사용합니다.
+* 개체가 첫 번째 ILM 규칙과 일치하지 않으면 정책의 기본 ILM 규칙인 Two Copies Two Data Centers를 사용하여 해당 개체의 복사본 하나를 사이트 1에, 다른 하나를 사이트 2에 저장합니다.
++
+image:policy_1_configured_policy.png["ILM 정책 예시 1"]
+
+
+
+.관련 정보
+* link:ilm-policy-overview.html["ILM 정책 사용"]
+* link:creating-ilm-policy.html["ILM 정책 생성"]
+

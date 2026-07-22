@@ -1,0 +1,36 @@
+---
+permalink: maintain/downloading-recovery-package.html 
+sidebar: sidebar 
+keywords: storagegrid, recovery package 
+summary: 복구 패키지 파일을 사용하면 장애 발생 시 StorageGRID 시스템을 복원할 수 있습니다. 
+---
+= StorageGRID 복구 패키지를 다운로드하십시오
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+복구 패키지 파일을 사용하면 장애 발생 시 StorageGRID 시스템을 복원할 수 있습니다.
+
+.시작하기 전에
+* 어떤 관리자 노드에서든 link:../admin/web-browser-requirements.html["지원되는 웹 브라우저"]을 사용하여 그리드 관리자에 로그인할 수 있습니다.
+* 프로비저닝 암호를 가지고 계십니다.
+* link:../admin/admin-group-permissions.html["특정 액세스 권한"]이(가) 있습니다.
+
+
+StorageGRID 시스템의 그리드 토폴로지를 변경하거나 소프트웨어를 업그레이드하기 전에 최신 복구 패키지 파일을 다운로드하십시오. 그런 다음 그리드 토폴로지를 변경하거나 소프트웨어를 업그레이드한 후 새 복구 패키지 파일을 다운로드하십시오.
+
+.단계
+. *유지 관리* > *시스템* > *복구 패키지*를 선택하십시오.
+. 프로비저닝 암호를 입력하고 *다운로드 시작*을 선택하십시오.
++
+다운로드가 즉시 시작됩니다.
+
+. 다운로드가 완료되면  `.zip` 파일을 열고  `Passwords.txt` 파일을 포함한 콘텐츠에 액세스할 수 있는지 확인하십시오.
+. 다운로드한 복구 패키지 파일((`.zip`)을 안전하고 보안이 유지되는 서로 다른 두 곳에 복사하십시오.
++
+
+CAUTION: 복구 패키지 파일에는 StorageGRID 시스템에서 데이터를 가져오는 데 사용할 수 있는 암호화 키와 암호가 포함되어 있으므로 보안을 유지해야 합니다.
+
+

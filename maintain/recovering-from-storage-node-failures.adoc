@@ -1,0 +1,73 @@
+---
+permalink: maintain/recovering-from-storage-node-failures.html 
+sidebar: sidebar 
+keywords: recover, storage node failure, Reaper 
+summary: 장애가 발생한 스토리지 노드를 복구하는 절차는 장애 유형과 장애가 발생한 스토리지 노드 유형에 따라 다릅니다. 
+---
+= StorageGRID 스토리지 노드 장애 복구
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+장애가 발생한 스토리지 노드를 복구하는 절차는 장애 유형과 장애가 발생한 스토리지 노드 유형에 따라 다릅니다.
+
+이 표를 사용하여 스토리지 노드 장애 복구 절차를 선택하십시오.
+
+[cols="1a,1a,1a"]
+|===
+| 문제 | 작업 | 참고 
+
+
+ a| 
+* 스토리지 노드 두 개 이상에 오류가 발생했습니다.
+
+ a| 
+기술 지원에 문의하십시오.
+ a| 
+스토리지 노드를 두 개 이상 복구하면 Cassandra 데이터베이스의 무결성에 영향을 미쳐 데이터 손실이 발생할 수 있습니다.
+
+기술 지원팀은 두 번째 스토리지 노드의 복구를 시작해도 안전한 시점을 판단할 수 있습니다.
+
+*참고*: 한 사이트에서 ADC 서비스를 포함하는 스토리지 노드가 두 개 이상 장애가 발생하면 해당 사이트에 대한 보류 중인 플랫폼 서비스 요청이 모두 손실됩니다.
+
+
+
+ a| 
+사이트 내 스토리지 노드 두 개 이상에 장애가 발생했거나 사이트 전체에 장애가 발생했습니다.
+ a| 
+기술 지원에 문의하십시오. 사이트 복구 절차를 수행해야 할 수도 있습니다.
+ a| 
+기술 지원팀에서 상황을 평가하고 복구 계획을 수립합니다. 다음을 참조하십시오. link:how-site-recovery-is-performed-by-technical-support.html["기술 지원이 사이트를 복구하는 방법"].
+
+
+
+ a| 
+어플라이언스 스토리지 노드에 오류가 발생했습니다.
+ a| 
+link:recovering-storagegrid-appliance-storage-node.html["복구 어플라이언스 스토리지 노드"]
+ a| 
+어플라이언스 스토리지 노드의 복구 절차는 모든 장애 유형에 대해 동일합니다.
+
+
+
+ a| 
+하나 이상의 스토리지 볼륨에 오류가 발생했지만 시스템 드라이브는 정상입니다.
+ a| 
+link:recovering-from-storage-volume-failure-where-system-drive-is-intact.html["시스템 드라이브는 손상되지 않은 상태에서 스토리지 볼륨 오류 복구"]
+ a| 
+이 절차는 소프트웨어 기반 스토리지 노드에 사용됩니다.
+
+
+
+ a| 
+시스템 드라이브에 오류가 발생했습니다.
+ a| 
+link:reviewing-warnings-for-system-drive-recovery.html["시스템 드라이브 오류 복구"]
+ a| 
+노드 교체 절차는 배포 플랫폼과 스토리지 볼륨에 장애가 발생했는지 여부에 따라 달라집니다.
+
+|===
+
+NOTE: 일부 StorageGRID 복구 절차에서는 Reaper를 사용하여 Cassandra 복구를 처리합니다. 복구는 관련 또는 필수 서비스가 시작되는 즉시 자동으로 수행됩니다. 스크립트 출력에서 "reaper" 또는 "Cassandra repair"라는 단어를 볼 수 있습니다. 복구 실패를 나타내는 오류 메시지가 표시되면 오류 메시지에 표시된 명령을 실행하십시오.

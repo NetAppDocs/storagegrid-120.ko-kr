@@ -1,0 +1,63 @@
+---
+permalink: upgrade/obtaining-required-materials-for-software-upgrade.html 
+sidebar: sidebar 
+keywords: upgrade, requirements, rhel, red hat, linux, ubuntu, debian 
+summary: 소프트웨어 업그레이드를 시작하기 전에 필요한 모든 자료를 준비하십시오. 
+---
+= StorageGRID 소프트웨어 업그레이드에 필요한 자료를 확보하세요
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+소프트웨어 업그레이드를 시작하기 전에 필요한 모든 자료를 준비하십시오.
+
+[cols="1a,3a"]
+|===
+| 항목 | 참고 
+
+
+ a| 
+서비스 노트북
+ a| 
+서비스용 노트북은 다음 조건을 충족해야 합니다.
+
+* 네트워크 포트
+* SSH 클라이언트(예: PuTTY)
+
+
+
+
+ a| 
+link:../admin/web-browser-requirements.html["지원되는 웹 브라우저"]
+ a| 
+StorageGRID 릴리스가 나올 때마다 브라우저 지원이 변경되는 경우가 많습니다. 사용하시는 브라우저가 새로운 StorageGRID 버전과 호환되는지 확인하십시오.
+
+
+
+ a| 
+프로비저닝 암호
+ a| 
+암호는 StorageGRID 시스템이 처음 설치될 때 생성되어 문서화됩니다. 프로비저닝 암호는 해당  `Passwords.txt` 파일에 나열되지 않습니다.
+
+
+
+ a| 
+Linux RPM 또는 DEB 아카이브
+ a| 
+Linux 호스트에 노드가 배포된 경우 업그레이드를 시작하기 전에 link:linux-installing-rpm-or-deb-package-on-all-hosts.html["RPM 또는 DEB 패키지를 다운로드하여 모든 호스트에 설치하십시오."] 해야 합니다.
+
+Linux 운영 체제가 StorageGRID의 최소 커널 버전 요구 사항을 충족하는지 확인하십시오. link:../swnodes/installing-linux.html["Linux 호스트에 StorageGRID 설치"]을 참조하십시오.
+
+
+
+ a| 
+StorageGRID 문서
+ a| 
+* https://library.netapp.com/ecm/ecm_download_file/ECMLP3351267["릴리스 노트"^]. NetApp 계정으로 로그인하거나 계정을 생성하여 릴리스 노트에 액세스해야 합니다. 업그레이드를 시작하기 전에 이를 주의 깊게 읽어야 합니다.
+* https://kb.netapp.com/hybrid/StorageGRID/Maintenance/StorageGRID_12.0_software_upgrade_resolution_guide["StorageGRID 소프트웨어 업그레이드 해결 가이드"^] 업그레이드할 주요 버전에 대한(로그인 필요)
+* 기타 https://docs.netapp.com/us-en/storagegrid-family/index.html["StorageGRID 문서"^], 필요에 따라.
+
+
+|===

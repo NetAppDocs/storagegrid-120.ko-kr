@@ -1,0 +1,65 @@
+---
+permalink: expand/configuring-expanded-storagegrid-system.html 
+sidebar: sidebar 
+keywords: expansion, configuration, StorageGRID 
+summary: 확장을 완료한 후에는 추가적인 통합 및 구성 단계를 수행해야 합니다. 
+---
+= StorageGRID에서 새로 추가된 노드 및 사이트 구성
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+확장을 완료한 후에는 추가적인 통합 및 구성 단계를 수행해야 합니다.
+
+.이 작업 정보
+확장 시 추가하는 그리드 노드 또는 사이트에 대해 아래 나열된 구성 작업을 완료해야 합니다. 일부 작업은 시스템 설치 및 관리 시 선택한 옵션과 확장 중에 추가되는 노드 및 사이트를 구성하려는 방식에 따라 선택 사항일 수 있습니다.
+
+.단계
+. 사이트를 추가하셨다면:
++
+** link:../ilm/creating-storage-pool.html["스토리지 풀 생성"] 사이트 및 새 스토리지 노드에 대해 선택한 각 스토리지 등급에 대한 것입니다.
+** ILM 정책이 새로운 요구 사항을 충족하는지 확인하십시오. 규칙 변경이 필요한 경우, link:../ilm/access-create-ilm-rule-wizard.html["새 규칙 만들기"] 그리고 link:../ilm/creating-ilm-policy.html["ILM 정책 업데이트"]. 규칙이 이미 올바른 경우, StorageGRID가 새 노드를 사용하도록 규칙 변경 없이 link:../ilm/creating-ilm-policy.html#activate-ilm-policy["새 정책 활성화"]하십시오.
+** 해당 사이트에서 네트워크 시간 프로토콜(NTP) 서버에 액세스할 수 있는지 확인하십시오. link:../maintain/configuring-ntp-servers.html["NTP 서버 관리"]을 참조하십시오.
++
+
+CAUTION: 각 사이트에서 최소 두 개의 노드가 최소 네 개의 외부 NTP 소스에 접근할 수 있도록 해야 합니다. 한 사이트에서 하나의 노드만 NTP 소스에 접근할 수 있는 경우, 해당 노드에 장애가 발생하면 타이밍 문제가 발생할 수 있습니다. 또한, 사이트당 두 개의 노드를 기본 NTP 소스로 지정하면 해당 사이트가 그리드의 나머지 부분과 격리된 경우에도 정확한 타이밍을 보장할 수 있습니다.
+
+
+
+. 기존 사이트에 스토리지 노드를 하나 이상 추가한 경우:
++
+** link:../ilm/viewing-storage-pool-details.html["스토리지 풀 세부 정보 보기"]추가한 각 노드가 예상 스토리지 풀에 포함되어 있고 예상 ILM 규칙에서 사용되는지 확인하십시오.
+** ILM 정책이 새로운 요구 사항을 충족하는지 확인하십시오. 규칙 변경이 필요한 경우, link:../ilm/access-create-ilm-rule-wizard.html["새 규칙 만들기"] 그리고 link:../ilm/creating-ilm-policy.html["ILM 정책 업데이트"]. 규칙이 이미 올바른 경우, StorageGRID가 새 노드를 사용하도록 규칙 변경 없이 link:../ilm/creating-ilm-policy.html#activate-ilm-policy["새 정책 활성화"]하십시오.
+** link:verifying-storage-node-is-active.html["스토리지 노드가 활성 상태인지 확인합니다."] 및 객체를 수집할 수 있습니다.
+** 권장되는 스토리지 노드 수를 추가할 수 없는 경우, 소거 부호화된 데이터의 균형을 재조정하십시오. 을 참조하십시오.link:rebalancing-erasure-coded-data-after-adding-storage-nodes.html["스토리지 노드를 추가한 후 이레이저 코딩된 데이터 재조정"]
+
+
+. 게이트웨이 노드를 추가한 경우:
++
+** 클라이언트 연결에 고가용성(HA) 그룹을 사용하는 경우, 선택적으로 게이트웨이 노드를 HA 그룹에 추가할 수 있습니다. 기존 HA 그룹 목록을 확인하고 새 노드를 추가하려면 *구성* > *네트워크* > *고가용성 그룹*을 선택하십시오. 자세한 내용은 link:../admin/configure-high-availability-group.html["고가용성 그룹 구성"]을 참조하십시오.
+
+
+. 관리자 노드를 추가한 경우:
++
+.. StorageGRID 시스템에서 SSO(싱글 사인온)가 활성화된 경우 새 관리 노드에 대한 신뢰 당사자 트러스트를 생성해야 합니다. 이 신뢰 당사자 트러스트를 생성하기 전까지는 노드에 로그인할 수 없습니다. link:../admin/configure-sso.html["싱글 사인온(SSO) 구성"]을 참조하십시오.
+.. 관리 노드에서 로드 밸런싱 서비스를 사용하려면 필요에 따라 새 관리 노드를 고가용성(HA) 그룹에 추가하십시오. 기존 HA 그룹 목록을 확인하고 새 노드를 추가하려면 *구성* > *네트워크* > *고가용성 그룹*을 선택하십시오. link:../admin/configure-high-availability-group.html["고가용성 그룹 구성"]을 참조하십시오.
+.. 선택적으로, 각 관리 노드에서 속성 및 감사 정보의 일관성을 유지하려면 기본 관리 노드의 관리 노드 데이터베이스를 확장 관리 노드로 복사할 수 있습니다. link:copying-admin-node-database.html["관리자 노드 데이터베이스 복사"]을 참조하십시오.
+.. 선택적으로, 각 관리 노드에서 기록 메트릭의 일관성을 유지하려면 기본 관리 노드에서 확장 관리 노드로 Prometheus 데이터베이스를 복사할 수 있습니다. 을 참조하십시오.link:copying-prometheus-metrics.html["Prometheus 메트릭 복사"]
+.. 선택적으로, 각 관리 노드에서 기록 로그 정보의 일관성을 유지하려면 기본 관리 노드의 기존 감사 로그를 확장 관리 노드로 복사할 수 있습니다. 자세한 내용은 link:copying-audit-logs.html["감사 로그 복사"]을 참조하십시오.
+
+
+. 확장 노드가 신뢰할 수 없는 클라이언트 네트워크로 추가되었는지 확인하거나 노드의 클라이언트 네트워크가 신뢰할 수 있는지 또는 신뢰할 수 없는지 변경하려면 *구성* > *보안* > *방화벽 제어*로 이동하십시오.
++
+확장 노드의 클라이언트 네트워크가 신뢰할 수 없는 경우, 클라이언트 네트워크의 노드에 연결할 때는 로드 밸런서 엔드포인트를 사용해야 합니다. link:../admin/configuring-load-balancer-endpoints.html["로드 밸런서 엔드포인트 구성"] 및 link:../admin/manage-firewall-controls.html["방화벽 제어 관리"]을 참조하십시오.
+
+. DNS를 구성하십시오.
++
+각 그리드 노드에 대해 DNS 설정을 개별적으로 지정해 온 경우, 새 노드에 대해 노드별 사용자 지정 DNS 설정을 추가해야 합니다. link:../maintain/modifying-dns-configuration-for-single-grid-node.html["단일 그리드 노드에 대한 DNS 구성 수정"]을 참조하십시오.
+
+
+
+정상적인 작동을 위해 DNS 서버를 두 개 또는 세 개 지정하십시오. 세 개 이상을 지정하는 경우 일부 플랫폼의 운영 체제 제한으로 인해 세 개만 사용될 수 있습니다. 환경에 라우팅 제한이 있는 경우 link:../maintain/modifying-dns-configuration-for-single-grid-node.html["DNS 서버 목록 사용자 지정"]개별 노드(일반적으로 사이트의 모든 노드)가 최대 세 개의 DNS 서버로 구성된 서로 다른 세트를 사용하도록 설정할 수 있습니다.
+
+가능하다면 각 사이트에서 로컬로 액세스할 수 있는 DNS 서버를 사용하여 고립된 사이트에서도 외부 목적지의 FQDN을 확인할 수 있도록 하십시오.

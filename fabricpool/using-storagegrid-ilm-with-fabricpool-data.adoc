@@ -1,0 +1,154 @@
+---
+permalink: fabricpool/using-storagegrid-ilm-with-fabricpool-data.html 
+sidebar: sidebar 
+keywords: FabricPool, StorageGRID, requirements, ILM, information lifecycle management, ILM rule, ILM rules, ILM policy, erasure coding, replication, cloud storage pool, glacier 
+summary: 이 간단한 예시 정책을 시작점으로 삼아 자신만의 ILM 규칙 및 정책을 만들 수 있습니다. 
+---
+= FabricPool 데이터에 대한 StorageGRID ILM 구성
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+이 간단한 예시 정책을 시작점으로 삼아 자신만의 ILM 규칙 및 정책을 만들 수 있습니다.
+
+이 예제는 콜로라도주 덴버의 단일 데이터 센터에 4개의 스토리지 노드가 있는 StorageGRID 시스템에 대한 ILM 규칙 및 ILM 정책을 설계한다고 가정합니다. 이 예제의 FabricPool 데이터는 라는 이름의 버킷을 사용합니다. `fabricpool-bucket`
+
+
+CAUTION: 다음 ILM 규칙 및 정책은 예시일 뿐입니다. ILM 규칙을 구성하는 방법은 다양합니다. 새 정책을 활성화하기 전에 시뮬레이션을 통해 콘텐츠 손실을 방지하는 데 의도한 대로 작동하는지 확인하십시오. 자세한 내용은 link:../ilm/index.html["ILM을 사용하여 객체 관리"]을 참조하십시오.
+
+
+CAUTION: 데이터 손실을 방지하려면 FabricPool 클라우드 계층 데이터를 만료시키거나 삭제하는 ILM 규칙을 사용하지 마십시오. 보존 기간을 *영구*로 설정하여 FabricPool 객체가 StorageGRID ILM에 의해 삭제되지 않도록 하십시오.
+
+.시작하기 전에
+* link:best-practices-ilm.html["FabricPool 데이터와 함께 ILM을 사용하는 모범 사례"]를 검토했습니다.
+* 현재 Grid Manager에 link:../admin/web-browser-requirements.html["지원되는 웹 브라우저"]을(를) 사용하여 로그인되어 있습니다.
+* 당신은 link:../admin/admin-group-permissions.html["ILM 또는 루트 액세스 권한"]을(를) 가지고 있습니다.
+* StorageGRID 11.7 이전 버전에서 StorageGRID 12.0으로 업그레이드한 경우, 사용할 스토리지 풀이 이미 구성되어 있습니다. 일반적으로 데이터를 저장할 각 StorageGRID 사이트에 대해 스토리지 풀을 생성해야 합니다. (버전 11.7부터는 각 사이트에 대해 스토리지 풀이 자동으로 생성됩니다.)
++
+
+NOTE: StorageGRID 11.7 또는 11.8을 처음 설치한 경우에는 이 필수 조건이 적용되지 않습니다. 이러한 버전을 처음 설치할 때 각 사이트에 대한 스토리지 풀이 자동으로 생성됩니다.
+
+
+
+.단계
+.  `fabricpool-bucket`에 있는 데이터에만 적용되는 ILM 규칙을 생성합니다. 이 예제 규칙은 소거 코드가 적용된 복사본을 생성합니다.
++
+[cols="1a,2a"]
+|===
+| 규칙 정의 | 예시 값 
+
+
+ a| 
+규칙 이름
+ a| 
+FabricPool 데이터용 2 + 1 이레이저 코딩
+
+
+
+ a| 
+버킷 이름
+ a| 
+`fabricpool-bucket`
+
+FabricPool 테넌트 계정을 기준으로 필터링할 수도 있습니다.
+
+
+
+ a| 
+고급 필터
+ a| 
+객체 크기가 0.2MB보다 큽니다.
+
+*참고:* FabricPool 4MB 크기의 객체만 기록하지만, 이 규칙은 소거 코딩을 사용하므로 객체 크기 필터를 추가해야 합니다.
+
+
+
+ a| 
+기준 시간
+ a| 
+수집 시간
+
+
+
+ a| 
+기간 및 배치
+ a| 
+창립 첫날부터 영원히 함께합니다
+
+Denver에서 2+1 EC 체계를 사용하는 이레이저 코딩 방식으로 객체를 저장하고 해당 객체를 StorageGRID에 영구적으로 보존합니다.
+
+
+CAUTION: 데이터 손실을 방지하려면 FabricPool 클라우드 계층 데이터를 만료시키거나 삭제하는 ILM 규칙을 사용하지 마십시오.
+
+
+
+ a| 
+수집 동작
+ a| 
+균형 잡힌
+
+|===
+. 첫 번째 규칙과 일치하지 않는 모든 객체에 대해 복제본 두 개를 생성하는 기본 ILM 규칙을 생성합니다. 기본 필터(테넌트 계정 또는 버킷 이름)나 고급 필터는 선택하지 마십시오.
++
+[cols="1a,2a"]
+|===
+| 규칙 정의 | 예시 값 
+
+
+ a| 
+규칙 이름
+ a| 
+두 개의 복제본
+
+
+
+ a| 
+버킷 이름
+ a| 
+_none_
+
+
+
+ a| 
+고급 필터
+ a| 
+_none_
+
+
+
+ a| 
+기준 시간
+ a| 
+수집 시간
+
+
+
+ a| 
+기간 및 배치
+ a| 
+창립 첫날부터 영원히 함께합니다
+
+객체를 덴버에 2개의 복사본으로 복제하여 저장합니다.
+
+
+
+ a| 
+수집 동작
+ a| 
+균형 잡힌
+
+|===
+. ILM 정책을 생성하고 두 가지 규칙을 선택합니다. 복제 규칙은 필터를 사용하지 않으므로 정책의 기본(마지막) 규칙으로 설정할 수 있습니다.
+. 테스트 객체를 그리드에 수집합니다.
+. 테스트 객체를 사용하여 정책을 시뮬레이션하고 동작을 검증합니다.
+. 정책을 활성화합니다.
+
+
+이 정책이 활성화되면 StorageGRID는 객체 데이터를 다음과 같이 배치합니다.
+
+* FabricPool에서 `fabricpool-bucket` 계층화된 데이터는 2+1 소거 코딩 방식을 사용하여 소거 코딩됩니다. 두 개의 데이터 조각과 하나의 패리티 조각이 서로 다른 세 개의 스토리지 노드에 저장됩니다.
+* 다른 모든 버킷의 모든 객체가 복제됩니다. 두 개의 복사본이 생성되어 서로 다른 두 스토리지 노드에 저장됩니다.
+* 복사본은 StorageGRID에 영구적으로 유지됩니다. StorageGRID ILM은 이러한 객체를 삭제하지 않습니다.
+

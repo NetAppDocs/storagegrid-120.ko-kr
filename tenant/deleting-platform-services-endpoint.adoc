@@ -1,0 +1,36 @@
+---
+permalink: tenant/deleting-platform-services-endpoint.html 
+sidebar: sidebar 
+keywords: how to delete tenant platform services endpoint 
+summary: 연결된 플랫폼 서비스를 더 이상 사용하지 않으려면 엔드포인트를 삭제할 수 있습니다. 
+---
+= StorageGRID 플랫폼 서비스 엔드포인트를 삭제합니다
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+연결된 플랫폼 서비스를 더 이상 사용하지 않으려면 엔드포인트를 삭제할 수 있습니다.
+
+.시작하기 전에
+* 현재 link:../admin/web-browser-requirements.html["지원되는 웹 브라우저"]을(를) 사용하여 테넌트 관리자에 로그인했습니다.
+* 귀하는 link:tenant-management-permissions.html["엔드포인트 또는 루트 액세스 권한 관리"]이(가) 있는 사용자 그룹에 속해 있습니다.
+
+
+.단계
+. *STORAGE (S3)* > *플랫폼 서비스 엔드포인트*를 선택합니다.
++
+플랫폼 서비스 엔드포인트 페이지가 나타나고 이미 구성된 플랫폼 서비스 엔드포인트 목록이 표시됩니다.
+
+. 삭제하려는 각 엔드포인트의 확인란을 선택합니다.
++
+
+NOTE: 사용 중인 플랫폼 서비스 엔드포인트를 삭제하면 해당 엔드포인트를 사용하는 모든 버킷에 대해 연결된 플랫폼 서비스가 비활성화됩니다. 아직 완료되지 않은 요청은 모두 삭제됩니다. 삭제된 URN을 더 이상 참조하지 않도록 버킷 구성을 변경하기 전까지는 새로운 요청이 계속 생성됩니다. StorageGRID는 이러한 요청을 복구할 수 없는 오류로 보고합니다.
+
+. *작업* > *엔드포인트 삭제*를 선택합니다.
++
+확인 메시지가 나타납니다.
+
+. *엔드포인트 삭제*를 선택합니다.
+

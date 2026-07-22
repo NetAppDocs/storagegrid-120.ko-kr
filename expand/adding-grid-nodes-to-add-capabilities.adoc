@@ -1,0 +1,31 @@
+---
+permalink: expand/adding-grid-nodes-to-add-capabilities.html 
+sidebar: sidebar 
+keywords: grid nodes, expand, expansion, site, add, StorageGRID 
+summary: 기존 사이트에 새 그리드 노드를 추가하여 StorageGRID 시스템에 이중화 또는 추가 기능을 추가할 수 있습니다. 
+---
+= StorageGRID에서 그리드 노드 추가 지침
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+기존 사이트에 새 그리드 노드를 추가하여 StorageGRID 시스템에 이중화 또는 추가 기능을 추가할 수 있습니다.
+
+예를 들어, 고가용성(HA) 그룹에 사용할 게이트웨이 노드를 추가하거나, 로컬 노드를 사용하여 모니터링할 수 있도록 원격 사이트에 관리 노드를 추가할 수 있습니다.
+
+단일 확장 작업을 통해 하나 이상의 기존 사이트에 다음 유형의 노드를 하나 이상 추가할 수 있습니다.
+
+* 비기본 관리 노드
+* 스토리지 노드
+* 게이트웨이 노드
+
+
+그리드 노드를 추가할 때 다음 제한 사항에 유의하십시오.
+
+* 기본 관리 노드는 초기 설치 중에 배포됩니다. 확장 과정에서는 기본 관리 노드를 추가할 수 없습니다.
+* 동일한 확장에서 스토리지 노드와 다른 유형의 노드를 추가할 수 있습니다.
+* 스토리지 노드를 추가할 때는 새 노드의 개수와 위치를 신중하게 계획해야 합니다. link:../expand/guidelines-for-adding-object-capacity.html["객체 용량 추가를 위한 지침"]을 참조하십시오.
+* 방화벽 제어 페이지의 신뢰할 수 없는 클라이언트 네트워크 탭에서 *새 노드 기본값 설정* 옵션이 *신뢰할 수 없음*으로 설정된 경우, 클라이언트 네트워크를 사용하여 확장 노드에 연결하는 클라이언트 애플리케이션은 로드 밸런서 엔드포인트 포트를 사용하여 연결해야 합니다(*구성* > *보안* > *방화벽 제어*). link:../admin/configure-firewall-controls.html["새 노드의 보안 설정 변경"] 및 link:../admin/configuring-load-balancer-endpoints.html["로드 밸런서 엔드포인트 구성"]에 대한 지침을 참조하십시오.
+

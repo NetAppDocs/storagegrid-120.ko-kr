@@ -1,0 +1,29 @@
+---
+permalink: ilm/why-you-should-not-use-single-copy-replication.html 
+sidebar: sidebar 
+keywords: dual commit, single commit, number of copies for replication 
+summary: 복제본을 생성하는 ILM 규칙을 만들 때는 배치 지침에서 항상 모든 기간에 대해 최소 두 개의 복제본을 지정해야 합니다. 
+---
+= StorageGRID의 단일 복사본 복제 위험
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+복제본을 생성하는 ILM 규칙을 만들 때는 배치 지침에서 항상 모든 기간에 대해 최소 두 개의 복제본을 지정해야 합니다.
+
+
+NOTE: 특정 기간 동안 복제본을 하나만 생성하는 ILM 규칙을 사용하지 마십시오. 객체의 복제본이 하나만 존재하는 경우, 스토리지 노드에 장애가 발생하거나 심각한 오류가 발생하면 해당 객체가 손실됩니다. 또한 업그레이드와 같은 유지 관리 절차 중에 해당 객체에 대한 액세스가 일시적으로 차단될 수 있습니다.
+
+다음 예에서 'Make 1 Copy' ILM 규칙은 객체의 복제본 하나를 3개의 스토리지 노드가 포함된 스토리지 풀에 배치하도록 지정합니다. 이 규칙과 일치하는 객체가 수집되면 StorageGRID는 하나의 스토리지 노드에만 단일 복사본을 배치합니다.
+
+image:ilm_replication_make_1_copy.png["ILM 복제 1개 복사본 만들기"]
+
+ILM 규칙에 따라 객체의 복제본이 하나만 생성되는 경우, 스토리지 노드를 사용할 수 없으면 해당 객체에 접근할 수 없게 됩니다. 이 예시에서는 스토리지 노드 2가 오프라인 상태일 때(예: 업그레이드 또는 기타 유지 관리 작업 중) 객체 AAA에 대한 접근이 일시적으로 차단됩니다. 스토리지 노드 2에 장애가 발생하면 객체 AAA를 완전히 잃게 됩니다.
+
+image:ilm_replication_make_1_copy_sn_fails.png["ILM 복제 복사본 1개 생성 SN 실패"]
+
+객체 데이터 손실을 방지하려면 복제를 통해 보호하려는 모든 객체의 복사본을 최소 두 개 이상 만들어야 합니다. 복사본이 두 개 이상 있으면 스토리지 노드 중 하나에 장애가 발생하거나 오프라인 상태가 되더라도 해당 객체에 계속 액세스할 수 있습니다.
+
+image:ilm_replication_make_2_copies_sn_fails.png["ILM 복제 시 2개의 복사본 생성 SN 오류 발생"]

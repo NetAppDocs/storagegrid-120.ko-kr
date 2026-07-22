@@ -1,0 +1,133 @@
+---
+permalink: fabricpool/use-fabricpool-setup-wizard.html 
+sidebar: sidebar 
+keywords: fabricPool, StorageGRID, FabricPool setup wizard, ontap system manager 
+summary: FabricPool 설정 마법사를 사용하여 StorageGRID를 FabricPool 클라우드 계층의 객체 스토리지 시스템으로 구성할 수 있습니다. 설정 마법사를 완료한 후 ONTAP System Manager에 필요한 세부 정보를 입력할 수 있습니다. 
+---
+= StorageGRID FabricPool 설정 마법사에 대해 알아보십시오
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+FabricPool 설정 마법사를 사용하여 StorageGRID를 FabricPool 클라우드 계층의 객체 스토리지 시스템으로 구성할 수 있습니다. 설정 마법사를 완료한 후 ONTAP System Manager에 필요한 세부 정보를 입력할 수 있습니다.
+
+
+
+[[when-to-use-the-fabricpool-setup-wizard]]
+== FabricPool 설정 마법사 사용 시기
+
+FabricPool 설정 마법사는 FabricPool과 함께 사용하기 위해 StorageGRID를 구성하는 각 단계를 안내하고 ILM 및 트래픽 분류 정책과 같은 특정 엔티티를 자동으로 구성해 줍니다. 마법사를 완료하면 ONTAP System Manager에 값을 입력하는 데 사용할 수 있는 파일을 다운로드하게 됩니다. 마법사를 사용하여 시스템을 더 빠르게 구성하고 설정이 StorageGRID 및 FabricPool 모범 사례를 준수하는지 확인하십시오.
+
+루트 액세스 권한이 있는 경우 StorageGRID Grid Manager를 처음 사용할 때 FabricPool 설정 마법사를 완료하거나 나중에 언제든지 마법사에 액세스하여 완료할 수 있습니다. 요구 사항에 따라 필요한 항목의 일부 또는 전부를 수동으로 구성한 다음 마법사를 사용하여 ONTAP에 필요한 값을 단일 파일로 조합할 수도 있습니다.
+
+
+TIP: 특별한 요구 사항이 있거나 구현에 상당한 사용자 정의가 필요한 경우가 아니라면 FabricPool 설정 마법사를 사용하십시오.
+
+
+
+[[before-using-the-wizard]]
+== 마법사를 사용하기 전에
+
+필수 단계를 모두 완료했는지 확인하십시오.
+
+
+
+[[review-best-practices]]
+=== 모범 사례 검토
+
+* link:information-needed-to-attach-storagegrid-as-cloud-tier.html["StorageGRID 클라우드 계층으로 연결하는 데 필요한 정보"]에 대한 전반적인 이해가 있습니다.
+* FabricPool 모범 사례를 다음과 같은 항목에 대해 검토하셨습니다.
++
+** link:best-practices-for-high-availability-groups.html["고가용성(HA) 그룹"]
+** link:best-practices-for-load-balancing.html["로드 밸런싱"]
+** link:best-practices-ilm.html["ILM 규칙 및 정책"]
+
+
+
+
+
+
+[[obtain-ip-addresses-and-set-up-vlan-interfaces]]
+=== IP 주소를 확보하고 VLAN 인터페이스를 설정합니다.
+
+HA 그룹을 구성하려면 ONTAP이 연결될 노드와 사용할 StorageGRID 네트워크를 알고 있어야 합니다. 또한 서브넷 CIDR, 게이트웨이 IP 주소 및 가상 IP(VIP) 주소에 입력해야 하는 값도 알고 있어야 합니다.
+
+가상 LAN을 사용하여 FabricPool 트래픽을 분리할 계획이라면 이미 VLAN 인터페이스를 구성한 상태여야 합니다. link:../admin/configure-vlan-interfaces.html["VLAN 인터페이스 구성"]을 참조하십시오.
+
+
+
+[[configure-identity-federation-and-sso]]
+=== ID 페더레이션 및 SSO 구성
+
+StorageGRID 시스템에 ID 페더레이션 또는 싱글 사인온(SSO)을 사용하려면 이러한 기능을 활성화해야 합니다. 또한 ONTAP가 사용할 테넌트 계정에 루트 액세스 권한이 필요한 페더레이션 그룹도 알고 있어야 합니다. 자세한 내용은 link:../admin/using-identity-federation.html["ID 페더레이션 사용"] 및 link:../admin/how-sso-works.html["싱글 사인온(SSO) 구성"]을 참조하십시오.
+
+
+
+[[obtain-and-configure-domain-names]]
+=== 도메인 이름 획득 및 구성
+
+* StorageGRID에 사용할 정규화된 도메인 이름(FQDN)을 알고 있습니다. 도메인 네임 서버(DNS) 항목은 이 FQDN을 마법사를 사용하여 생성하는 HA 그룹의 가상 IP(VIP) 주소에 매핑합니다. 을 참조하십시오. link:../fabricpool/configure-dns-server.html["DNS 서버 구성"]
+* S3 가상 호스팅 스타일 요청을 사용할 계획이라면 link:../admin/configuring-s3-api-endpoint-domain-names.html["구성된 S3 엔드포인트 도메인 이름"]. ONTAP는 기본적으로 경로 스타일 URL을 사용하지만 가상 호스팅 스타일 요청을 사용하는 것이 좋습니다.
+
+
+
+
+[[review-load-balancer-and-security-certificate-requirements]]
+=== 로드 밸런서 및 보안 인증서 요구 사항 검토
+
+StorageGRID 로드 밸런서를 사용할 계획이라면 일반 link:../admin/managing-load-balancing.html["로드 밸런싱 고려 사항"]을 검토하셨습니다. 업로드할 인증서 또는 인증서 생성에 필요한 값을 보유하고 있습니다.
+
+외부(타사) 로드 밸런싱 엔드포인트를 사용할 계획이라면 해당 로드 밸런서의 정규화된 도메인 이름(FQDN), 포트 및 인증서를 확보해야 합니다.
+
+
+
+[[confirm-ilm-storage-pool-configuration]]
+=== ILM 스토리지 풀 구성 확인
+
+StorageGRID 11.6 또는 이전 버전을 처음 설치한 경우 사용할 스토리지 풀이 이미 구성되어 있습니다. 일반적으로 ONTAP 데이터를 저장하는 데 사용할 각 StorageGRID 사이트마다 스토리지 풀을 생성해야 합니다.
+
+
+NOTE: StorageGRID 11.7 또는 11.8을 처음 설치한 경우에는 이 필수 조건이 적용되지 않습니다. 이러한 버전을 처음 설치할 때 각 사이트에 대한 스토리지 풀이 자동으로 생성됩니다.
+
+
+
+[[relationship-between-ontap-and-the-storagegrid-cloud-tier]]
+== ONTAP 과 StorageGRID 클라우드 계층 간의 관계
+
+FabricPool 마법사는 하나의 StorageGRID 테넌트, 하나의 액세스 키 세트 및 하나의 StorageGRID 버킷을 포함하는 단일 StorageGRID 클라우드 계층을 생성하는 과정을 안내합니다. 이 StorageGRID 클라우드 계층을 하나 이상의 ONTAP 로컬 계층에 연결할 수 있습니다.
+
+클러스터에서 단일 클라우드 티어를 여러 로컬 티어에 연결하는 것이 일반적인 권장 사항입니다. 하지만 요구 사항에 따라 단일 클러스터의 로컬 티어에 여러 버킷 또는 여러 StorageGRID 테넌트를 사용할 수도 있습니다. 서로 다른 버킷과 테넌트를 사용하면 ONTAP 로컬 티어 간의 데이터 및 데이터 액세스를 격리할 수 있지만 구성 및 관리가 다소 복잡해집니다.
+
+NetApp은 여러 클러스터에서 단일 클라우드 계층을 로컬 계층에 연결하는 것을 권장하지 않습니다.
+
+
+NOTE: StorageGRID를 NetApp MetroCluster™ 및 FabricPool Mirror와 함께 사용하는 모범 사례는 다음을 참조하십시오 https://www.netapp.com/pdf.html?item=/media/17239-tr4598pdf.pdf["TR-4598: FabricPool ONTAP 모범 사례"^].
+
+
+
+[[optional-use-a-different-bucket-for-each-local-tier]]
+=== 선택 사항: 각 로컬 계층에 다른 버킷 사용
+
+ONTAP 클러스터에서 로컬 계층에 여러 버킷을 사용하려면 ONTAP에서 StorageGRID 클라우드 계층을 두 개 이상 추가하십시오. 각 클라우드 계층은 동일한 HA 그룹, 로드 밸런서 엔드포인트, 테넌트 및 액세스 키를 공유하지만 서로 다른 컨테이너(StorageGRID 버킷)를 사용합니다. 다음 일반적인 단계를 따르십시오.
+
+. StorageGRID Grid Manager에서 첫 번째 클라우드 계층에 대한 FabricPool 설정 마법사를 완료합니다.
+. ONTAP System Manager에서 클라우드 계층을 추가하고 StorageGRID에서 다운로드한 파일을 사용하여 필요한 값을 제공하십시오.
+. StorageGRID Tenant Manager에서 마법사가 생성한 테넌트에 로그인한 다음 두 번째 버킷을 생성합니다.
+. FabricPool 마법사를 다시 완료합니다. 기존 HA 그룹, 로드 밸런서 엔드포인트 및 테넌트를 선택합니다. 그런 다음 수동으로 생성한 새 버킷을 선택합니다. 새 버킷에 대한 새 ILM 규칙을 생성하고 해당 규칙을 포함하는 ILM 정책을 활성화합니다.
+. ONTAP에서 두 번째 클라우드 계층을 추가하되 새 버킷 이름을 제공하십시오.
+
+
+
+
+[[optional-use-a-different-tenant-and-bucket-for-each-local-tier]]
+=== 선택 사항: 각 로컬 계층에 대해 서로 다른 테넌트와 버킷을 사용합니다
+
+ONTAP 클러스터의 로컬 계층에 대해 둘 이상의 테넌트와 서로 다른 액세스 키 세트를 사용하려면 ONTAP에서 둘 이상의 StorageGRID 클라우드 계층을 추가하십시오. 각 클라우드 계층은 동일한 HA 그룹과 로드 밸런서 엔드포인트를 공유하지만, 서로 다른 테넌트, 액세스 키 및 컨테이너(StorageGRID 버킷)를 사용합니다. 다음 일반적인 단계를 따르십시오.
+
+. StorageGRID Grid Manager에서 첫 번째 클라우드 계층에 대한 FabricPool 설정 마법사를 완료합니다.
+. ONTAP System Manager에서 클라우드 계층을 추가하고 StorageGRID에서 다운로드한 파일을 사용하여 필요한 값을 제공하십시오.
+. FabricPool 마법사를 다시 완료합니다. 기존 HA 그룹과 로드 밸런서 엔드포인트를 선택합니다. 새 테넌트와 버킷을 생성합니다. 새 버킷에 대한 새 ILM 규칙을 생성하고 해당 규칙을 포함하는 ILM 정책을 활성화합니다.
+. ONTAP에서 두 번째 클라우드 계층을 추가하되 새 액세스 키, 비밀 키 및 버킷 이름을 제공하십시오.
+

@@ -1,0 +1,86 @@
+---
+permalink: swnodes/index.html 
+sidebar: sidebar 
+keywords: about ubuntu, ubuntu overview, vnware, red hat enterprise linux, rhel, quick start 
+summary: Linux 또는 VMware StorageGRID 노드를 설치하려면 다음의 주요 단계를 따르십시오. 
+---
+= 소프트웨어 기반 노드에 StorageGRID를 설치하는 빠른 시작
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Linux 또는 VMware StorageGRID 노드를 설치하려면 다음의 주요 단계를 따르십시오.
+
+
+NOTE: "Linux"는 RHEL, Ubuntu 또는 Debian 배포판을 의미합니다. 지원되는 버전 목록은  https://imt.netapp.com/matrix/#welcome["NetApp 상호 운용성 매트릭스 툴(IMT)"^]을 참조하십시오.
+
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-1.png["하나"] 준비
+[role="quick-margin-list"]
+* link:../primer/storagegrid-architecture-and-network-topology.html["StorageGRID 아키텍처 및 네트워크 토폴로지"]에 대해 자세히 알아보십시오.
+* link:../network/index.html["StorageGRID 네트워킹"]의 구체적인 내용을 알아보세요.
+* 재료를 모으고 준비하세요 link:required-materials.html["필수 정보 및 자료"].
+* (VMware 전용) link:software-requirements.html["VMware vSphere 하이퍼바이저, vCenter 및 ESX 호스트"]을(를) 설치 및 구성합니다.
+* 필요한 link:cpu-and-ram-requirements.html["CPU 및 RAM"]을(를) 준비하세요.
+* link:storage-and-performance-requirements.html["스토리지 및 성능 요구 사항"]을(를) 제공하십시오.
+* (Linux 전용) link:how-host-wide-settings-change.html["Linux 서버 준비"] StorageGRID 노드를 호스팅할 시스템입니다.
+
+
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-2.png["둘"] 배포
+[role="quick-margin-para"]
+그리드 노드를 배포합니다. 그리드 노드를 배포하면 해당 노드는 StorageGRID 시스템의 일부로 생성되어 하나 이상의 네트워크에 연결됩니다.
+
+[role="quick-margin-list"]
+* (Linux 전용) 1단계에서 준비한 호스트에 소프트웨어 기반 그리드 노드를 배포하려면 Linux 명령줄과 link:creating-node-configuration-files.html["노드 구성 파일"]을 사용합니다.
+* (VMware 전용) VMware vSphere 웹 클라이언트, .vmdk 파일 및 .ovf 파일 템플릿 세트를 사용하여 1단계에서 준비한 서버에서 link:collecting-information-about-your-deployment-environment.html["소프트웨어 기반 노드를 가상 머신(VM)으로 배포합니다."]하십시오.
+* StorageGRID 어플라이언스 노드를 배포하려면  https://docs.netapp.com/us-en/storagegrid-appliances/installconfig/index.html["하드웨어 설치 빠른 시작"^]을 따르십시오.
+
+
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-3.png["3"] 구성
+[role="quick-margin-para"]
+모든 노드가 배포되면 Grid Manager를 사용하여 link:navigating-to-grid-manager.html["그리드를 구성하고 설치를 완료합니다"].
+
+
+
+[[automate-the-installation]]
+== 설치 자동화
+
+
+NOTE: "Linux"는 RHEL, Ubuntu 또는 Debian 배포판을 의미합니다. 지원되는 버전 목록은  https://imt.netapp.com/matrix/#welcome["NetApp 상호 운용성 매트릭스 툴(IMT)"^]을 참조하십시오.
+
+[role="tabbed-block"]
+====
+.Linux
+--
+시간을 절약하고 일관성을 유지하기 위해 StorageGRID 호스트 서비스 설치 및 그리드 노드 구성을 자동화할 수 있습니다.
+
+* Ansible, Puppet 또는 Chef와 같은 표준 오케스트레이션 프레임워크를 사용하여 다음을 자동화하십시오.
++
+** Linux 설치
+** 네트워킹 및 스토리지 구성
+** 컨테이너 엔진 및 StorageGRID 호스트 서비스 설치
+** 가상 그리드 노드 배포
+
+
++
+link:automating-installation-linux.html#automate-the-installation-and-configuration-of-the-storagegrid-host-service["StorageGRID 호스트 서비스의 설치 및 구성 자동화"]을 참조하십시오.
+
+* 그리드 노드를 배포한 후 link:automating-installation-linux.html#automate-the-configuration-of-storagegrid["StorageGRID 시스템의 구성을 자동화합니다."] 설치 아카이브에 제공된 Python 구성 스크립트를 사용하십시오.
+* https://docs.netapp.com/us-en/storagegrid-appliances/installconfig/automating-appliance-installation-and-configuration.html["어플라이언스 그리드 노드의 설치 및 구성을 자동화합니다."^]
+* StorageGRID 배포에 대한 고급 개발자라면 link:overview-of-installation-rest-api.html["설치 REST API"]을 사용하여 그리드 노드 설치를 자동화할 수 있습니다.
+
+
+--
+.VMware
+--
+시간을 절약하고 일관성을 유지하기 위해 그리드 노드의 배포 및 구성과 StorageGRID 시스템의 구성을 자동화할 수 있습니다.
+
+* link:automating-grid-node-deployment-in-vmware-vsphere.html#automate-grid-node-deployment["VMware vSphere를 사용하여 그리드 노드 배포 자동화"].
+* 그리드 노드를 배포한 후 link:automating-grid-node-deployment-in-vmware-vsphere.html#automate-the-configuration-of-storagegrid["StorageGRID 시스템의 구성을 자동화합니다."] 설치 아카이브에 제공된 Python 구성 스크립트를 사용하십시오.
+* https://docs.netapp.com/us-en/storagegrid-appliances/installconfig/automating-appliance-installation-and-configuration.html["어플라이언스 그리드 노드의 설치 및 구성을 자동화합니다."^]
+* StorageGRID 배포에 대한 고급 개발자라면 link:overview-of-installation-rest-api.html["설치 REST API"]을 사용하여 그리드 노드 설치를 자동화할 수 있습니다.
+
+
+--
+====

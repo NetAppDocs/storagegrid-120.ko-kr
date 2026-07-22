@@ -1,0 +1,434 @@
+---
+permalink: expand/gather-required-materials.html 
+sidebar: sidebar 
+keywords: expand, expansion, planning, storagegrid files, StorageGRID 
+summary: 확장 작업을 수행하기 전에 필요한 자재를 준비하고 새로운 하드웨어 및 네트워크를 설치하고 구성하십시오. 
+---
+= StorageGRID 시스템 확장 준비
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+확장 작업을 수행하기 전에 필요한 자재를 준비하고 새로운 하드웨어 및 네트워크를 설치하고 구성하십시오.
+
+[cols="1a,2a"]
+|===
+| 항목 | 참고 
+
+
+ a| 
+StorageGRID 설치 아카이브
+ a| 
+새로운 그리드 노드 또는 새 사이트를 추가하는 경우 StorageGRID 설치 아카이브를 다운로드하고 압축을 해제해야 합니다. 현재 그리드에서 실행 중인 버전과 동일한 버전을 사용해야 합니다.
+
+자세한 내용은 <<download-and-extract-install-files,StorageGRID 설치 파일 다운로드 및 압축 해제>>의 지침을 참조하십시오.
+
+*참고:* 기존 스토리지 노드에 새 스토리지 볼륨을 추가하거나 새 StorageGRID 어플라이언스를 설치하는 경우에는 파일을 다운로드할 필요가 없습니다.
+
+
+
+ a| 
+서비스 노트북
+ a| 
+서비스용 노트북에는 다음과 같은 사양이 있습니다.
+
+* 네트워크 포트
+* SSH 클라이언트(예: PuTTY)
+* link:../admin/web-browser-requirements.html["지원되는 웹 브라우저"]
+
+
+
+
+ a| 
+`Passwords.txt` 파일
+ a| 
+명령줄에서 그리드 노드에 액세스하는 데 필요한 암호가 포함되어 있습니다. 복구 패키지에 포함되어 있습니다.
+
+
+
+ a| 
+프로비저닝 암호
+ a| 
+암호는 StorageGRID 시스템이 처음 설치될 때 생성되어 문서화됩니다. 프로비저닝 암호는 해당  `Passwords.txt` 파일에 포함되어 있지 않습니다.
+
+
+
+ a| 
+StorageGRID 문서
+ a| 
+* link:../admin/index.html["StorageGRID 관리"]
+* https://library.netapp.com/ecm/ecm_download_file/ECMLP3351267["릴리스 노트"^]. NetApp 계정으로 로그인하거나 계정을 생성하여 릴리스 노트에 액세스해야 합니다.
+* link:../swnodes/index.html["사용하시는 플랫폼에 대한 설치 지침"]
+
+
+
+
+ a| 
+현재 사용 중인 플랫폼에 대한 문서
+ a| 
+지원되는 버전에 대한 자세한 내용은 https://imt.netapp.com/matrix/#welcome["상호 운용성 매트릭스 툴(IMT)"^]을 참조하십시오.
+
+|===
+
+
+[[download-and-extract-the-storagegrid-installation-files]]
+== StorageGRID 설치 파일 다운로드 및 압축 해제
+
+.[[download-and-extract-install-files]]
+새로운 그리드 노드 또는 새 사이트를 추가하기 전에 먼저 해당 StorageGRID 설치 아카이브를 다운로드하고 파일을 압축 해제해야 합니다.
+
+.이 작업 정보
+확장 작업은 현재 그리드에서 실행 중인 StorageGRID 버전을 사용하여 수행해야 합니다.
+
+.단계
+.  https://mysupport.netapp.com/site/products/all/details/storagegrid/downloads-tab["NetApp 다운로드: StorageGRID"^]로 이동합니다.
+. 현재 그리드에서 실행 중인 StorageGRID 버전을 선택하십시오.
+. NetApp 계정의 사용자 이름과 비밀번호로 로그인하세요.
+. 최종 사용자 라이선스 계약을 읽고 확인란을 선택한 다음 *Accept & Continue*를 선택하십시오.
+. 다운로드 페이지의 *StorageGRID 설치* 열에서 플랫폼에 맞는  `.tgz` 또는  `.zip` 파일을 선택합니다.
++
+설치 아카이브 파일에 표시된 버전은 현재 설치된 소프트웨어 버전과 일치해야 합니다.
+
++
+서비스용 노트북에서 Windows를 실행 중인 경우  `.zip` 파일을 사용하십시오.
+
++
+[cols="1a,2a"]
+|===
+| 플랫폼 | 설치 아카이브 
+
+
+ a| 
+RHEL
+| `StorageGRID-Webscale-_version_-RPM-_uniqueID_.zip` 
+`StorageGRID-Webscale-_version_-RPM-_uniqueID_.tgz` 
+
+
+ a| 
+우분투, 데비안 또는 어플라이언스
+| `StorageGRID-Webscale-_version_-DEB-_uniqueID_.zip` 
+`StorageGRID-Webscale-_version_-DEB-_uniqueID_.tgz` 
+
+
+ a| 
+VMware
+| `StorageGRID-Webscale-_version_-VMware-_uniqueID_.zip` 
+`StorageGRID-Webscale-_version_-VMware-_uniqueID_.tgz` 
+
+
+ a| 
+OpenStack/기타 하이퍼바이저
+ a| 
+OpenStack에서 기존 배포를 확장하려면 위에 나열된 지원되는 Linux 배포판 중 하나를 실행하는 가상 머신을 배포하고 Linux에 대한 적절한 지침을 따라야 합니다.
+
+|===
+. 압축 파일을 다운로드하고 압축을 해제합니다.
+. 사용 중인 플랫폼, 계획된 그리드 토폴로지, 그리고 StorageGRID 시스템 확장 방식을 고려하여 필요한 파일을 선택하려면 해당 플랫폼에 맞는 단계를 따르십시오.
++
+각 플랫폼에 대한 단계에 나열된 경로는 아카이브 파일에 의해 설치된 최상위 디렉터리를 기준으로 하는 상대 경로입니다.
+
+. RHEL 시스템을 확장하는 경우 적절한 파일을 선택하십시오.
+
+
+[cols="1a,1a"]
+|===
+| 경로 및 파일 이름 | 설명 
+
+
+| ./rpms/README  a| 
+StorageGRID 다운로드 파일에 포함된 모든 파일을 설명하는 텍스트 파일입니다.
+
+
+
+| ./rpms/NLF000000.txt  a| 
+제품에 대한 어떠한 지원 권한도 제공하지 않는 무료 라이선스입니다.
+
+
+
+| ./rpms/StorageGRID-Webscale-Images-_version_-SHA.rpm  a| 
+RHEL 호스트에 StorageGRID 노드 이미지를 설치하기 위한 RPM 패키지입니다.
+
+
+
+| ./rpms/StorageGRID-Webscale-Service-_version_-SHA.rpm  a| 
+RHEL 호스트에 StorageGRID 호스트 서비스를 설치하기 위한 RPM 패키지입니다.
+
+
+
+| 배포 스크립팅 도구 | 설명 
+
+
+| ./rpms/configure-storagegrid.py  a| 
+StorageGRID 시스템 구성을 자동화하는 데 사용되는 Python 스크립트입니다.
+
+
+
+| ./rpms/configure-sga.py  a| 
+StorageGRID 어플라이언스의 구성을 자동화하는 데 사용되는 Python 스크립트입니다.
+
+
+
+| ./rpms/configure-storagegrid.sample.json  a| 
+ `configure-storagegrid.py` 스크립트와 함께 사용할 수 있는 예제 구성 파일입니다.
+
+
+
+| ./rpms/storagegrid-ssoauth.py  a| 
+싱글 사인온(SSO)이 활성화된 경우 그리드 관리 API에 로그인하는 데 사용할 수 있는 Python 스크립트 예제입니다. 이 스크립트는 Ping Federate 통합에도 사용할 수 있습니다.
+
+
+
+| ./rpms/configure-storagegrid.blank.json  a| 
+ `configure-storagegrid.py` 스크립트와 함께 사용할 빈 구성 파일입니다.
+
+
+
+| ./rpms/extras/ansible  a| 
+StorageGRID 컨테이너 배포를 위해 RHEL 호스트를 구성하는 Ansible 역할 및 플레이북 예시입니다. 필요에 따라 역할 또는 플레이북을 사용자 지정할 수 있습니다.
+
+
+
+| ./rpms/storagegrid-ssoauth-azure.py  a| 
+Active Directory 또는 Ping Federate를 사용하여 단일 로그인(SSO)이 활성화된 경우 그리드 관리 API에 로그인하는 데 사용할 수 있는 Python 스크립트 예제입니다.
+
+
+
+| ./rpms/storagegrid-ssoauth-azure.js  a| 
+이 스크립트는 함께 실행되는  `storagegrid-ssoauth-azure.py`Python 스크립트에서 호출되어 Azure와의 SSO 상호 작용을 수행합니다.
+
+
+
+| ./rpms/extras/api-schemas  a| 
+StorageGRID에 대한 API 스키마.
+
+*참고*: 업그레이드를 수행하기 전에, 업그레이드 호환성 테스트를 위한 비프로덕션 StorageGRID 환경이 없는 경우, 이러한 스키마를 사용하여 StorageGRID 관리 API를 사용하도록 작성한 코드가 새 StorageGRID 릴리스와 호환되는지 확인할 수 있습니다.
+
+|===
+. Ubuntu 또는 Debian 시스템을 확장하는 경우 적절한 파일을 선택하십시오.
+
+
+[cols="1a,1a"]
+|===
+| 경로 및 파일 이름 | 설명 
+
+
+| ./debs/README  a| 
+StorageGRID 다운로드 파일에 포함된 모든 파일을 설명하는 텍스트 파일입니다.
+
+
+
+| ./debs/NLF000000.txt  a| 
+테스트 및 개념 증명 배포에 사용할 수 있는 비프로덕션 NetApp 라이선스 파일입니다.
+
+
+
+| ./debs/storagegrid-webscale-images-version-SHA.deb  a| 
+Ubuntu 또는 Debian 호스트에 StorageGRID 노드 이미지를 설치하기 위한 DEB 패키지입니다.
+
+
+
+| ./debs/storagegrid-webscale-images-version-SHA.deb.md5  a| 
+파일의 MD5 체크섬 `/debs/storagegrid-webscale-images-version-SHA.deb`입니다.
+
+
+
+| ./debs/storagegrid-webscale-service-version-SHA.deb  a| 
+Ubuntu 또는 Debian 호스트에 StorageGRID 호스트 서비스를 설치하기 위한 DEB 패키지입니다.
+
+
+
+| 배포 스크립팅 도구 | 설명 
+
+
+| ./debs/configure-storagegrid.py  a| 
+StorageGRID 시스템 구성을 자동화하는 데 사용되는 Python 스크립트입니다.
+
+
+
+| ./debs/configure-sga.py  a| 
+StorageGRID 어플라이언스의 구성을 자동화하는 데 사용되는 Python 스크립트입니다.
+
+
+
+| ./debs/storagegrid-ssoauth.py  a| 
+싱글 사인온(SSO)이 활성화된 경우 그리드 관리 API에 로그인하는 데 사용할 수 있는 Python 스크립트 예제입니다. 이 스크립트는 Ping Federate 통합에도 사용할 수 있습니다.
+
+
+
+| ./debs/configure-storagegrid.sample.json  a| 
+ `configure-storagegrid.py` 스크립트와 함께 사용할 수 있는 예제 구성 파일입니다.
+
+
+
+| ./debs/configure-storagegrid.blank.json  a| 
+ `configure-storagegrid.py` 스크립트와 함께 사용할 빈 구성 파일입니다.
+
+
+
+| ./debs/extras/ansible  a| 
+StorageGRID 컨테이너 배포를 위해 Ubuntu 또는 Debian 호스트를 구성하는 Ansible 역할 및 플레이북 예시입니다. 필요에 따라 역할 또는 플레이북을 사용자 지정할 수 있습니다.
+
+
+
+| ./debs/storagegrid-ssoauth-azure.py  a| 
+Active Directory 또는 Ping Federate를 사용하여 단일 로그인(SSO)이 활성화된 경우 그리드 관리 API에 로그인하는 데 사용할 수 있는 Python 스크립트 예제입니다.
+
+
+
+| ./debs/storagegrid-ssoauth-azure.js  a| 
+이 스크립트는 함께 실행되는  `storagegrid-ssoauth-azure.py`Python 스크립트에서 호출되어 Azure와의 SSO 상호 작용을 수행합니다.
+
+
+
+| ./debs/extras/api-schemas  a| 
+StorageGRID에 대한 API 스키마.
+
+*참고*: 업그레이드를 수행하기 전에, 업그레이드 호환성 테스트를 위한 비프로덕션 StorageGRID 환경이 없는 경우, 이러한 스키마를 사용하여 StorageGRID 관리 API를 사용하도록 작성한 코드가 새 StorageGRID 릴리스와 호환되는지 확인할 수 있습니다.
+
+|===
+. VMware 시스템을 확장하는 경우 적절한 파일을 선택하십시오.
+
+
+[cols="1a,1a"]
+|===
+| 경로 및 파일 이름 | 설명 
+
+
+| ./vsphere/README  a| 
+StorageGRID 다운로드 파일에 포함된 모든 파일을 설명하는 텍스트 파일입니다.
+
+
+
+| ./vsphere/NLF000000.txt  a| 
+제품에 대한 어떠한 지원 권한도 제공하지 않는 무료 라이선스입니다.
+
+
+
+| ./vsphere/NetApp-SG-version-SHA.vmdk  a| 
+그리드 노드 가상 머신을 생성하기 위한 템플릿으로 사용되는 가상 머신 디스크 파일입니다.
+
+
+
+| ./vsphere/vsphere-primary-admin.ovf ./vsphere/vsphere-primary-admin.mf  a| 
+기본 관리 노드를 배포하기 위한 Open Virtualization Format 템플릿 파일((`.ovf`)과 매니페스트 파일((`.mf`)입니다.
+
+
+
+| ./vsphere/vsphere-non-primary-admin.ovf ./vsphere/vsphere-non-primary-admin.mf  a| 
+기본이 아닌 관리 노드를 배포하기 위한 템플릿 파일((`.ovf`)과 매니페스트 파일((`.mf`)입니다.
+
+
+
+| ./vsphere/vsphere-gateway.ovf ./vsphere/vsphere-gateway.mf  a| 
+게이트웨이 노드를 배포하기 위한 템플릿 파일 (`.ovf`) 및 매니페스트 파일 (`.mf`)입니다.
+
+
+
+| ./vsphere/vsphere-storage.ovf ./vsphere/vsphere-storage.mf  a| 
+가상 머신 기반 스토리지 노드를 배포하기 위한 템플릿 파일((`.ovf`)과 매니페스트 파일((`.mf`)입니다.
+
+
+
+| 배포 스크립팅 도구 | 설명 
+
+
+| ./vsphere/deploy-vsphere-ovftool.sh  a| 
+가상 그리드 노드 배포를 자동화하는 데 사용되는 Bash 셸 스크립트입니다.
+
+
+
+| ./vsphere/deploy-vsphere-ovftool-sample.ini  a| 
+ `deploy-vsphere-ovftool.sh` 스크립트와 함께 사용할 수 있는 예제 구성 파일입니다.
+
+
+
+| ./vsphere/configure-storagegrid.py  a| 
+StorageGRID 시스템 구성을 자동화하는 데 사용되는 Python 스크립트입니다.
+
+
+
+| ./vsphere/configure-sga.py  a| 
+StorageGRID 어플라이언스의 구성을 자동화하는 데 사용되는 Python 스크립트입니다.
+
+
+
+| ./vsphere/storagegrid-ssoauth.py  a| 
+싱글 사인온(SSO)이 활성화된 경우 그리드 관리 API에 로그인하는 데 사용할 수 있는 Python 스크립트 예제입니다. 이 스크립트는 Ping Federate 통합에도 사용할 수 있습니다.
+
+
+
+| ./vsphere/configure-storagegrid.sample.json  a| 
+ `configure-storagegrid.py` 스크립트와 함께 사용할 수 있는 예제 구성 파일입니다.
+
+
+
+| ./vsphere/configure-storagegrid.blank.json  a| 
+ `configure-storagegrid.py` 스크립트와 함께 사용할 빈 구성 파일입니다.
+
+
+
+| ./vsphere/storagegrid-ssoauth-azure.py  a| 
+Active Directory 또는 Ping Federate를 사용하여 단일 로그인(SSO)이 활성화된 경우 그리드 관리 API에 로그인하는 데 사용할 수 있는 Python 스크립트 예제입니다.
+
+
+
+| ./vsphere/storagegrid-ssoauth-azure.js  a| 
+이 스크립트는 함께 실행되는  `storagegrid-ssoauth-azure.py`Python 스크립트에서 호출되어 Azure와의 SSO 상호 작용을 수행합니다.
+
+
+
+| ./vsphere/extras/api-schemas  a| 
+StorageGRID에 대한 API 스키마.
+
+*참고*: 업그레이드를 수행하기 전에, 업그레이드 호환성 테스트를 위한 비프로덕션 StorageGRID 환경이 없는 경우, 이러한 스키마를 사용하여 StorageGRID 관리 API를 사용하도록 작성한 코드가 새 StorageGRID 릴리스와 호환되는지 확인할 수 있습니다.
+
+|===
+. StorageGRID 어플라이언스 기반 시스템을 확장하는 경우 적절한 파일을 선택하십시오.
+
+
+
+NOTE: 어플라이언스 설치 시, 네트워크 트래픽을 피해야 하는 경우에만 이 파일들이 필요합니다. 어플라이언스는 복구 절차를 수행하는 관리 노드에서 필요한 파일을 다운로드할 수 있습니다.
+
+[cols="1a,1a"]
+|===
+| 경로 및 파일 이름 | 설명 
+
+
+| ./debs/storagegrid-webscale-images-version-SHA.deb  a| 
+StorageGRID 노드 이미지를 어플라이언스에 설치하기 위한 DEB 패키지입니다.
+
+
+
+| ./debs/storagegrid-webscale-images-version-SHA.deb.md5  a| 
+파일의 MD5 체크섬 `/debs/storagegridwebscale-
+images-version-SHA.deb`입니다.
+
+|===
+
+
+[[verify-hardware-and-networking]]
+== 하드웨어 및 네트워킹 확인
+
+StorageGRID 시스템 확장을 시작하기 전에 다음 사항을 확인하십시오.
+
+* 새로운 그리드 노드 또는 새로운 사이트를 지원하는 데 필요한 하드웨어가 설치 및 구성되었습니다.
+* 모든 새 노드는 기존 노드 및 새 노드 모두와 양방향 통신 경로를 가져야 합니다(그리드 네트워크의 필수 요건). 특히, 확장 시 추가하는 새 노드와 기본 관리 노드 간에 다음 TCP 포트가 열려 있는지 확인하십시오.
++
+** 1055
+** 7443
+** 8011
+** 10342
+
+
++
+link:../network/internal-grid-node-communications.html["내부 그리드 노드 통신"]을 참조하십시오.
+
+* 기본 관리 노드는 StorageGRID 시스템을 호스팅하도록 설계된 모든 확장 서버와 통신할 수 있습니다.
+* 새 노드 중 하나라도 이전에 사용하지 않은 서브넷의 그리드 네트워크 IP 주소를 가지고 있다면, 이미 link:updating-subnets-for-grid-network.html["새 서브넷을 추가했습니다."] 그리드 네트워크 서브넷 목록에 추가한 것입니다. 그렇지 않으면 확장을 취소하고 새 서브넷을 추가한 후 절차를 다시 시작해야 합니다.
+* 현재 그리드 네트워크에서 그리드 노드 간 또는 StorageGRID 사이트 간에 네트워크 주소 변환(NAT)을 사용하지 않습니다. 그리드 네트워크에 사설 IPv4 주소를 사용하는 경우, 해당 주소는 모든 사이트의 모든 그리드 노드에서 직접 라우팅 가능해야 합니다. 공용 네트워크 세그먼트를 통해 그리드 네트워크를 연결하기 위해 NAT를 사용하는 것은 그리드의 모든 노드에 투명한 터널링 애플리케이션을 사용하는 경우에만 지원됩니다. 즉, 그리드 노드는 공용 IP 주소를 알 필요가 없습니다.
++
+이 NAT 제한은 그리드 노드 및 그리드 네트워크에만 적용됩니다. 필요에 따라 외부 클라이언트와 그리드 노드 간에 NAT를 사용할 수 있습니다. 예를 들어 게이트웨이 노드에 공용 IP 주소를 제공하는 데 사용할 수 있습니다.
+
+

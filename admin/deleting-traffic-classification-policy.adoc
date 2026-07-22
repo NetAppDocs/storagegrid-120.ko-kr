@@ -1,0 +1,49 @@
+---
+permalink: admin/deleting-traffic-classification-policy.html 
+sidebar: sidebar 
+keywords: delete traffic classification policy 
+summary: 트래픽 분류 정책이 더 이상 필요하지 않으면 삭제할 수 있습니다. 
+---
+= StorageGRID 트래픽 분류 정책을 삭제합니다
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+더 이상 필요하지 않은 트래픽 분류 정책은 삭제할 수 있습니다. 삭제된 정책은 복구할 수 없으므로 올바른 정책을 삭제했는지 확인하십시오.
+
+.시작하기 전에
+* 현재 Grid Manager에 link:../admin/web-browser-requirements.html["지원되는 웹 브라우저"]을(를) 사용하여 로그인되어 있습니다.
+* 다음이 있습니다. link:admin-group-permissions.html["루트 액세스 권한"]
+
+
+.단계
+. *구성* > *네트워크* > *트래픽 분류*를 선택하십시오.
++
+트래픽 분류 정책 페이지가 표시되며 기존 정책들이 표 형식으로 나열됩니다.
+
+. 작업 메뉴 또는 세부 정보 페이지를 사용하여 정책을 삭제합니다.
++
+[role="tabbed-block"]
+====
+.작업 메뉴
+--
+.. 해당 정책의 확인란을 선택합니다.
+.. * 작업 * > * 제거 * 를 선택합니다.
+
+
+--
+.정책 세부 정보 페이지
+--
+.. 정책 이름을 선택합니다.
+.. 정책 이름 옆에 있는 *제거* 버튼을 선택합니다.
+
+
+--
+====
+. 정책을 삭제하려면 *예*를 선택하여 확인하십시오.
++
+해당 정책이 삭제되었습니다.
+
+

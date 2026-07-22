@@ -1,0 +1,178 @@
+---
+permalink: admin/configuring-client-connections.html 
+sidebar: sidebar 
+keywords: s3 connection, connect to storagegrid, s3 setup wizard 
+summary: 그리드 관리자는 S3 클라이언트 애플리케이션이 데이터를 저장하고 검색하기 위해 StorageGRID 시스템에 연결하는 방식을 제어하는 구성 옵션을 관리합니다. 
+---
+= StorageGRID에 대한 S3 클라이언트 연결을 구성합니다
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+그리드 관리자는 S3 클라이언트 애플리케이션이 데이터를 저장하고 검색하기 위해 StorageGRID 시스템에 연결하는 방식을 제어하는 구성 옵션을 관리합니다.
+
+
+TIP: Swift 관련 세부 정보는 이 버전의 문서 사이트에서 삭제되었습니다. 을 참조하십시오 https://docs.netapp.com/us-en/storagegrid-118/admin/configuring-client-connections.html["StorageGRID 11.8: S3 및 Swift 클라이언트 연결 구성"^].
+
+
+
+[[configuration-tasks]]
+== 구성 작업
+
+. 클라이언트 애플리케이션이 StorageGRID에 연결하는 방법에 따라 StorageGRID에서 사전 요구 사항 작업을 수행합니다.
+
+
+[role="tabbed-block"]
+====
+.필수 작업
+--
+다음 사항을 확보해야 합니다.
+
+* IP 주소
+* 도메인 이름
+* SSL 인증서
+
+
+--
+.선택적 작업
+--
+선택적으로 구성합니다.
+
+* ID 페더레이션
+* SSO
+
+
+--
+====
+. StorageGRID를 사용하여 애플리케이션이 그리드에 연결하는 데 필요한 값을 가져오세요. S3 설정 마법사를 사용하거나 각 StorageGRID 엔티티를 수동으로 구성할 수 있습니다. +
+
+
+[role="tabbed-block"]
+====
+.S3 설정 마법사 사용
+--
+S3 설정 마법사의 단계를 따르십시오.
+
+--
+.수동으로 구성
+--
+. 고가용성 그룹 생성
+. 로드 밸런서 엔드포인트 생성
+. 테넌트 계정 생성
+. 버킷 및 액세스 키 생성
+. ILM 규칙 및 정책 구성
+
+
+--
+====
+. S3 애플리케이션을 사용하여 StorageGRID에 대한 연결을 완료합니다. 사용할 도메인 이름에 IP 주소를 연결하려면 DNS 항목을 생성하십시오.
++
+필요에 따라 추가적인 애플리케이션 설정을 수행하십시오.
+
+. 애플리케이션 및 StorageGRID에서 지속적인 작업을 수행하여 시간 경과에 따라 오브젝트 스토리지를 관리하고 모니터링합니다.
+
+
+
+
+[[information-needed-to-attach-storagegrid-to-a-client-application]]
+== 클라이언트 애플리케이션에 StorageGRID를 연결하는 데 필요한 정보
+
+StorageGRID를 S3 클라이언트 애플리케이션에 연결하기 전에 StorageGRID에서 구성 단계를 수행하고 특정 값을 얻어야 합니다.
+
+
+
+[[what-values-do-i-need]]
+=== 어떤 값이 필요합니까?
+
+다음 표는 StorageGRID에서 구성해야 하는 값과 해당 값이 S3 애플리케이션 및 DNS 서버에서 사용되는 위치를 보여 줍니다.
+
+[cols="1a,1a,1a"]
+|===
+| 가치 | 값이 구성된 위치 | 값이 사용되는 곳 
+
+
+ a| 
+가상 IP(VIP) 주소
+ a| 
+StorageGRID > HA 그룹
+ a| 
+DNS 항목
+
+
+
+ a| 
+포트
+ a| 
+StorageGRID > 로드 밸런서 엔드포인트
+ a| 
+클라이언트 애플리케이션
+
+
+
+ a| 
+SSL 인증서
+ a| 
+StorageGRID > 로드 밸런서 엔드포인트
+ a| 
+클라이언트 애플리케이션
+
+
+
+ a| 
+서버 이름(FQDN)
+ a| 
+StorageGRID > 로드 밸런서 엔드포인트
+ a| 
+* 클라이언트 애플리케이션
+* DNS 항목
+
+
+
+
+ a| 
+S3 액세스 키 ID 및 비밀 액세스 키
+ a| 
+StorageGRID > 테넌트 및 버킷
+ a| 
+클라이언트 애플리케이션
+
+
+
+ a| 
+버킷/컨테이너 이름
+ a| 
+StorageGRID > 테넌트 및 버킷
+ a| 
+클라이언트 애플리케이션
+
+|===
+
+
+[[how-do-i-get-these-values]]
+=== 이 값을 어떻게 얻을 수 있습니까?
+
+필요에 따라 다음 두 가지 방법 중 하나를 사용하여 필요한 정보를 얻을 수 있습니다.
+
+* *link:use-s3-setup-wizard.html["S3 설정 마법사"]를 사용하세요.* S3 설정 마법사는 StorageGRID에서 필요한 값을 빠르게 구성하는 데 도움을 주며, S3 애플리케이션을 구성할 때 사용할 수 있는 하나 또는 두 개의 파일을 출력합니다. 마법사는 필요한 단계를 안내하고 설정이 StorageGRID 모범 사례를 준수하는지 확인하는 데 도움을 줍니다.
++
+
+NOTE: S3 애플리케이션을 구성하는 경우, 특별한 요구 사항이 있거나 구현에 상당한 사용자 지정이 필요한 경우가 아니라면 S3 설정 마법사를 사용하는 것이 좋습니다.
+
+* *link:../fabricpool/use-fabricpool-setup-wizard.html["FabricPool 설정 마법사"]를 사용하세요.* S3 설정 마법사와 마찬가지로, FabricPool 설정 마법사는 필요한 값을 신속하게 구성하는 데 도움이 되며, ONTAP에서 FabricPool 클라우드 계층을 구성할 때 사용할 수 있는 파일을 출력합니다.
++
+
+NOTE: StorageGRID를 FabricPool 클라우드 계층의 객체 스토리지 시스템으로 사용하려는 경우, 특별한 요구 사항이 있거나 구현에 상당한 사용자 지정이 필요한 경우가 아니라면 FabricPool 설정 마법사를 사용하는 것이 좋습니다.
+
+* *항목을 수동으로 구성합니다*. S3 애플리케이션에 연결하고 S3 설정 마법사를 사용하지 않으려는 경우 구성을 수동으로 수행하여 필요한 값을 얻을 수 있습니다. 다음 단계를 따르십시오.
++
+.. S3 애플리케이션에 사용할 고가용성(HA) 그룹을 구성하십시오. link:configure-high-availability-group.html["고가용성 그룹 구성"]을 참조하십시오.
+.. S3 애플리케이션에서 사용할 로드 밸런서 엔드포인트를 생성합니다. link:configuring-load-balancer-endpoints.html["로드 밸런서 엔드포인트 구성"]을 참조하십시오.
+.. S3 애플리케이션에서 사용할 테넌트 계정을 생성합니다. link:creating-tenant-account.html["테넌트 계정 생성"]을 참조하십시오.
+.. S3 테넌트의 경우 테넌트 계정에 로그인하여 애플리케이션에 액세스할 각 사용자에 대한 액세스 키 ID와 비밀 액세스 키를 생성합니다. link:../tenant/creating-your-own-s3-access-keys.html["액세스 키 생성"]을 참조하십시오.
+.. 테넌트 계정 내에 하나 이상의 S3 버킷을 생성합니다. S3에 대한 자세한 내용은 link:../tenant/creating-s3-bucket.html["S3 버킷 생성"]을 참조하십시오.
+.. 새 테넌트 또는 버킷/컨테이너에 속하는 객체에 대한 특정 배치 지침을 추가하려면 새 ILM 규칙을 생성하고 해당 규칙을 사용하도록 새 ILM 정책을 활성화하십시오. 자세한 내용은 link:../ilm/access-create-ilm-rule-wizard.html["ILM 규칙 생성"] 및 link:../ilm/creating-ilm-policy.html["ILM 정책 생성"]을 참조하십시오.
+
+
+

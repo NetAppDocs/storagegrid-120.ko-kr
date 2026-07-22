@@ -1,0 +1,29 @@
+---
+section: upgrade
+title: "${post_edited_translations.segment}"
+entries:
+- title: 업그레이드하기 전에
+  pdf-filename: "${post_edited_translations.segment}"
+  url: "/upgrade/index.html"
+- title: 업그레이드 계획 및 준비
+  entries:
+  - title: 업그레이드 완료 예상 시간
+    url: "/upgrade/estimating-time-to-complete-upgrade.html"
+  - title: 업그레이드 중 시스템에 미치는 영향
+    url: "/upgrade/how-your-system-is-affected-during-upgrade.html"
+  - title: 설치된 StorageGRID 버전 확인
+    url: "/upgrade/verifying-installed-version-of-storagegrid.html"
+  - title: "${post_edited_translations.segment}"
+    url: "/upgrade/obtaining-required-materials-for-software-upgrade.html"
+  - title: 시스템 확인
+    url: "/upgrade/checking-systems-condition-before-upgrading-software.html"
+- title: 소프트웨어 업그레이드
+  entries:
+  - title: 빠른 시작 업그레이드
+    url: "/upgrade/upgrade-workflow.html"
+  - title: 'Linux: RPM 또는 DEB 패키지 다운로드 및 설치'
+    url: "/upgrade/linux-installing-rpm-or-deb-package-on-all-hosts.html"
+  - title: 업그레이드 수행
+    url: "/upgrade/performing-upgrade.html"
+- title: 업그레이드 문제 해결
+  url: "/upgrade/troubleshooting-upgrade-issues.html"

@@ -1,0 +1,171 @@
+---
+permalink: monitor/access-snmp-mib.html 
+sidebar: sidebar 
+keywords: mib, snmp, monitoring 
+summary: MIB 파일에는 그리드의 노드에 대한 관리 리소스 및 서비스 속성에 대한 정의와 정보가 포함되어 있습니다. StorageGRID의 개체 및 알림을 정의하는 MIB 파일에 액세스할 수 있습니다. 이러한 파일은 그리드 모니터링에 유용합니다. 
+---
+= StorageGRID MIB 파일에 액세스
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+MIB 파일에는 그리드의 노드에 대한 관리 리소스 및 서비스 속성에 대한 정의와 정보가 포함되어 있습니다. StorageGRID의 개체 및 알림을 정의하는 MIB 파일에 액세스할 수 있습니다. 이러한 파일은 그리드 모니터링에 유용합니다.
+
+SNMP 및 MIB 파일에 대한 자세한 내용은 link:using-snmp-monitoring.html["SNMP 모니터링 사용"]을 참조하십시오.
+
+
+
+[[access-mib-files]]
+== MIB 파일 액세스
+
+MIB 파일에 접근하려면 다음 단계를 따르십시오.
+
+.단계
+. [구성] > [모니터링] > [SNMP 에이전트]를 선택하십시오.
+. SNMP 에이전트 페이지에서 다운로드할 파일을 선택하십시오.
++
+** *NETAPP-STORAGEGRID-MIB.txt*: 모든 관리 노드에서 접근 가능한 경고 테이블 및 알림(트랩)을 정의합니다.
+** *ES-NETAPP-06-MIB.mib*: E-Series 기반 어플라이언스에 대한 객체 및 알림을 정의합니다.
+** *MIB_1_10.zip*: BMC 인터페이스를 사용하는 어플라이언스에 대한 객체 및 알림을 정의합니다.
++
+
+TIP: StorageGRID 노드의 다음 위치에서도 MIB 파일에 액세스할 수 있습니다. `/usr/share/snmp/mibs`
+
+
+
+. MIB 파일에서 StorageGRID OID를 추출하려면 다음을 수행합니다.
++
+.. StorageGRID MIB의 루트에 대한 OID를 가져옵니다.
++
+`root@user-adm1:~ # snmptranslate -On -IR storagegrid`
+
++
+결과: `.1.3.6.1.4.1.789.28669` (`28669` 는 항상 StorageGRID의 OID입니다)
+
+.. 전체 트리에서 StorageGRID OID를 검색합니다( `paste`줄 결합에 사용).
++
+`root@user-adm1:~ # snmptranslate -Tso | paste -d " " - - | grep 28669`
+
++
+
+TIP: 이  `snmptranslate` 명령어에는 MIB를 탐색하는 데 유용한 다양한 옵션이 있습니다. 이 명령어는 모든 StorageGRID 노드에서 사용할 수 있습니다.
+
+
+
+
+
+
+
+[[mib-file-contents]]
+== MIB 파일 내용
+
+모든 객체는 StorageGRID OID 아래에 있습니다.
+
+[cols="1a,1a,2a"]
+|===
+| 객체 이름 | 객체 ID(OID) | 설명 
+
+
+| .iso.org.dod.internet. + private.enterprises. + netapp.storagegrid | .1.3.6.1.4.1.789.28669  a| 
+NetApp StorageGRID 엔티티용 MIB 모듈입니다.
+
+|===
+
+
+[[mib-objects]]
+== MIB 객체
+
+[cols="1a,1a,1a,1a,1a,2a"]
+|===
+| 객체 이름 | 객체 ID(OID) | 유형 | 액세스 | MIB 모듈 | 설명 
+
+
+| activeAlertCount | .1.3.6.1.4.1. + 789.28669.1.3  a| 
+Integer32
+ a| 
+읽기 전용
+ a| 
+NETAPP-STORAGEGRID-MIB
+ a| 
+activeAlertTable의 활성 알림 수입니다.
+
+
+
+| activeAlertTable | .1.3.6.1.4.1. + 789.28669.1.4  a| 
+ActiveAlertEntry의 시퀀스
+ a| 
+접근 불가
+ a| 
+NETAPP-STORAGEGRID-MIB
+ a| 
+StorageGRID의 활성 알림 표입니다.
+
+
+
+| activeAlertEntry | .1.3.6.1.4.1. + 789.28669.1.4.1  a| 
+순서
+ a| 
+접근 불가
+ a| 
+NETAPP-STORAGEGRID-MIB
+ a| 
+알림 ID별로 색인화된 단일 StorageGRID 알림입니다.
+
+
+
+| activeAlertId | .1.3.6.1.4.1. + 789.28669.1.4.1.1  a| 
+옥텟 문자열
+ a| 
+읽기 전용
+ a| 
+NETAPP-STORAGEGRID-MIB
+ a| 
+알림 ID입니다. 현재 활성화된 알림 목록 내에서만 고유합니다.
+
+
+
+| activeAlertName | .1.3.6.1.4.1. + 789.28669.1.4.1.2  a| 
+옥텟 문자열
+ a| 
+읽기 전용
+ a| 
+NETAPP-STORAGEGRID-MIB
+ a| 
+알림의 이름입니다.
+
+
+
+| activeAlertInstance | .1.3.6.1.4.1. + 789.28669.1.4.1.3  a| 
+옥텟 문자열
+ a| 
+읽기 전용
+ a| 
+NETAPP-STORAGEGRID-MIB
+ a| 
+경고를 발생시킨 엔티티의 이름(일반적으로 노드 이름).
+
+
+
+| activeAlertSeverity | .1.3.6.1.4.1. + 789.28669.1.4.1.4  a| 
+옥텟 문자열
+ a| 
+읽기 전용
+ a| 
+NETAPP-STORAGEGRID-MIB
+ a| 
+경보의 심각도.
+
+
+
+| activeAlertStartTime | .1.3.6.1.4.1. + 789.28669.1.4.1.5  a| 
+날짜 및 시간
+ a| 
+읽기 전용
+ a| 
+NETAPP-STORAGEGRID-MIB
+ a| 
+경보가 발생한 시간.
+
+|===

@@ -1,0 +1,137 @@
+---
+section: ilm
+title: ILM을 사용하여 객체 관리
+entries:
+- title: ILM 사용
+  pdf-filename: ILM으로 StorageGRID 객체 관리
+  url: "/ilm/index.html"
+- title: ILM 및 객체 수명 주기
+  entries:
+  - title: ILM이 객체의 수명 주기 전반에 걸쳐 작동하는 방식
+    url: "/ilm/how-ilm-operates-throughout-objects-life.html"
+  - title: 오브젝트 수집 방법
+    entries:
+    - title: 수집 옵션
+      url: "/ilm/data-protection-options-for-ingest.html"
+    - title: 수집 옵션의 장점, 단점 및 제한 사항
+      url: "/ilm/advantages-disadvantages-of-ingest-options.html"
+  - title: 객체 저장 방식(복제 또는 소거 코딩)
+    entries:
+    - title: 복제란 무엇입니까
+      url: "/ilm/what-replication-is.html"
+    - title: 단일 복사본 복제를 사용해서는 안 되는 이유
+      url: "/ilm/why-you-should-not-use-single-copy-replication.html"
+    - title: 이레이저 코딩이란 무엇입니까
+      url: "/ilm/what-erasure-coding-is.html"
+    - title: 소거 부호화 방식이란 무엇인가요?
+      url: "/ilm/what-erasure-coding-schemes-are.html"
+    - title: 소거 코딩의 장점, 단점 및 요구 사항
+      url: "/ilm/advantages-disadvantages-and-requirements-for-ec.html"
+  - title: 오브젝트 보존 기간 결정 방법
+    url: "/ilm/how-object-retention-is-determined.html"
+  - title: 객체가 삭제되는 방법
+    url: "/ilm/how-objects-are-deleted.html"
+- title: 스토리지 등급 생성 및 할당
+  url: "/ilm/creating-and-assigning-storage-grades.html"
+- title: 스토리지 풀 사용
+  entries:
+  - title: 스토리지 풀이란 무엇인가
+    url: "/ilm/what-storage-pool-is.html"
+  - title: 스토리지 풀 생성 지침
+    url: "/ilm/guidelines-for-creating-storage-pools.html"
+  - title: 사이트 손실 방지 기능 활성화
+    url: "/ilm/using-multiple-storage-pools-for-cross-site-replication.html"
+  - title: 스토리지 풀 생성
+    url: "/ilm/creating-storage-pool.html"
+  - title: 스토리지 풀 세부 정보 보기
+    url: "/ilm/viewing-storage-pool-details.html"
+  - title: 스토리지 풀 편집
+    url: "/ilm/editing-storage-pool.html"
+  - title: 스토리지 풀 제거
+    url: "/ilm/removing-storage-pool.html"
+- title: 클라우드 스토리지 풀 사용
+  entries:
+  - title: 클라우드 스토리지 풀이란 무엇인가요?
+    url: "/ilm/what-cloud-storage-pool-is.html"
+  - title: 클라우드 스토리지 풀 객체의 수명 주기
+    url: "/ilm/lifecycle-of-cloud-storage-pool-object.html"
+  - title: 클라우드 스토리지 풀 사용 시기
+    url: "/ilm/when-to-use-cloud-storage-pools.html"
+  - title: 클라우드 스토리지 풀 고려 사항
+    url: "/ilm/considerations-for-cloud-storage-pools.html"
+  - title: 클라우드 스토리지 풀과 CloudMirror 복제 비교
+    url: "/ilm/comparing-cloud-storage-pools-to-cloudmirror-replication.html"
+  - title: 클라우드 스토리지 풀 생성
+    url: "/ilm/creating-cloud-storage-pool.html"
+  - title: 클라우드 스토리지 풀 세부 정보 보기
+    url: "/ilm/view-cloud-storage-pool-details.html"
+  - title: 클라우드 스토리지 풀 편집
+    url: "/ilm/editing-cloud-storage-pool.html"
+  - title: 클라우드 스토리지 풀 제거
+    url: "/ilm/removing-cloud-storage-pool.html"
+  - title: 클라우드 스토리지 풀 문제 해결
+    url: "/ilm/troubleshooting-cloud-storage-pools.html"
+- title: 삭제 코딩 프로파일 관리
+  url: "/ilm/manage-erasure-coding-profiles.html"
+- title: S3 영역 구성
+  url: "/ilm/configuring-regions-optional-and-s3-only.html"
+- title: ILM 규칙 생성
+  entries:
+  - title: 규칙을 사용하여 객체 관리
+    url: "/ilm/what-ilm-rule-is.html"
+  - title: ILM 규칙 생성 마법사 액세스
+    url: "/ilm/access-create-ilm-rule-wizard.html"
+  - title: '3단계 중 1단계: 세부 정보 입력'
+    url: "/ilm/create-ilm-rule-enter-details.html"
+  - title: '3단계 중 2단계: 배치 대상 정의'
+    url: "/ilm/create-ilm-rule-define-placements.html"
+  - title: ILM 규칙에서 마지막 액세스 시간 사용
+    url: "/ilm/using-last-access-time-in-ilm-rules.html"
+  - title: '3단계 중 3단계: 수집 동작 선택'
+    url: "/ilm/create-ilm-rule-select-ingest-behavior.html"
+  - title: 기본 ILM 규칙 생성
+    url: "/ilm/creating-default-ilm-rule.html"
+- title: ILM 정책 관리
+  entries:
+  - title: ILM 정책 사용
+    url: "/ilm/ilm-policy-overview.html"
+  - title: ILM 정책 생성
+    url: "/ilm/creating-ilm-policy.html"
+  - title: ILM 정책 시뮬레이션 예시
+    url: "/ilm/simulating-ilm-policy-examples.html"
+  - title: ILM 정책 태그 관리
+    url: "/ilm/manage-ilm-policy-tags.html"
+  - title: 객체 메타데이터 조회를 통해 ILM 정책 확인
+    url: "/ilm/verifying-ilm-policy-with-object-metadata-lookup.html"
+- title: ILM 정책 및 규칙 작업
+  url: "/ilm/working-with-ilm-rules-and-ilm-policies.html"
+- title: S3 Object Lock 사용
+  entries:
+  - title: S3 Object Lock으로 객체 관리
+    url: "/ilm/managing-objects-with-s3-object-lock.html"
+  - title: S3 객체 잠금 작업
+    url: "/ilm/workflow-for-s3-object-lock.html"
+  - title: S3 객체 잠금에 필요한 사항
+    url: "/ilm/requirements-for-s3-object-lock.html"
+  - title: S3 객체 잠금을 전역적으로 활성화
+    url: "/ilm/enabling-s3-object-lock-globally.html"
+  - title: S3 Object Lock 또는 레거시 규정 준수 구성 업데이트 시 일관성 오류 해결
+    url: "/ilm/resolving-consistency-errors-when-updating-bucket-s3-object-lock-configuration.html"
+- title: ILM 규칙 및 정책 예시
+  entries:
+  - title: '예시 1: 객체 스토리지에 대한 ILM 규칙 및 정책'
+    url: "/ilm/example-1-ilm-rules-and-policy-for-object-storage.html"
+  - title: '예시 2: EC 객체 크기 필터링을 위한 ILM 규칙 및 정책'
+    url: "/ilm/example-2-ilm-rules-and-policy-for-ec-object-size-filtering.html"
+  - title: '예시 3: 이미지 파일 보호를 강화하기 위한 ILM 규칙 및 정책'
+    url: "/ilm/example-3-ilm-rules-and-policy-for-better-protection-for-image-files.html"
+  - title: '예제 4: S3 버전 관리 객체에 대한 ILM 규칙 및 정책'
+    url: "/ilm/example-4-ilm-rules-and-policy-for-s3-versioned-objects.html"
+  - title: '예시 5: 엄격한 수집 동작에 대한 ILM 규칙 및 정책'
+    url: "/ilm/example-5-ilm-rules-and-policy-for-strict-ingest-behavior.html"
+  - title: '예제 6: ILM 정책 변경'
+    url: "/ilm/example-6-changing-ilm-policy.html"
+  - title: '예제 7: S3 Object Lock에 대한 규정 준수 ILM 정책'
+    url: "/ilm/example-7-compliant-ilm-policy-for-s3-object-lock.html"
+  - title: '예제 8: S3 버킷 수명 주기 및 ILM 정책에 대한 우선순위'
+    url: "/ilm/example-8-priorities-for-s3-bucket-lifecycle-and-ilm-policy.html"

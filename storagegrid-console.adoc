@@ -1,0 +1,23 @@
+---
+sidebar: sidebar 
+permalink: storagegrid-console.html 
+keywords: storagegrid, how to enable, third-party solutions, tools, applications, examples, bluexp, console 
+summary: Grid Manager를 사용하여 NetApp Console에서 StorageGRID 시스템을 관리하는 방법을 알아보고 백업, 데이터 계층화 등을 위해 NetApp Console의 데이터 서비스를 사용하는 방법을 알아보십시오. 
+---
+= NetApp Console을 사용하여 StorageGRID를 관리하는 방법
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+ https://docs.netapp.com/us-en/storage-management-storagegrid/index.html["NetApp Console을 사용한 StorageGRID 관리"^](으)로 이동하여 Grid Manager를 사용하여 NetApp Console에서 StorageGRID 시스템을 관리하고 백업, 데이터 계층화 등을 위해 NetApp Console의 데이터 서비스를 사용하는 방법을 알아보십시오.
+
+*BlueXP는 이제 NetApp Console로 이름이 변경되었습니다.*
+
+향상되고 재구성된 BlueXP 기반을 바탕으로 구축된 NetApp Console은 온프레미스 및 클라우드 환경 전반에서 엔터프라이즈급으로 NetApp 스토리지 및 NetApp Data Services의 중앙 집중식 관리를 제공하여, 고도로 안전하고 규정을 준수하면서 실시간 인사이트, 더 빠른 워크플로 및 간소화된 관리를 제공합니다.
+
+변경 사항에 대한 자세한 내용은 link:https://docs.netapp.com/us-en/console-relnotes/index.html["NetApp Console 릴리스 노트"]을 참조하십시오.

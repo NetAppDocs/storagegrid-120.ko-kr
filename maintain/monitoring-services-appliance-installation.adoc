@@ -1,0 +1,73 @@
+---
+permalink: maintain/monitoring-services-appliance-installation.html 
+sidebar: sidebar 
+keywords: storagegrid, recover, appliance 
+summary: StorageGRID 어플라이언스 설치 프로그램은 설치가 완료될 때까지 상태를 표시합니다. 소프트웨어 설치가 완료되면 어플라이언스가 재부팅됩니다. 
+---
+= StorageGRID 서비스 어플라이언스 설치 모니터링
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+StorageGRID 어플라이언스 설치 프로그램은 설치가 완료될 때까지 상태를 표시합니다. 소프트웨어 설치가 완료되면 어플라이언스가 재부팅됩니다.
+
+.단계
+. 설치 진행 상황을 확인하려면 메뉴 모음에서 *설치 모니터링*을 클릭하십시오.
++
+모니터 설치 페이지에는 설치 진행 상황이 표시됩니다.
+
++
+파란색 상태 표시줄은 현재 진행 중인 작업을 나타냅니다. 녹색 상태 표시줄은 성공적으로 완료된 작업을 나타냅니다.
+
++
+
+NOTE: 설치 프로그램은 이전 설치에서 완료된 작업이 다시 실행되지 않도록 합니다. 설치를 다시 실행하는 경우, 다시 실행할 필요가 없는 작업은 녹색 상태 표시줄과 "건너뜀" 상태로 표시됩니다.
+
+. 첫 두 단계의 설치 진행 상황을 검토하십시오.
++
+** *1. 스토리지 구성*
++
+이 단계에서 설치 프로그램은 드라이브에 있는 기존 구성을 모두 지우고 호스트 설정을 구성합니다.
+
+** *2. 운영체제 설치*
++
+이 단계에서 설치 프로그램은 기본 관리 노드에서 어플라이언스로 StorageGRID의 기본 운영 체제 이미지를 복사하거나 기본 관리 노드용 설치 패키지에서 기본 운영 체제를 설치합니다.
+
+
+
+. 다음 중 하나가 발생할 때까지 설치 진행 상황을 계속 모니터링하십시오.
++
+** 어플라이언스 게이트웨이 노드 또는 기본 어플라이언스가 아닌 관리 노드의 경우 *StorageGRID 설치* 단계가 일시 중지되고 내장 콘솔에 메시지가 표시되어 Grid Manager를 사용하여 관리 노드에서 해당 노드를 승인하라는 메시지가 나타납니다.
+** 어플라이언스의 기본 관리 노드의 경우 다섯 번째 단계(Load StorageGRID Installer)가 나타납니다. 다섯 번째 단계가 10분 이상 진행되는 경우 페이지를 수동으로 새로 고치십시오.
+
+
+. 복구하려는 어플라이언스 그리드 노드 유형에 맞는 복구 프로세스의 다음 단계로 이동하십시오.
++
+[cols="1a,2a"]
+|===
+| 복구 유형 | 참조 
+
+
+ a| 
+게이트웨이 노드
+ a| 
+link:selecting-start-recovery-to-configure-gateway-node.html["게이트웨이 노드를 구성하려면 복구 시작을 선택하십시오."]
+
+
+
+ a| 
+비기본 관리 노드
+ a| 
+link:selecting-start-recovery-to-configure-non-primary-admin-node.html["비기본 관리 노드를 구성하려면 복구 시작을 선택하십시오."]
+
+
+
+ a| 
+기본 관리자 노드
+ a| 
+link:configuring-replacement-primary-admin-node.html["대체 기본 관리 노드 구성"]
+
+|===
+

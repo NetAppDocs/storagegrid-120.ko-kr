@@ -1,0 +1,111 @@
+---
+permalink: ilm/example-2-ilm-rules-and-policy-for-ec-object-size-filtering.html 
+sidebar: sidebar 
+keywords: object size for erasure coding, example ILM rule, information lifecycle rule examples, 1 MB 
+summary: 다음 예시 규칙 및 정책을 시작점으로 활용하여 객체 크기별로 필터링하는 ILM 정책을 정의하고 권장 EC 요구 사항을 충족할 수 있습니다. 
+---
+= StorageGRID의 EC 오브젝트 크기 필터링을 위한 ILM 규칙 및 정책
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+다음 예시 규칙 및 정책을 시작점으로 활용하여 객체 크기별로 필터링하는 ILM 정책을 정의하고 권장 EC 요구 사항을 충족할 수 있습니다.
+
+
+CAUTION: 다음 ILM 규칙 및 정책은 예시일 뿐입니다. ILM 규칙을 구성하는 방법은 다양합니다. 새 정책을 활성화하기 전에 시뮬레이션을 통해 콘텐츠 손실을 방지하는 데 의도한 대로 작동하는지 확인하십시오.
+
+
+
+[[ilm-rule-1-for-example-2-use-ec-for-objects-greater-than-1-mb]]
+== 예시 2의 ILM 규칙 1: 1MB보다 큰 객체에는 EC를 사용합니다.
+
+이 예시 ILM 규칙은 1MB보다 큰 객체를 이레이저 코딩합니다.
+
+
+NOTE: 이레이저 코딩은 1MB보다 큰 객체에 가장 적합합니다. 매우 작은 이레이저 코딩된 조각을 관리하는 데 드는 오버헤드를 피하기 위해 200KB보다 작은 객체에는 이레이저 코딩을 사용하지 마십시오.
+
+[cols="2a,2a"]
+|===
+| 규칙 정의 | 예시 값 
+
+
+ a| 
+규칙 이름
+ a| 
+EC 전용 객체 > 1MB
+
+
+
+ a| 
+기준 시간
+ a| 
+수집 시간
+
+
+
+ a| 
+객체 크기에 대한 고급 필터
+ a| 
+객체 크기가 1MB보다 큽니다
+
+
+
+ a| 
+배치
+ a| 
+세 개의 사이트를 사용하여 2+1 삭제 코딩 사본 만들기
+
+|===
+image:policy_2_rule_1_ec_objects_adv_filtering.png["예시 2의 ILM 규칙 1: 1MB보다 큰 모든 객체에 EC 사용"]
+
+
+
+[[ilm-rule-2-for-example-2-two-replicated-copies]]
+== ILM 규칙 2 예시 2: 두 개의 복제된 복사본
+
+이 예시 ILM 규칙은 복제본을 두 개 생성하며 객체 크기로 필터링하지 않습니다. 이 규칙은 정책의 기본 규칙입니다. 첫 번째 규칙이 1MB보다 큰 모든 객체를 필터링하므로, 이 규칙은 1MB 이하의 객체에만 적용됩니다.
+
+[cols="1a,2a"]
+|===
+| 규칙 정의 | 예시 값 
+
+
+ a| 
+규칙 이름
+ a| 
+두 개의 복제본
+
+
+
+ a| 
+기준 시간
+ a| 
+수집 시간
+
+
+
+ a| 
+객체 크기에 대한 고급 필터
+ a| 
+None
+
+
+
+ a| 
+배치
+ a| 
+최초 생성일부터 영구적으로 사이트 1과 사이트 2에 각각 복제본 하나씩을 보관하십시오.
+
+|===
+
+
+[[ilm-policy-for-example-2-use-ec-for-objects-greater-than-1-mb]]
+== ILM 정책 예시 2: 1MB보다 큰 객체에 EC 사용
+
+이 예시 ILM 정책에는 두 개의 ILM 규칙이 포함되어 있습니다.
+
+* 첫 번째 규칙은 1MB보다 큰 모든 객체를 이레이저 코딩합니다.
+* 두 번째(기본) ILM 규칙은 복제본을 두 개 생성합니다. 첫 번째 규칙에서 1MB보다 큰 객체는 제외되었으므로, 두 번째 규칙은 1MB 이하의 객체에만 적용됩니다.
+

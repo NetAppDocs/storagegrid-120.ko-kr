@@ -1,0 +1,62 @@
+---
+permalink: network/index.html 
+sidebar: sidebar 
+keywords: storagegrid, network, networking, ethernet, subnet, routing 
+summary: 이 가이드라인을 사용하여 StorageGRID 아키텍처 및 네트워킹 토폴로지에 대해 알아보고 네트워크 구성 및 프로비저닝에 필요한 사항을 숙지하십시오. 
+---
+= StorageGRID의 네트워킹 지침
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+이 가이드라인을 사용하여 StorageGRID 아키텍처 및 네트워킹 토폴로지에 대해 알아보고 네트워크 구성 및 프로비저닝에 필요한 사항을 숙지하십시오.
+
+
+
+[[about-these-instructions]]
+== 이 지침에 관하여
+
+이 가이드라인은 StorageGRID 노드를 배포 및 구성하기 전에 StorageGRID 네트워킹 인프라를 구축하는 데 필요한 정보를 제공합니다. 이 가이드라인을 활용하여 그리드 내 모든 노드 간, 그리고 그리드와 외부 클라이언트 및 서비스 간의 통신이 원활하게 이루어지도록 하십시오.
+
+외부 클라이언트 및 외부 서비스는 다음과 같은 기능을 수행하기 위해 StorageGRID 네트워크에 연결해야 합니다.
+
+* 객체 데이터 저장 및 검색
+* 이메일 알림 수신
+* StorageGRID 관리 인터페이스(Grid Manager 및 Tenant Manager)에 액세스합니다.
+* 감사 공유에 액세스(선택 사항)
+* 다음과 같은 서비스를 제공합니다:
++
+** 네트워크 시간 프로토콜(NTP)
+** 도메인 이름 시스템(DNS)
+** 키 관리 서버(KMS)
+
+
+
+
+StorageGRID 네트워킹은 이러한 기능 및 그 이상의 기능을 위한 트래픽을 처리할 수 있도록 적절하게 구성되어야 합니다.
+
+
+
+[[before-you-begin]]
+== 시작하기 전에
+
+StorageGRID 시스템의 네트워킹을 구성하려면 이더넷 스위칭, TCP/IP 네트워킹, 서브넷, 네트워크 라우팅 및 방화벽에 대한 높은 수준의 경험이 필요합니다.
+
+네트워킹을 구성하기 전에 link:../primer/index.html["StorageGRID에 대해 알아보기"]에 설명된 StorageGRID 아키텍처를 숙지하십시오.
+
+사용할 StorageGRID 네트워크와 해당 네트워크를 구성하는 방법을 결정한 후에는 적절한 지침에 따라 StorageGRID 노드를 설치하고 구성할 수 있습니다.
+
+.어플라이언스 노드 설치
+* https://docs.netapp.com/us-en/storagegrid-appliances/installconfig/index.html["어플라이언스 하드웨어 설치"^]
+
+
+.소프트웨어 기반 노드 설치
+* link:../swnodes/index.html["소프트웨어 기반 노드에 StorageGRID 설치"]
+
+
+.StorageGRID 소프트웨어 구성 및 관리
+* link:../admin/index.html["StorageGRID 관리"]
+* https://library.netapp.com/ecm/ecm_download_file/ECMLP3351267["릴리스 노트"^]. NetApp 계정으로 로그인하거나 계정을 생성하여 릴리스 노트에 액세스해야 합니다.
+

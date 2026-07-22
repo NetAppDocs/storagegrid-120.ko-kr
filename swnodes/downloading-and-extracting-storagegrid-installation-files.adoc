@@ -1,0 +1,307 @@
+---
+permalink: swnodes/downloading-and-extracting-storagegrid-installation-files.html 
+sidebar: sidebar 
+keywords: how to download installation files 
+summary: StorageGRID 설치 아카이브를 다운로드하고 필요한 파일을 압축 해제해야 합니다. 필요에 따라 설치 패키지에 포함된 파일을 수동으로 확인할 수 있습니다. 
+---
+= StorageGRID 설치 파일 다운로드 및 압축 해제
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+StorageGRID 설치 아카이브를 다운로드하고 필요한 파일을 압축 해제해야 합니다. 필요에 따라 설치 패키지에 포함된 파일을 수동으로 확인할 수 있습니다.
+
+.단계
+.  https://mysupport.netapp.com/site/products/all/details/storagegrid/downloads-tab["NetApp StorageGRID 다운로드 페이지"^]로 이동합니다.
+. 최신 버전을 다운로드하려면 버튼을 선택하거나 드롭다운 메뉴에서 다른 버전을 선택한 후 *Go*를 선택하십시오.
+. NetApp 계정의 사용자 이름과 비밀번호로 로그인하세요.
+. 주의/MustRead 문구가 표시되면 해당 문구를 읽고 확인란을 선택하십시오.
++
+
+CAUTION: StorageGRID 릴리스를 설치한 후에는 필요한 핫픽스를 적용해야 합니다. 자세한 내용은 link:../maintain/storagegrid-hotfix-procedure.html["복구 및 유지 관리 지침의 핫픽스 절차"]
+
+. 최종 사용자 라이선스 계약을 읽고 확인란을 선택한 다음 *Accept & Continue*를 선택하십시오.
+. *StorageGRID 설치* 열에서 사용 중인 소프트웨어 기반 노드 유형(RHEL, Ubuntu 또는 Debian, 또는 VMware)에 맞는 .tgz 또는 .zip 설치 아카이브를 선택하십시오.
++
+
+NOTE: 서비스용 노트북에서 Windows를 실행 중인 경우  `.zip` 파일을 사용하십시오.
+
+. 설치 아카이브를 저장합니다.
+. [[download-verification-package]]코드 서명 검증은 Linux 노드에서 수동으로 수행됩니다. 선택적으로 설치 아카이브를 검증해야 하는 경우:
++
+.. StorageGRID 코드 서명 검증 패키지를 다운로드하십시오. 이 패키지의 파일 이름은  `StorageGRID_<version-number>_Code_Signature_Verification_Package.tar.gz` 형식을 사용하며, 여기서  `<version-number>`은(는) StorageGRID 소프트웨어 버전입니다.
+.. 다음 단계를 따르십시오link:download-files-verify.html["설치 파일을 수동으로 확인합니다"].
+
+
+. 설치 압축 파일에서 파일을 추출하세요.
+. 필요한 파일을 선택하십시오.
++
+필요한 파일은 계획된 그리드 토폴로지와 StorageGRID 시스템 배포 방식에 따라 다릅니다.
+
++
+
+NOTE: 표에 나열된 경로는 압축 해제된 설치 아카이브가 설치한 최상위 디렉터리를 기준으로 한 상대 경로입니다.
+
+
+
+[role="tabbed-block"]
+====
+.RHEL
+--
+[cols="1a,1a"]
+|===
+| 경로 및 파일 이름 | 설명 
+
+
+| ./rpms/README  a| 
+StorageGRID 다운로드 파일에 포함된 모든 파일을 설명하는 텍스트 파일입니다.
+
+
+
+| ./rpms/NLF000000.txt  a| 
+제품에 대한 어떠한 지원 권한도 제공하지 않는 무료 라이선스입니다.
+
+
+
+| ./rpms/StorageGRID-Webscale-Images-_version_-SHA.rpm  a| 
+RHEL 호스트에 StorageGRID 노드 이미지를 설치하기 위한 RPM 패키지입니다.
+
+
+
+| ./rpms/StorageGRID-Webscale-Service-_version_-SHA.rpm  a| 
+RHEL 호스트에 StorageGRID 호스트 서비스를 설치하기 위한 RPM 패키지입니다.
+
+
+
+| 배포 스크립팅 도구 | 설명 
+
+
+| ./rpms/configure-storagegrid.py  a| 
+StorageGRID 시스템 구성을 자동화하는 데 사용되는 Python 스크립트입니다.
+
+
+
+| ./rpms/configure-sga.py  a| 
+StorageGRID 어플라이언스의 구성을 자동화하는 데 사용되는 Python 스크립트입니다.
+
+
+
+| ./rpms/configure-storagegrid.sample.json  a| 
+ `configure-storagegrid.py` 스크립트와 함께 사용할 수 있는 예제 구성 파일입니다.
+
+
+
+| ./rpms/storagegrid-ssoauth.py  a| 
+싱글 사인온(SSO)이 활성화된 경우 그리드 관리 API에 로그인하는 데 사용할 수 있는 Python 스크립트 예제입니다. 이 스크립트는 Ping Federate 통합에도 사용할 수 있습니다.
+
+
+
+| ./rpms/configure-storagegrid.blank.json  a| 
+ `configure-storagegrid.py` 스크립트와 함께 사용할 빈 구성 파일입니다.
+
+
+
+| ./rpms/extras/ansible  a| 
+StorageGRID 컨테이너 배포를 위해 RHEL 호스트를 구성하는 Ansible 역할 및 플레이북 예시입니다. 필요에 따라 역할 또는 플레이북을 사용자 지정할 수 있습니다.
+
+
+
+| ./rpms/storagegrid-ssoauth-azure.py  a| 
+Active Directory 또는 Ping Federate를 사용하여 단일 로그인(SSO)이 활성화된 경우 그리드 관리 API에 로그인하는 데 사용할 수 있는 Python 스크립트 예제입니다.
+
+
+
+| ./rpms/storagegrid-ssoauth-azure.js  a| 
+이 스크립트는 함께 실행되는  `storagegrid-ssoauth-azure.py`Python 스크립트에서 호출되어 Azure와의 SSO 상호 작용을 수행합니다.
+
+
+
+| ./rpms/extras/api-schemas  a| 
+StorageGRID에 대한 API 스키마.
+
+*참고*: 업그레이드를 수행하기 전에, 업그레이드 호환성 테스트를 위한 비프로덕션 StorageGRID 환경이 없는 경우, 이러한 스키마를 사용하여 StorageGRID 관리 API를 사용하도록 작성한 코드가 새 StorageGRID 릴리스와 호환되는지 확인할 수 있습니다.
+
+|===
+--
+.Ubuntu 또는 Debian
+--
+[cols="1a,1a"]
+|===
+| 경로 및 파일 이름 | 설명 
+
+
+| ./debs/README  a| 
+StorageGRID 다운로드 파일에 포함된 모든 파일을 설명하는 텍스트 파일입니다.
+
+
+
+| ./debs/NLF000000.txt  a| 
+테스트 및 개념 증명 배포에 사용할 수 있는 비프로덕션 NetApp 라이선스 파일입니다.
+
+
+
+| ./debs/storagegrid-webscale-images-version-SHA.deb  a| 
+Ubuntu 또는 Debian 호스트에 StorageGRID 노드 이미지를 설치하기 위한 DEB 패키지입니다.
+
+
+
+| ./debs/storagegrid-webscale-images-version-SHA.deb.md5  a| 
+파일의 MD5 체크섬 `/debs/storagegrid-webscale-images-version-SHA.deb`입니다.
+
+
+
+| ./debs/storagegrid-webscale-service-version-SHA.deb  a| 
+Ubuntu 또는 Debian 호스트에 StorageGRID 호스트 서비스를 설치하기 위한 DEB 패키지입니다.
+
+
+
+| 배포 스크립팅 도구 | 설명 
+
+
+| ./debs/configure-storagegrid.py  a| 
+StorageGRID 시스템 구성을 자동화하는 데 사용되는 Python 스크립트입니다.
+
+
+
+| ./debs/configure-sga.py  a| 
+StorageGRID 어플라이언스의 구성을 자동화하는 데 사용되는 Python 스크립트입니다.
+
+
+
+| ./debs/storagegrid-ssoauth.py  a| 
+싱글 사인온(SSO)이 활성화된 경우 그리드 관리 API에 로그인하는 데 사용할 수 있는 Python 스크립트 예제입니다. 이 스크립트는 Ping Federate 통합에도 사용할 수 있습니다.
+
+
+
+| ./debs/configure-storagegrid.sample.json  a| 
+ `configure-storagegrid.py` 스크립트와 함께 사용할 수 있는 예제 구성 파일입니다.
+
+
+
+| ./debs/configure-storagegrid.blank.json  a| 
+ `configure-storagegrid.py` 스크립트와 함께 사용할 빈 구성 파일입니다.
+
+
+
+| ./debs/extras/ansible  a| 
+StorageGRID 컨테이너 배포를 위해 Ubuntu 또는 Debian 호스트를 구성하는 Ansible 역할 및 플레이북 예시입니다. 필요에 따라 역할 또는 플레이북을 사용자 지정할 수 있습니다.
+
+
+
+| ./debs/storagegrid-ssoauth-azure.py  a| 
+Active Directory 또는 Ping Federate를 사용하여 단일 로그인(SSO)이 활성화된 경우 그리드 관리 API에 로그인하는 데 사용할 수 있는 Python 스크립트 예제입니다.
+
+
+
+| ./debs/storagegrid-ssoauth-azure.js  a| 
+이 스크립트는 함께 실행되는  `storagegrid-ssoauth-azure.py`Python 스크립트에서 호출되어 Azure와의 SSO 상호 작용을 수행합니다.
+
+
+
+| ./debs/extras/api-schemas  a| 
+StorageGRID에 대한 API 스키마.
+
+*참고*: 업그레이드를 수행하기 전에, 업그레이드 호환성 테스트를 위한 비프로덕션 StorageGRID 환경이 없는 경우, 이러한 스키마를 사용하여 StorageGRID 관리 API를 사용하도록 작성한 코드가 새 StorageGRID 릴리스와 호환되는지 확인할 수 있습니다.
+
+|===
+--
+.VMware
+--
+[cols="1a,1a"]
+|===
+| 경로 및 파일 이름 | 설명 
+
+
+| ./vsphere/README  a| 
+StorageGRID 다운로드 파일에 포함된 모든 파일을 설명하는 텍스트 파일입니다.
+
+
+
+| ./vsphere/NLF000000.txt  a| 
+제품에 대한 어떠한 지원 권한도 제공하지 않는 무료 라이선스입니다.
+
+
+
+| ./vsphere/NetApp-SG-version-SHA.vmdk  a| 
+그리드 노드 가상 머신을 생성하기 위한 템플릿으로 사용되는 가상 머신 디스크 파일입니다.
+
+
+
+| ./vsphere/vsphere-primary-admin.ovf ./vsphere/vsphere-primary-admin.mf  a| 
+기본 관리 노드를 배포하기 위한 Open Virtualization Format 템플릿 파일((`.ovf`)과 매니페스트 파일((`.mf`)입니다.
+
+
+
+| ./vsphere/vsphere-non-primary-admin.ovf ./vsphere/vsphere-non-primary-admin.mf  a| 
+기본이 아닌 관리 노드를 배포하기 위한 템플릿 파일((`.ovf`)과 매니페스트 파일((`.mf`)입니다.
+
+
+
+| ./vsphere/vsphere-gateway.ovf ./vsphere/vsphere-gateway.mf  a| 
+게이트웨이 노드를 배포하기 위한 템플릿 파일 (`.ovf`) 및 매니페스트 파일 (`.mf`)입니다.
+
+
+
+| ./vsphere/vsphere-storage.ovf ./vsphere/vsphere-storage.mf  a| 
+가상 머신 기반 스토리지 노드를 배포하기 위한 템플릿 파일((`.ovf`)과 매니페스트 파일((`.mf`)입니다.
+
+
+
+| 배포 스크립팅 도구 | 설명 
+
+
+| ./vsphere/deploy-vsphere-ovftool.sh  a| 
+가상 그리드 노드 배포를 자동화하는 데 사용되는 Bash 셸 스크립트입니다.
+
+
+
+| ./vsphere/deploy-vsphere-ovftool-sample.ini  a| 
+ `deploy-vsphere-ovftool.sh` 스크립트와 함께 사용할 수 있는 예제 구성 파일입니다.
+
+
+
+| ./vsphere/configure-storagegrid.py  a| 
+StorageGRID 시스템 구성을 자동화하는 데 사용되는 Python 스크립트입니다.
+
+
+
+| ./vsphere/configure-sga.py  a| 
+StorageGRID 어플라이언스의 구성을 자동화하는 데 사용되는 Python 스크립트입니다.
+
+
+
+| ./vsphere/storagegrid-ssoauth.py  a| 
+싱글 사인온(SSO)이 활성화된 경우 그리드 관리 API에 로그인하는 데 사용할 수 있는 Python 스크립트 예제입니다. 이 스크립트는 Ping Federate 통합에도 사용할 수 있습니다.
+
+
+
+| ./vsphere/configure-storagegrid.sample.json  a| 
+ `configure-storagegrid.py` 스크립트와 함께 사용할 수 있는 예제 구성 파일입니다.
+
+
+
+| ./vsphere/configure-storagegrid.blank.json  a| 
+ `configure-storagegrid.py` 스크립트와 함께 사용할 빈 구성 파일입니다.
+
+
+
+| ./vsphere/storagegrid-ssoauth-azure.py  a| 
+Active Directory 또는 Ping Federate를 사용하여 단일 로그인(SSO)이 활성화된 경우 그리드 관리 API에 로그인하는 데 사용할 수 있는 Python 스크립트 예제입니다.
+
+
+
+| ./vsphere/storagegrid-ssoauth-azure.js  a| 
+이 스크립트는 함께 실행되는  `storagegrid-ssoauth-azure.py`Python 스크립트에서 호출되어 Azure와의 SSO 상호 작용을 수행합니다.
+
+
+
+| ./vsphere/extras/api-schemas  a| 
+StorageGRID에 대한 API 스키마.
+
+*참고*: 업그레이드를 수행하기 전에, 업그레이드 호환성 테스트를 위한 비프로덕션 StorageGRID 환경이 없는 경우, 이러한 스키마를 사용하여 StorageGRID 관리 API를 사용하도록 작성한 코드가 새 StorageGRID 릴리스와 호환되는지 확인할 수 있습니다.
+
+|===
+--
+====

@@ -1,0 +1,31 @@
+---
+permalink: ilm/what-replication-is.html 
+sidebar: sidebar 
+keywords: replication, object copies 
+summary: 복제는 StorageGRID가 객체 데이터를 저장하는 두 가지 방법 중 하나입니다. 객체가 복제를 사용하는 ILM 규칙과 일치하면 시스템은 객체 데이터의 정확한 복사본을 생성하여 스토리지 노드에 저장합니다. 
+---
+= StorageGRID의 복제에 대해 알아보십시오
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+복제는 StorageGRID가 객체 데이터를 저장하는 두 가지 방법 중 하나입니다(다른 하나는 이레이저 코딩). 객체가 복제를 사용하는 ILM 규칙과 일치하면 시스템은 객체 데이터의 정확한 복사본을 생성하여 스토리지 노드에 저장합니다.
+
+복제본을 생성하도록 ILM 규칙을 구성할 때 생성할 복제본의 수, 복제본의 위치, 그리고 각 위치에 복제본을 보관할 기간을 지정합니다.
+
+다음 예에서 ILM 규칙은 각 객체의 복제본 두 개를 세 개의 스토리지 노드가 포함된 스토리지 풀에 배치하도록 지정합니다.
+
+image:ilm_replication_make_2_copies.png["2개 복사본 만들기 규칙"]
+
+StorageGRID가 이 규칙에 따라 객체를 찾으면 해당 객체의 복사본을 두 개 생성하여 스토리지 풀의 서로 다른 스토리지 노드에 각 복사본을 배치합니다. 두 개의 복사본은 사용 가능한 세 개의 스토리지 노드 중 임의의 두 개에 배치될 수 있습니다. 이 경우 규칙에 따라 객체 복사본이 스토리지 노드 2와 3에 배치되었습니다. 두 개의 복사본이 있으므로 스토리지 풀의 노드 중 하나에 장애가 발생하더라도 객체를 검색할 수 있습니다.
+
+
+NOTE: StorageGRID는 특정 스토리지 노드에 객체의 복제본을 하나만 저장할 수 있습니다. 그리드에 스토리지 노드가 세 개 있고 4개 복사본 ILM 규칙을 생성하면 스토리지 노드당 하나씩, 총 세 개의 복사본만 생성됩니다. ILM 규칙을 완전히 적용할 수 없음을 나타내기 위해 *ILM 배치 불가* 경고가 트리거됩니다.
+
+.관련 정보
+* link:what-erasure-coding-is.html["이레이저 코딩이란 무엇입니까"]
+* link:what-storage-pool-is.html["스토리지 풀이란 무엇인가"]
+* link:using-multiple-storage-pools-for-cross-site-replication.html["복제 및 이레이저 코딩을 사용하여 사이트 손실 방지 기능 활성화"]
+

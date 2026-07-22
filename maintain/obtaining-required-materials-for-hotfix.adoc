@@ -1,0 +1,61 @@
+---
+permalink: maintain/obtaining-required-materials-for-hotfix.html 
+sidebar: sidebar 
+keywords: storagegrid, hotfix 
+summary: 핫픽스를 적용하기 전에 필요한 모든 자료를 확보해야 합니다. 
+---
+= StorageGRID 핫픽스에 필요한 자료를 확보합니다
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+핫픽스를 적용하기 전에 필요한 모든 자료를 확보해야 합니다.
+
+[cols="1a,2a"]
+|===
+| 항목 | 참고 
+
+
+ a| 
+StorageGRID 핫픽스 파일
+ a| 
+StorageGRID 핫픽스 파일을 다운로드해야 합니다.
+
+
+
+ a| 
+* 네트워크 포트
+* link:../admin/web-browser-requirements.html["지원되는 웹 브라우저"]
+* SSH 클라이언트(예: PuTTY)
+
+ a| 
+
+
+
+ a| 
+복구 패키지 (`.zip`) 파일
+ a| 
+핫픽스를 적용하기 전에 핫픽스 적용 중 문제가 발생할 경우에 대비하여 link:downloading-recovery-package.html["최신 복구 패키지 파일을 다운로드합니다."]하십시오. 핫픽스 적용 후에는 복구 패키지 파일의 새 버전을 다운로드하여 안전한 위치에 저장하십시오. 업데이트된 복구 패키지 파일을 사용하면 오류 발생 시 시스템을 복원할 수 있습니다.
+
+
+
+| Passwords.txt 파일  a| 
+선택 사항이며 SSH 클라이언트를 사용하여 수동으로 핫픽스를 적용하는 경우에만 사용됩니다. 이  `Passwords.txt`파일은 복구 패키지  `.zip`파일의 일부입니다.
+
+
+
+ a| 
+프로비저닝 암호
+ a| 
+암호는 StorageGRID 시스템이 처음 설치될 때 생성되어 문서화됩니다. 프로비저닝 암호는 해당  `Passwords.txt` 파일에 나열되지 않습니다.
+
+
+
+ a| 
+관련 문서
+ a| 
+`readme.txt` 핫픽스 파일입니다. 이 파일은 핫픽스 다운로드 페이지에 포함되어 있습니다. 핫픽스를 적용하기 전에  `readme` 파일을 주의 깊게 검토하십시오.
+
+|===

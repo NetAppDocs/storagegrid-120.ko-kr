@@ -1,0 +1,89 @@
+---
+indexpage:
+  title: StorageGRID 12.0 소프트웨어 설명서
+  summary: NetApp StorageGRID는 퍼블릭, 프라이빗 및 하이브리드 멀티클라우드 환경 전반에 걸쳐 다양한 사용 사례를 지원하는
+    소프트웨어 정의 객체 스토리지 제품군입니다. StorageGRID는 Amazon S3 API를 기본적으로 지원하며, 자동화된 라이프사이클 관리와
+    같은 업계 최고의 혁신 기술을 통해 비정형 데이터를 장기간에 걸쳐 비용 효율적으로 저장, 보안, 보호 및 보존할 수 있도록 지원합니다.
+  keywords: storagegrid documentation
+  lead: NetApp StorageGRID는 퍼블릭, 프라이빗 및 하이브리드 멀티클라우드 환경 전반에 걸쳐 다양한 사용 사례를 지원하는 소프트웨어
+    정의 객체 스토리지 제품군입니다. StorageGRID는 Amazon S3 API를 기본적으로 지원하며, 자동화된 라이프사이클 관리와 같은
+    업계 최고의 혁신 기술을 통해 비정형 데이터를 장기간에 걸쳐 비용 효율적으로 저장, 보안, 보호 및 보존할 수 있도록 지원합니다.
+  tiles:
+  - title: 시작하기
+    links:
+    - title: 새로운 소식
+      url: "/release-notes/whats-new.html"
+    - title: StorageGRID에 대해 알아보기
+      url: "/primer/index.html"
+    - title: 네트워킹 가이드라인
+      url: "/network/index.html"
+    - title: StorageGRID 빠른 시작
+      url: "/primer/quick-start.html"
+  - title: 설치, 업그레이드 및 핫픽스
+    links:
+    - title: StorageGRID 어플라이언스 설치
+      url: https://docs.netapp.com/us-en/storagegrid-appliances/installconfig/index.html
+    - title: 소프트웨어 기반 노드에 StorageGRID 설치
+      url: "/swnodes/index.html"
+    - title: 새 StorageGRID 버전으로 업그레이드
+      url: "/upgrade/index.html"
+    - title: 핫픽스 적용
+      url: "/maintain/storagegrid-hotfix-procedure.html"
+  - title: 그리드를 구성합니다
+    links:
+    - title: StorageGRID 관리
+      url: "/admin/index.html"
+    - title: ILM을 사용하여 객체 관리
+      url: "/ilm/index.html"
+    - title: 시스템 강화
+      url: "/harden/index.html"
+    - title: StorageGRID를 FabricPool에 대해 구성합니다
+      url: "/fabricpool/index.html"
+  - title: 객체 관리
+    links:
+    - title: 테넌트 계정 사용
+      url: "/tenant/index.html"
+    - title: S3 REST API 사용
+      url: "/s3/index.html"
+    - title: Swift REST API 사용 (지원 종료)
+      url: "/swift/index.html"
+  - title: 모니터링 및 문제 해결
+    links:
+    - title: 그리드를 모니터링합니다
+      url: "/monitor/index.html"
+    - title: 그리드 문제 해결
+      url: "/troubleshoot/index.html"
+    - title: 감사 로그 검토
+      url: "/audit/index.html"
+  - title: 그리드를 확장하고 유지 관리합니다
+    links:
+    - title: 볼륨, 노드 및 사이트 추가
+      url: "/expand/index.html"
+    - title: 그리드 유지 관리
+      url: "/maintain/index.html"
+    - title: 노드 복구 또는 교체
+      url: "/maintain/warnings-and-considerations-for-grid-node-recovery.html"
+    - title: StorageGRID 어플라이언스 유지 관리
+      url: https://docs.netapp.com/us-en/storagegrid-appliances/commonhardware/index.html
+  - title: 추가 지침
+    links:
+    - title: "${post_edited_translations.segment}"
+      url: https://docs.netapp.com/us-en/storagegrid-enable/index.html
+    - title: StorageGRID 비디오 라이브러리
+      url: https://www.youtube.com/playlist?list=PLdXI3bZJEw7nh2wGRA65iulXhtXwLiqrY
+    - title: NetApp 학습 서비스
+      url: https://www.netapp.com/support-and-training/netapp-university/
+    - title: NetApp Console을 사용한 StorageGRID 관리
+      url: https://docs.netapp.com/us-en/storage-management-storagegrid/index.html
+  - title: 추가 자료
+    links:
+    - title: StorageGRID 지원 페이지
+      url: https://mysupport.netapp.com/site/products/all/details/5d9f1107e01d9c0001ee50f6/guideme-tab
+    - title: NetApp 상호 운용성 매트릭스 툴(IMT)
+      url: https://imt.netapp.com/matrix/#welcome
+    - title: StorageGRID 기술 자료
+      url: https://kb.netapp.com/Advice_and_Troubleshooting/Hybrid_Cloud_Infrastructure/StorageGRID
+    - title: NetApp 블로그
+      url: https://netapp.com/blog/
+    - title: NetApp 커뮤니티
+      url: https://community.netapp.com/

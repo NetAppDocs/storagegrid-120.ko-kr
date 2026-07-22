@@ -1,0 +1,84 @@
+---
+permalink: troubleshoot/troubleshooting-low-object-data-storage-alert.html 
+sidebar: sidebar 
+keywords: how to troubleshoot the Low object data storage alert 
+summary: 객체 데이터 저장 공간 부족 경고는 각 스토리지 노드에서 객체 데이터를 저장하는 데 사용할 수 있는 공간이 얼마나 되는지 모니터링합니다. 
+---
+= StorageGRID에서 낮은 오브젝트 데이터 스토리지 알림 해결
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+*Low object data storage* 경고는 각 스토리지 노드에서 객체 데이터를 저장하는 데 사용할 수 있는 공간이 얼마나 되는지 모니터링합니다.
+
+.시작하기 전에
+* 현재 Grid Manager에 link:../admin/web-browser-requirements.html["지원되는 웹 브라우저"]을(를) 사용하여 로그인되어 있습니다.
+* link:../admin/admin-group-permissions.html["특정 액세스 권한"]이(가) 있습니다.
+
+
+.이 작업 정보
+*Low object data storage* 경고는 스토리지 노드에 복제되고 소거 코딩된 객체 데이터의 총량이 경고 규칙에 구성된 조건 중 하나를 충족할 때 발생합니다.
+
+기본적으로 이 조건이 참으로 평가될 경우 주요 경고가 발생합니다.
+
+[listing]
+----
+(storagegrid_storage_utilization_data_bytes/
+(storagegrid_storage_utilization_data_bytes + storagegrid_storage_utilization_usable_space_bytes)) >=0.90
+----
+${post_edited_translations.segment}
+
+* `storagegrid_storage_utilization_data_bytes`은 Storage Node의 복제 및 이레이저 코딩된 오브젝트 데이터 총 크기의 추정치입니다.
+* `storagegrid_storage_utilization_usable_space_bytes`은(는) 스토리지 노드에 남아 있는 객체 스토리지 공간의 총량입니다.
+
+
+주요 또는 부 *객체 데이터 저장 용량 부족* 경고가 트리거되면 가능한 한 빨리 확장 절차를 수행해야 합니다.
+
+.단계
+. ${post_edited_translations.segment}
++
+${post_edited_translations.segment}
+
+. 알림 표에서 필요한 경우 *객체 데이터 저장 용량 부족* 알림 그룹을 확장하고 보려는 알림을 선택합니다.
++
+
+NOTE: 여러 알림이 포함된 그룹의 경우, 제목이 아닌 개별 알림을 선택하세요.
+
+. 대화 상자의 세부 정보를 검토하고 다음 사항을 기록해 두십시오.
++
+** 시간 트리거됨
+** 사이트 및 노드 이름
+** ${post_edited_translations.segment}
+
+
+. *노드* > *_스토리지 노드 또는 사이트_* > *스토리지*를 선택합니다.
+. 저장 공간 사용량 - 객체 데이터 그래프 위에 커서를 올려놓으십시오.
++
+다음과 같은 값이 표시됩니다.
+
++
+** *사용률(%)*: 전체 사용 가능 공간 중 객체 데이터에 사용된 비율입니다.
+** *사용량*: 전체 사용 가능 공간 중 객체 데이터에 사용된 공간의 양입니다.
+** *복제 데이터*: 이 노드, 사이트 또는 그리드에 복제된 객체 데이터의 양에 대한 추정치입니다.
+** *Erasure-coded data*: 이 노드, 사이트 또는 그리드에 있는 소거 부호화 객체 데이터의 양에 대한 추정치입니다.
+** *총계*: 이 노드, 사이트 또는 그리드에서 사용 가능한 총 공간입니다. 사용량 값은  `storagegrid_storage_utilization_data_bytes` 측정 기준입니다.
+
+
++
+image:nodes_page_storage_used_object_data.png["노드 페이지 스토리지 사용 오브젝트 데이터"]
+
+. 그래프 위에 있는 시간 조절 버튼을 선택하여 다양한 기간 동안의 스토리지 공간 사용량을 확인하십시오.
++
+시간 경과에 따른 스토리지 사용량을 살펴보면 경고가 발생하기 전후의 스토리지 사용량을 파악하고 노드의 남은 공간이 가득 차는 데 걸리는 시간을 예측하는 데 도움이 될 수 있습니다.
+
+. 가능한 한 빨리, link:../expand/guidelines-for-adding-object-capacity.html["스토리지 용량 추가"] 그리드에 연결하십시오.
++
+기존 스토리지 노드에 스토리지 볼륨(LUN)을 추가하거나 새 스토리지 노드를 추가할 수 있습니다.
+
++
+
+NOTE: 자세한 내용은 link:../admin/managing-full-storage-nodes.html["전체 스토리지 노드 관리"]을 참조하십시오.
+
+

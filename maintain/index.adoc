@@ -1,0 +1,35 @@
+---
+permalink: maintain/index.html 
+sidebar: sidebar 
+keywords: maintain overview, maintenance overview, about maintain, about maintenance 
+summary: 그리드 유지 관리 작업에는 노드 또는 사이트 사용 중지, 그리드, 노드 또는 사이트 이름 변경, 네트워크 유지 관리 등이 포함됩니다. 또한 호스트 및 미들웨어 절차와 그리드 노드 절차도 수행할 수 있습니다. 
+---
+= StorageGRID 그리드 유지 관리
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+그리드 유지 관리 작업에는 노드 또는 사이트 사용 중지, 그리드, 노드 또는 사이트 이름 변경, 네트워크 유지 관리 등이 포함됩니다. 또한 호스트 및 미들웨어 절차와 그리드 노드 절차도 수행할 수 있습니다.
+
+
+NOTE: 이 지침에서 "Linux"는 Red Hat® Enterprise Linux®(RHEL), Ubuntu® 또는 Debian® 배포판을 의미합니다. 지원되는 버전 목록은  https://imt.netapp.com/matrix/#welcome["NetApp 상호 운용성 매트릭스 도구"^]을 참조하십시오.
+
+
+
+[[before-you-begin]]
+== 시작하기 전에
+
+* StorageGRID 시스템에 대해 폭넓게 이해하고 있습니다.
+* StorageGRID 시스템의 토폴로지를 검토했으며 그리드 구성을 이해하고 있습니다.
+* 모든 지시사항을 정확히 따르고 모든 경고에 주의를 기울여야 함을 이해하셔야 합니다.
+* 설명되지 않은 유지보수 절차는 지원되지 않거나 서비스 계약이 필요하다는 점을 이해하셔야 합니다.
+
+
+
+
+[[maintenance-procedures-for-appliances]]
+== 어플라이언스 유지보수 절차
+
+하드웨어 절차에 대해서는  https://docs.netapp.com/us-en/storagegrid-appliances/commonhardware/index.html["StorageGRID 어플라이언스 유지 관리 지침"^]을 참조하십시오.

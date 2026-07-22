@@ -1,0 +1,1038 @@
+= 노드 구성 파일의 위치
+:allow-uri-read: 
+
+
+
+
+[[location-for-node-configuration-files]]
+== 노드 구성 파일의 위치
+
+각 StorageGRID 노드의 구성 파일을 해당 노드가 실행될 호스트의 `/etc/storagegrid/nodes` 디렉터리에 배치하십시오. 예를 들어, HostA에서 관리 노드 1개, 게이트웨이 노드 1개, 스토리지 노드 1개를 실행하려면 HostA의 `/etc/storagegrid/nodes`에 노드 구성 파일 3개를 배치해야 합니다.
+
+vim 또는 nano 등의 텍스트 편집기를 사용하여 각 호스트에 직접 구성 파일을 만들거나, 다른 곳에서 만든 후 각 호스트로 옮길 수 있습니다.
+
+
+
+[[naming-of-node-configuration-files]]
+== 노드 구성 파일 이름 지정
+
+구성 파일의 이름은 중요합니다. 형식은 `node-name.conf`이며, 여기서 `node-name`은 노드에 지정하는 이름입니다. 이 이름은 StorageGRID 설치 프로그램에 표시되며 노드 마이그레이션과 같은 노드 유지 관리 작업에 사용됩니다.
+
+노드 이름은 다음 규칙을 따라야 합니다.
+
+* 고유해야 합니다.
+* 반드시 문자로 시작해야 합니다.
+* A부터 Z까지의 문자와 a부터 z까지의 문자를 포함할 수 있습니다.
+* 0부터 9까지의 숫자를 포함할 수 있습니다.
+* 하나 이상의 하이픈(-)을 포함할 수 있습니다.
+* 확장자를 제외하고 32자 이내여야 합니다. `.conf`
+
+
+ `/etc/storagegrid/nodes`에서 이러한 명명 규칙을 따르지 않는 파일은 호스트 서비스에서 구문 분석되지 않습니다.
+
+그리드에 다중 사이트 토폴로지를 계획하고 있다면 일반적인 노드 명명 체계는 다음과 같습니다.
+
+`site-nodetype-nodenumber.conf`
+
+예를 들어, 데이터 센터 1의 첫 번째 관리 노드에는  `dc1-adm1.conf`를, 데이터 센터 2의 세 번째 스토리지 노드에는  `dc2-sn3.conf`를 사용할 수 있습니다. 하지만 모든 노드 이름이 명명 규칙을 준수하는 한 원하는 어떤 체계든 사용할 수 있습니다.
+
+
+
+[[contents-of-a-node-configuration-file]]
+== 노드 구성 파일의 내용
+
+구성 파일에는 키/값 쌍이 포함되어 있으며, 각 줄에는 키 하나와 값 하나가 있습니다. 각 키/값 쌍에 대해 다음 규칙을 따르십시오.
+
+* 키와 값은 등호((`=`)와 선택적 공백으로 구분해야 합니다.
+* 키에는 공백이 포함될 수 없습니다.
+* 값에는 공백이 포함될 수 있습니다.
+* 앞뒤 공백은 무시됩니다.
+
+
+다음 표는 지원되는 모든 키에 대한 값을 정의합니다. 각 키는 다음 중 하나의 지정자를 가집니다.
+
+* *필수*: 모든 노드 또는 지정된 노드 유형에 대해 필수입니다.
+* *모범 사례*: 선택 사항이지만 권장합니다.
+* *선택 사항*: 모든 노드에 대해 선택 사항입니다.
+
+
+
+
+[[admin-network-keys]]
+=== 관리자 네트워크 키
+
+
+
+==== ADMIN_IP
+
+[cols="4a,2a"]
+|===
+| 가치 | 지정 
+
+
+ a| 
+Linux 기반 노드를 설치하는 데 사용할 관리 노드의 그리드 네트워크 IPv4 주소입니다. 복구를 위해서는 가능한 경우 기본 관리 노드의 IP 주소를 사용하고, 그렇지 않으면 기본 관리 노드가 아닌 다른 관리 노드의 IP 주소를 사용하십시오. 이 매개변수를 생략하면 노드는 mDNS를 사용하여 기본 관리 노드를 검색하려고 시도합니다.
+
+link:how-grid-nodes-discover-primary-admin-node.html["그리드 노드가 기본 관리 노드를 찾는 방법"]
+
+*참고*: 이 값은 기본 관리 노드에서 무시되며 사용이 금지될 수 있습니다.
+ a| 
+모범 사례
+
+|===
+
+
+==== ADMIN_NETWORK_CONFIG
+
+[cols="4a,2a"]
+|===
+| 가치 | 지정 
+
+
+ a| 
+DHCP, STATIC 또는 DISABLED
+ a| 
+선택 사항
+
+|===
+
+
+==== ADMIN_NETWORK_ESL
+
+[cols="4a,2a"]
+|===
+| 가치 | 지정 
+
+
+ a| 
+이 노드가 관리 네트워크 게이트웨이를 사용하여 통신해야 하는 서브넷의 쉼표로 구분된 CIDR 표기법 목록입니다.
+
+예: `172.16.0.0/21,172.17.0.0/21`
+ a| 
+선택 사항
+
+|===
+
+
+==== ADMIN_NETWORK_GATEWAY
+
+[cols="4a,2a"]
+|===
+| 가치 | 지정 
+
+
+ a| 
+이 노드의 로컬 관리 네트워크 게이트웨이의 IPv4 주소입니다. ADMIN_NETWORK_IP 및 ADMIN_NETWORK_MASK로 정의된 서브넷에 있어야 합니다. DHCP로 구성된 네트워크의 경우 이 값은 무시됩니다.
+
+예:
+
+`1.1.1.1`
+
+`10.224.4.81`
+ a| 
+ `ADMIN_NETWORK_ESL`이(가) 지정된 경우 필수 항목입니다. 그렇지 않은 경우 선택 사항입니다.
+
+|===
+
+
+==== ADMIN_NETWORK_IP
+
+[cols="4a,2a"]
+|===
+| 가치 | 지정 
+
+
+ a| 
+관리 네트워크에서 이 노드의 IPv4 주소입니다. 이 키는 ADMIN_NETWORK_CONFIG = STATIC인 경우에만 필요하며, 다른 값의 경우에는 지정하지 마십시오.
+
+예:
+
+`1.1.1.1`
+
+`10.224.4.81`
+ a| 
+ADMIN_NETWORK_CONFIG = STATIC인 경우 필수입니다.
+
+그렇지 않으면 선택 사항입니다.
+
+|===
+
+
+==== ADMIN_NETWORK_MAC
+
+[cols="4a,2a"]
+|===
+| 가치 | 지정 
+
+
+ a| 
+컨테이너의 관리 네트워크 인터페이스에 대한 MAC 주소입니다.
+
+이 필드는 선택 사항입니다. 생략할 경우 MAC 주소가 자동으로 생성됩니다.
+
+6쌍의 16진수 숫자로 구성되어야 하며, 각 숫자는 콜론으로 구분되어야 합니다.
+
+예: `b2:9c:02:c2:27:10`
+ a| 
+선택 사항
+
+|===
+
+
+==== ADMIN_NETWORK_MASK
+
+[cols="4a,2a"]
+|===
+| 가치 | 지정 
+
+
+ a| 
+관리자 네트워크에서 이 노드에 사용할 IPv4 넷마스크입니다. ADMIN_NETWORK_CONFIG = STATIC인 경우 이 키를 지정하고, 다른 값의 경우에는 지정하지 마십시오.
+
+예:
+
+`255.255.255.0`
+
+`255.255.248.0`
+ a| 
+ADMIN_NETWORK_IP가 지정되고 ADMIN_NETWORK_CONFIG = STATIC인 경우 필수입니다.
+
+그렇지 않으면 선택 사항입니다.
+
+|===
+
+
+==== ADMIN_NETWORK_MTU
+
+[cols="4a,2a"]
+|===
+| 가치 | 지정 
+
+
+ a| 
+관리자 네트워크에서 이 노드의 최대 전송 단위(MTU)입니다. ADMIN_NETWORK_CONFIG가 DHCP인 경우에는 지정하지 마십시오. 지정하는 경우 값은 1280에서 9216 사이여야 합니다. 생략하면 1500이 사용됩니다.
+
+점보 프레임을 사용하려면 MTU 값을 9000과 같이 점보 프레임에 적합한 값으로 설정하십시오. 그렇지 않으면 기본값을 유지하십시오.
+
+*중요*: 네트워크의 MTU 값은 노드가 연결된 스위치 포트에 구성된 값과 일치해야 합니다. 그렇지 않으면 네트워크 성능 문제 또는 패킷 손실이 발생할 수 있습니다.
+
+예:
+
+`1500`
+
+`8192`
+ a| 
+선택 사항
+
+|===
+
+
+==== ADMIN_NETWORK_TARGET
+
+[cols="4a,2a"]
+|===
+| 가치 | 지정 
+
+
+ a| 
+StorageGRID 노드에서 관리 네트워크에 액세스하는 데 사용할 호스트 장치의 이름입니다. 네트워크 인터페이스 이름만 지원됩니다. 일반적으로 GRID_NETWORK_TARGET 또는 CLIENT_NETWORK_TARGET에 지정된 인터페이스 이름과 다른 인터페이스 이름을 사용합니다.
+
+*참고*: 네트워크 대상으로 본드 또는 브리지 장치를 사용하지 마십시오. 본드 장치 위에 VLAN(또는 다른 가상 인터페이스)을 구성하거나 브리지와 가상 이더넷(veth) 쌍을 사용하십시오.
+
+*모범 사례*: 이 노드에 처음에 관리 네트워크 IP 주소가 없더라도 값을 지정하십시오. 그러면 나중에 호스트에서 노드를 재구성할 필요 없이 관리 네트워크 IP 주소를 추가할 수 있습니다.
+
+예:
+
+`bond0.1002`
+
+`ens256`
+ a| 
+모범 사례
+
+|===
+
+
+==== ADMIN_NETWORK_TARGET_TYPE
+
+[cols="4a,2a"]
+|===
+| 가치 | 지정 
+
+
+ a| 
+인터페이스 (이 값이 유일하게 지원되는 값입니다.)
+ a| 
+선택 사항
+
+|===
+
+
+==== ADMIN_NETWORK_TARGET_TYPE_INTERFACE_CLONE_MAC
+
+[cols="4a,2a"]
+|===
+| 가치 | 지정 
+
+
+ a| 
+참 또는 거짓
+
+StorageGRID 컨테이너가 관리 네트워크에서 호스트 대상 인터페이스의 MAC 주소를 사용하도록 하려면 해당 키를 "true"로 설정하십시오.
+
+*모범 사례:* 무차별 모드가 필요한 네트워크에서는 ADMIN_NETWORK_TARGET_TYPE_INTERFACE_CLONE_MAC 키를 대신 사용하십시오.
+
+Linux용 MAC 복제에 대한 자세한 내용은 link:../swnodes/configuring-host-network.html#considerations-and-recommendations-for-mac-address-cloning["MAC 주소 복제에 대한 고려 사항 및 권장 사항"]
+ a| 
+모범 사례
+
+|===
+
+
+==== ADMIN_ROLE
+
+[cols="4a,2a"]
+|===
+| 가치 | 지정 
+
+
+ a| 
+기본 또는 비기본
+
+이 키는 NODE_TYPE이 VM_Admin_Node인 경우에만 필요하며, 다른 노드 유형에는 지정하지 마십시오.
+ a| 
+NODE_TYPE이 VM_Admin_Node인 경우 필수 항목입니다.
+
+그렇지 않으면 선택 사항입니다.
+
+|===
+
+
+[[block-device-keys]]
+=== 블록 장치 키
+
+
+
+==== BLOCK_DEVICE_AUDIT_LOGS
+
+[cols="4a,2a"]
+|===
+| 가치 | 지정 
+
+
+ a| 
+이 노드가 감사 로그의 영구 스토리지에 사용할 블록 장치 특수 파일의 경로와 이름입니다.
+
+예:
+
+`/dev/disk/by-path/pci-0000:03:00.0-scsi-0:0:0:0`
+
+`/dev/disk/by-id/wwn-0x600a09800059d6df000060d757b475fd`
+
+`/dev/mapper/sgws-adm1-audit-logs`
+ a| 
+NODE_TYPE이 VM_Admin_Node인 노드에 필수입니다. 다른 노드 유형에는 지정하지 마십시오.
+
+|===
+
+
+==== BLOCK_DEVICE_RANGEDB_nnn
+
+[cols="4a,2a"]
+|===
+| 가치 | 지정 
+
+
+ a| 
+이 노드가 영구 객체 저장소로 사용할 블록 장치 특수 파일의 경로 및 이름입니다. 이 키는 NODE_TYPE = VM_Storage_Node인 노드에만 필요하며, 다른 노드 유형에는 지정하지 마십시오.
+
+BLOCK_DEVICE_RANGEDB_000만 필수 항목이며, 나머지는 선택 사항입니다. BLOCK_DEVICE_RANGEDB_000에 지정된 블록 장치는 최소 4TB 이상이어야 하며, 나머지는 그보다 작을 수 있습니다.
+
+공백을 남기지 마십시오. BLOCK_DEVICE_RANGEDB_005를 지정하는 경우 BLOCK_DEVICE_RANGEDB_004도 지정해야 합니다.
+
+*참고*: 기존 배포 환경과의 호환성을 위해 업그레이드된 노드에서는 두 자리 키가 지원됩니다.
+
+예:
+
+`/dev/disk/by-path/pci-0000:03:00.0-scsi-0:0:0:0`
+
+`/dev/disk/by-id/wwn-0x600a09800059d6df000060d757b475fd`
+
+`/dev/mapper/sgws-sn1-rangedb-000`
+ a| 
+필수:
+
+BLOCK_DEVICE_RANGEDB_000
+
+선택 사항:
+
+BLOCK_DEVICE_RANGEDB_001
+
+BLOCK_DEVICE_RANGEDB_002
+
+BLOCK_DEVICE_RANGEDB_003
+
+BLOCK_DEVICE_RANGEDB_004
+
+BLOCK_DEVICE_RANGEDB_005
+
+BLOCK_DEVICE_RANGEDB_006
+
+BLOCK_DEVICE_RANGEDB_007
+
+BLOCK_DEVICE_RANGEDB_008
+
+BLOCK_DEVICE_RANGEDB_009
+
+BLOCK_DEVICE_RANGEDB_010
+
+BLOCK_DEVICE_RANGEDB_011
+
+BLOCK_DEVICE_RANGEDB_012
+
+BLOCK_DEVICE_RANGEDB_013
+
+BLOCK_DEVICE_RANGEDB_014
+
+BLOCK_DEVICE_RANGEDB_015
+
+|===
+
+
+==== BLOCK_DEVICE_TABLES
+
+[cols="4a,2a"]
+|===
+| 가치 | 지정 
+
+
+ a| 
+이 노드가 데이터베이스 테이블의 영구 스토리지에 사용할 블록 장치 특수 파일의 경로 및 이름입니다. 이 키는 NODE_TYPE이 VM_Admin_Node인 노드에만 필요하며, 다른 노드 유형에는 지정하지 마십시오.
+
+예:
+
+`/dev/disk/by-path/pci-0000:03:00.0-scsi-0:0:0:0`
+
+`/dev/disk/by-id/wwn-0x600a09800059d6df000060d757b475fd`
+
+`/dev/mapper/sgws-adm1-tables`
+ a| 
+필수
+
+|===
+
+
+==== BLOCK_DEVICE_VAR_LOCAL
+
+[cols="4a,2a"]
+|===
+| 가치 | 지정 
+
+
+ a| 
+이 노드가  `/var/local` 영구 스토리지에 사용할 블록 디바이스 특수 파일의 경로 및 이름입니다.
+
+예:
+
+`/dev/disk/by-path/pci-0000:03:00.0-scsi-0:0:0:0`
+
+`/dev/disk/by-id/wwn-0x600a09800059d6df000060d757b475fd`
+
+`/dev/mapper/sgws-sn1-var-local`
+ a| 
+필수
+
+|===
+
+
+[[client-network-keys]]
+=== 클라이언트 네트워크 키
+
+
+
+==== CLIENT_NETWORK_CONFIG
+
+[cols="4a,2a"]
+|===
+| 가치 | 지정 
+
+
+ a| 
+DHCP, STATIC 또는 DISABLED
+ a| 
+선택 사항
+
+|===
+
+
+==== CLIENT_NETWORK_GATEWAY
+
+[cols="4a,2a"]
+|===
+
+
+ a| 
+가치
+ a| 
+지정
+
+
+
+ a| 
+이 노드의 로컬 클라이언트 네트워크 게이트웨이의 IPv4 주소입니다. 이 주소는 CLIENT_NETWORK_IP 및 CLIENT_NETWORK_MASK로 정의된 서브넷에 있어야 합니다. DHCP로 구성된 네트워크의 경우 이 값은 무시됩니다.
+
+예:
+
+`1.1.1.1`
+
+`10.224.4.81`
+ a| 
+선택 사항
+
+|===
+
+
+==== CLIENT_NETWORK_IP
+
+[cols="4a,2a"]
+|===
+| 가치 | 지정 
+
+
+ a| 
+클라이언트 네트워크에서 이 노드의 IPv4 주소입니다.
+
+이 키는 CLIENT_NETWORK_CONFIG = STATIC인 경우에만 필요하며, 다른 값에 대해서는 지정하지 마십시오.
+
+예:
+
+`1.1.1.1`
+
+`10.224.4.81`
+ a| 
+CLIENT_NETWORK_CONFIG = STATIC인 경우 필수 항목입니다.
+
+그렇지 않으면 선택 사항입니다.
+
+|===
+
+
+==== CLIENT_NETWORK_MAC
+
+[cols="4a,2a"]
+|===
+| 가치 | 지정 
+
+
+ a| 
+컨테이너의 클라이언트 네트워크 인터페이스에 대한 MAC 주소입니다.
+
+이 필드는 선택 사항입니다. 생략할 경우 MAC 주소가 자동으로 생성됩니다.
+
+6쌍의 16진수 숫자로 구성되어야 하며, 각 숫자는 콜론으로 구분되어야 합니다.
+
+예: `b2:9c:02:c2:27:20`
+ a| 
+선택 사항
+
+|===
+
+
+==== CLIENT_NETWORK_MASK
+
+[cols="4a,2a"]
+|===
+| 가치 | 지정 
+
+
+ a| 
+클라이언트 네트워크에서 이 노드의 IPv4 넷마스크입니다.
+
+CLIENT_NETWORK_CONFIG = STATIC인 경우 이 키를 지정하고, 다른 값의 경우에는 지정하지 마십시오.
+
+예:
+
+`255.255.255.0`
+
+`255.255.248.0`
+ a| 
+CLIENT_NETWORK_IP가 지정되고 CLIENT_NETWORK_CONFIG = STATIC인 경우 필수입니다.
+
+그렇지 않으면 선택 사항입니다.
+
+|===
+
+
+==== CLIENT_NETWORK_MTU
+
+[cols="4a,2a"]
+|===
+| 가치 | 지정 
+
+
+ a| 
+클라이언트 네트워크에서 이 노드의 최대 전송 단위(MTU)입니다. CLIENT_NETWORK_CONFIG = DHCP인 경우에는 지정하지 마십시오. 지정하는 경우 값은 1280에서 9216 사이여야 합니다. 생략하면 1500이 사용됩니다.
+
+점보 프레임을 사용하려면 MTU 값을 9000과 같이 점보 프레임에 적합한 값으로 설정하십시오. 그렇지 않으면 기본값을 유지하십시오.
+
+*중요*: 네트워크의 MTU 값은 노드가 연결된 스위치 포트에 구성된 값과 일치해야 합니다. 그렇지 않으면 네트워크 성능 문제 또는 패킷 손실이 발생할 수 있습니다.
+
+예:
+
+`1500`
+
+`8192`
+ a| 
+선택 사항
+
+|===
+
+
+==== CLIENT_NETWORK_TARGET
+
+[cols="4a,2a"]
+|===
+| 가치 | 지정 
+
+
+ a| 
+StorageGRID 노드에서 클라이언트 네트워크에 액세스하는 데 사용할 호스트 장치의 이름입니다. 네트워크 인터페이스 이름만 지원됩니다. 일반적으로 GRID_NETWORK_TARGET 또는 ADMIN_NETWORK_TARGET에 지정된 인터페이스 이름과 다른 인터페이스 이름을 사용합니다.
+
+*참고*: 네트워크 대상으로 본드 또는 브리지 장치를 사용하지 마십시오. 본드 장치 위에 VLAN(또는 다른 가상 인터페이스)을 구성하거나 브리지와 가상 이더넷(veth) 쌍을 사용하십시오.
+
+*권장 사항:* 이 노드에 처음에 클라이언트 네트워크 IP 주소가 없더라도 값을 지정하십시오. 그러면 나중에 호스트에서 노드를 재구성할 필요 없이 클라이언트 네트워크 IP 주소를 추가할 수 있습니다.
+
+예:
+
+`bond0.1003`
+
+`ens423`
+ a| 
+모범 사례
+
+|===
+
+
+==== CLIENT_NETWORK_TARGET_TYPE
+
+[cols="4a,2a"]
+|===
+| 가치 | 지정 
+
+
+ a| 
+인터페이스 (이 값만 지원됩니다.)
+ a| 
+선택 사항
+
+|===
+
+
+==== CLIENT_NETWORK_TARGET_TYPE_INTERFACE_CLONE_MAC
+
+[cols="4a,2a"]
+|===
+| 가치 | 지정 
+
+
+ a| 
+참 또는 거짓
+
+이 키를 "true"로 설정하면 StorageGRID 컨테이너가 클라이언트 네트워크에서 호스트 대상 인터페이스의 MAC 주소를 사용하게 됩니다.
+
+*모범 사례:* 무차별 모드가 필요한 네트워크에서는 CLIENT_NETWORK_TARGET_TYPE_INTERFACE_CLONE_MAC 키를 대신 사용하십시오.
+
+Linux용 MAC 복제에 대한 자세한 내용은 link:../swnodes/configuring-host-network.html#considerations-and-recommendations-for-mac-address-cloning["MAC 주소 복제에 대한 고려 사항 및 권장 사항"]
+ a| 
+모범 사례
+
+|===
+
+
+[[grid-network-keys]]
+=== 그리드 네트워크 키
+
+
+
+==== GRID_NETWORK_CONFIG
+
+[cols="4a,2a"]
+|===
+| 가치 | 지정 
+
+
+ a| 
+STATIC 또는 DHCP
+
+별도로 지정하지 않으면 기본값은 STATIC입니다.
+ a| 
+모범 사례
+
+|===
+
+
+==== GRID_NETWORK_GATEWAY
+
+[cols="4a,2a"]
+|===
+| 가치 | 지정 
+
+
+ a| 
+이 노드의 로컬 그리드 네트워크 게이트웨이의 IPv4 주소입니다. 이 주소는 GRID_NETWORK_IP 및 GRID_NETWORK_MASK로 정의된 서브넷에 있어야 합니다. DHCP로 구성된 네트워크의 경우 이 값은 무시됩니다.
+
+그리드 네트워크가 게이트웨이가 없는 단일 서브넷인 경우 서브넷의 표준 게이트웨이 주소(X.Y.Z.1) 또는 이 노드의 GRID_NETWORK_IP 값을 사용하십시오. 두 값 중 하나를 사용하면 향후 그리드 네트워크 확장이 간소화됩니다.
+ a| 
+필수
+
+|===
+
+
+==== GRID_NETWORK_IP
+
+[cols="4a,2a"]
+|===
+| 가치 | 지정 
+
+
+ a| 
+그리드 네트워크에서 이 노드의 IPv4 주소입니다. 이 키는 GRID_NETWORK_CONFIG = STATIC인 경우에만 필요하며, 다른 값의 경우에는 지정하지 마십시오.
+
+예:
+
+`1.1.1.1`
+
+`10.224.4.81`
+ a| 
+GRID_NETWORK_CONFIG = STATIC인 경우 필수입니다.
+
+그렇지 않으면 선택 사항입니다.
+
+|===
+
+
+==== GRID_NETWORK_MAC
+
+[cols="4a,2a"]
+|===
+| 가치 | 지정 
+
+
+ a| 
+컨테이너의 그리드 네트워크 인터페이스에 대한 MAC 주소입니다.
+
+6쌍의 16진수 숫자로 구성되어야 하며, 각 숫자는 콜론으로 구분되어야 합니다.
+
+예: `b2:9c:02:c2:27:30`
+ a| 
+선택 사항
+
+생략할 경우 MAC 주소가 자동으로 생성됩니다.
+
+|===
+
+
+==== GRID_NETWORK_MASK
+
+[cols="4a,2a"]
+|===
+| 가치 | 지정 
+
+
+ a| 
+그리드 네트워크에서 이 노드에 사용할 IPv4 넷마스크입니다. GRID_NETWORK_CONFIG = STATIC인 경우 이 키를 지정하고, 다른 값의 경우에는 지정하지 마십시오.
+
+예:
+
+`255.255.255.0`
+
+`255.255.248.0`
+ a| 
+GRID_NETWORK_IP가 지정되고 GRID_NETWORK_CONFIG = STATIC인 경우 필수입니다.
+
+그렇지 않으면 선택 사항입니다.
+
+|===
+
+
+==== GRID_NETWORK_MTU
+
+[cols="4a,2a"]
+|===
+| 가치 | 지정 
+
+
+ a| 
+그리드 네트워크에서 이 노드의 최대 전송 단위(MTU)입니다. GRID_NETWORK_CONFIG가 DHCP인 경우에는 지정하지 마십시오. 지정하는 경우 값은 1280에서 9216 사이여야 합니다. 생략하면 1500이 사용됩니다.
+
+점보 프레임을 사용하려면 MTU 값을 9000과 같이 점보 프레임에 적합한 값으로 설정하십시오. 그렇지 않으면 기본값을 유지하십시오.
+
+*중요*: 네트워크의 MTU 값은 노드가 연결된 스위치 포트에 구성된 값과 일치해야 합니다. 그렇지 않으면 네트워크 성능 문제 또는 패킷 손실이 발생할 수 있습니다.
+
+*중요*: 최상의 네트워크 성능을 위해서는 모든 노드의 그리드 네트워크 인터페이스에 유사한 MTU 값을 구성해야 합니다. 개별 노드의 그리드 네트워크 MTU 설정에 상당한 차이가 있는 경우 *그리드 네트워크 MTU 불일치* 경고가 발생합니다. 모든 네트워크 유형에 대해 MTU 값이 동일할 필요는 없습니다.
+
+예:
+
+`1500`
+
+`8192`
+ a| 
+선택 사항
+
+|===
+
+
+==== GRID_NETWORK_TARGET
+
+[cols="4a,2a"]
+|===
+| 가치 | 지정 
+
+
+ a| 
+StorageGRID 노드가 그리드 네트워크에 액세스하는 데 사용할 호스트 장치의 이름입니다. 네트워크 인터페이스 이름만 지원됩니다. 일반적으로 ADMIN_NETWORK_TARGET 또는 CLIENT_NETWORK_TARGET에 지정된 인터페이스 이름과 다른 인터페이스 이름을 사용합니다.
+
+*참고*: 네트워크 대상으로 본드 또는 브리지 장치를 사용하지 마십시오. 본드 장치 위에 VLAN(또는 다른 가상 인터페이스)을 구성하거나 브리지와 가상 이더넷(veth) 쌍을 사용하십시오.
+
+예:
+
+`bond0.1001`
+
+`ens192`
+ a| 
+필수
+
+|===
+
+
+==== GRID_NETWORK_TARGET_TYPE
+
+[cols="4a,2a"]
+|===
+| 가치 | 지정 
+
+
+ a| 
+인터페이스 (이 값이 유일하게 지원되는 값입니다.)
+ a| 
+선택 사항
+
+|===
+
+
+==== GRID_NETWORK_TARGET_TYPE_INTERFACE_CLONE_MAC
+
+[cols="4a,2a"]
+|===
+| 가치 | 지정 
+
+
+ a| 
+참 또는 거짓
+
+키 값을 "true"로 설정하면 StorageGRID 컨테이너가 그리드 네트워크에서 호스트 대상 인터페이스의 MAC 주소를 사용하게 됩니다.
+
+*모범 사례:* 무차별 모드가 필요한 네트워크에서는 GRID_NETWORK_TARGET_TYPE_INTERFACE_CLONE_MAC 키를 대신 사용하십시오.
+
+Linux용 MAC 복제에 대한 자세한 내용은 link:../swnodes/configuring-host-network.html#considerations-and-recommendations-for-mac-address-cloning["MAC 주소 복제에 대한 고려 사항 및 권장 사항"]
+ a| 
+모범 사례
+
+|===
+
+
+[[installation-password-key-temporary]]
+=== 설치 암호 키(임시)
+
+
+
+==== CUSTOM_TEMPORARY_PASSWORD_HASH
+
+[cols="4a,2a"]
+|===
+| 가치 | 지정 
+
+
+ a| 
+기본 관리 노드의 경우, StorageGRID 설치 중에 StorageGRID 설치 API에 사용할 기본 임시 암호를 설정하십시오.
+
+*참고*: 설치 암호는 기본 관리자 노드에만 설정하십시오. 다른 노드 유형에 암호를 설정하려고 하면 노드 구성 파일 유효성 검사가 실패합니다.
+
+설치가 완료된 후에는 이 값을 설정해도 아무런 효과가 없습니다.
+
+이 키를 생략하면 기본적으로 임시 암호가 설정되지 않습니다. 또는 StorageGRID 설치 API를 사용하여 임시 암호를 설정할 수 있습니다.
+
+최소 8자, 최대 32자 길이의 비밀번호에 대한 `crypt()` SHA-512 비밀번호 해시 형식이어야 합니다 `$6$<salt>$<password hash>`.
+
+이 해시는 SHA-512 모드의  `openssl passwd` 명령어와 같은 CLI 도구를 사용하여 생성할 수 있습니다.
+ a| 
+모범 사례
+
+|===
+
+
+[[interfaces-key]]
+=== 인터페이스 키
+
+
+
+==== INTERFACE_TARGET_nnnn
+
+[cols="4a,2a"]
+|===
+| 가치 | 지정 
+
+
+ a| 
+이 노드에 추가할 추가 인터페이스의 이름과 선택적 설명입니다. 각 노드에 여러 개의 추가 인터페이스를 추가할 수 있습니다.
+
+_nnnn_의 경우, 추가하는 각 INTERFACE_TARGET 항목에 대해 고유한 번호를 지정하십시오.
+
+값에는 베어메탈 호스트의 물리적 인터페이스 이름을 지정하십시오. 그런 다음 선택적으로 쉼표를 추가하고 VLAN 인터페이스 페이지와 HA 그룹 페이지에 표시되는 인터페이스 설명을 제공할 수 있습니다.
+
+예: `INTERFACE_TARGET_0001=ens256, Trunk`
+
+트렁크 인터페이스를 추가하는 경우 StorageGRID에서 VLAN 인터페이스를 구성해야 합니다. 액세스 인터페이스를 추가하는 경우에는 인터페이스를 HA 그룹에 직접 추가할 수 있으며, VLAN 인터페이스를 구성할 필요가 없습니다.
+ a| 
+선택 사항
+
+|===
+
+
+[[maximum-ram-key]]
+=== 최대 RAM 키
+
+
+
+==== MAXIMUM_RAM
+
+[cols="4a,2a"]
+|===
+| 가치 | 지정 
+
+
+ a| 
+이 노드가 사용할 수 있는 최대 RAM 용량입니다. 이 키를 생략하면 노드에 메모리 제한이 없습니다. 운영 환경의 노드에 이 필드를 설정할 때는 최소 24GB, 전체 시스템 RAM보다 16~32GB 적은 값을 지정하십시오.
+
+*참고*: RAM 값은 노드의 실제 메타데이터 예약 공간에 영향을 줍니다. 자세한 내용은 link:../admin/managing-object-metadata-storage.html["메타데이터 예약 공간에 대한 설명"]을 참조하십시오.
+
+이 필드의 형식은  `_numberunit_`이며, 여기서  `_unit_`는  `b`,  `k`,  `m`, 또는  `g`가 될 수 있습니다.
+
+예:
+
+`24g`
+
+`38654705664b`
+
+*참고*: 이 옵션을 사용하려면 메모리 cgroups에 대한 커널 지원을 활성화해야 합니다.
+ a| 
+선택 사항
+
+|===
+
+
+[[node-type-keys]]
+=== 노드 유형 키
+
+
+
+==== NODE_TYPE
+
+[cols="4a,2a"]
+|===
+| 가치 | 지정 
+
+
+ a| 
+노드 유형:
+
+* VM_Admin_Node
+* VM_Storage_Node
+* VM_Archive_Node
+* VM_API_Gateway
+
+ a| 
+필수
+
+|===
+
+
+==== STORAGE_TYPE
+
+[cols="4a,2a"]
+|===
+| 가치 | 지정 
+
+
+ a| 
+스토리지 노드에 포함되는 객체 유형을 정의합니다. 자세한 내용은 link:../primer/what-storage-node-is.html#types-of-storage-nodes["스토리지 노드의 유형"]을 참조하십시오. 이 키는 NODE_TYPE = VM_Storage_Node인 노드에만 필요하며, 다른 노드 유형에는 지정하지 마십시오. 스토리지 유형:
+
+* 결합된
+* 데이터
+* 메타데이터
+
+
+*참고*: STORAGE_TYPE이 지정되지 않은 경우 스토리지 노드 유형은 기본적으로 결합형(데이터 및 메타데이터)으로 설정됩니다.
+ a| 
+선택 사항
+
+|===
+
+
+[[port-remap-keys]]
+=== 포트 재매핑 키
+
+
+NOTE: 포트 재매핑 지원은 더 이상 사용되지 않으며 향후 릴리스에서 제거될 예정입니다. 재매핑된 포트를 제거하려면 link:../maintain/removing-port-remaps-on-bare-metal-hosts.html["베어메탈 호스트에서 포트 재매핑 제거"]을 참조하십시오.
+
+
+
+==== PORT_REMAP
+
+[cols="4a,2a"]
+|===
+| 가치 | 지정 
+
+
+ a| 
+노드가 내부 그리드 노드 통신 또는 외부 통신에 사용하는 모든 포트를 다시 매핑합니다. 기업 네트워킹 정책으로 인해 StorageGRID에서 사용하는 하나 이상의 포트가 제한되는 경우 포트 재매핑이 필요합니다. 자세한 내용은 link:../network/internal-grid-node-communications.html["내부 그리드 노드 통신"] 또는 link:../network/external-communications.html["외부 통신"]을 참조하십시오.
+
+*중요*: 로드 밸런서 엔드포인트를 구성하는 데 사용할 포트를 다시 매핑하지 마십시오.
+
+*참고*: PORT_REMAP만 설정된 경우, 지정한 매핑이 수신 및 송신 통신 모두에 사용됩니다. PORT_REMAP_INBOUND도 지정된 경우, PORT_REMAP은 송신 통신에만 적용됩니다.
+
+사용되는 형식은 다음과 같습니다. `_network type_/_protocol_/_default port used by grid node_/_new port_`, 여기서  `_network type_`는 grid, admin 또는 client이고  `_protocol_`는 tcp 또는 udp입니다.
+
+예: `PORT_REMAP = client/tcp/18082/443`
+
+쉼표로 구분된 목록을 사용하여 여러 포트를 재매핑할 수도 있습니다.
+
+예: `PORT_REMAP = client/tcp/18082/443, client/tcp/18083/80`
+ a| 
+선택 사항
+
+|===
+
+
+==== PORT_REMAP_INBOUND
+
+[cols="4a,2a"]
+|===
+| 가치 | 지정 
+
+
+ a| 
+수신 통신을 지정된 포트로 다시 매핑합니다. PORT_REMAP_INBOUND를 지정했지만 PORT_REMAP 값을 지정하지 않으면 해당 포트의 송신 통신은 변경되지 않습니다.
+
+*중요*: 로드 밸런서 엔드포인트를 구성하는 데 사용할 포트를 다시 매핑하지 마십시오.
+
+사용되는 형식은 다음과 같습니다. `_network type_/_protocol_/_remapped port_/_default port used by grid node_`, 여기서  `_network type_`는 grid, admin 또는 client이고  `_protocol_`는 tcp 또는 udp입니다.
+
+예: `PORT_REMAP_INBOUND = grid/tcp/3022/22`
+
+쉼표로 구분된 목록을 사용하여 여러 개의 수신 포트를 다시 매핑할 수도 있습니다.
+
+예: `PORT_REMAP_INBOUND = grid/tcp/3022/22, admin/tcp/3022/22`
+ a| 
+선택 사항
+
+|===

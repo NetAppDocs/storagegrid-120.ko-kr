@@ -1,0 +1,30 @@
+---
+permalink: audit/event-specific-data.html 
+sidebar: sidebar 
+keywords: audit message, event, shea, s3 head 
+summary: 감사 로그의 각 감사 메시지는 시스템 이벤트와 관련된 특정 데이터를 기록합니다. 
+---
+= StorageGRID 감사 메시지의 이벤트별 데이터
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+감사 로그의 각 감사 메시지는 시스템 이벤트와 관련된 특정 데이터를 기록합니다.
+
+메시지 자체를 식별하는 시작 `[AUDT:` 컨테이너 다음에는 감사 메시지에 설명된 이벤트 또는 작업에 대한 정보를 제공하는 속성 집합이 나옵니다. 이러한 속성은 다음 예에서 강조 표시됩니다.
+
+[listing, subs="+quotes"]
+----
+2018-12-05T08:24:45.921845 [AUDT: *\[RSLT\(FC32\):SUCS\]*
+*\[TIME\(UI64\):11454\]\[SAIP\(IPAD\):"10.224.0.100"\]\[S3AI\(CSTR\):"60025621595611246499"\]*
+*\[SACC\(CSTR\):"account"\]\[S3AK\(CSTR\):"SGKH4_Nc8SO1H6w3w0nCOFCGgk__E6dYzKlumRsKJA=="\]*
+*\[SUSR\(CSTR\):"urn:sgws:identity::60025621595611246499:root"\]*
+*\[SBAI\(CSTR\):"60025621595611246499"\]\[SBAC\(CSTR\):"account"\]\[S3BK\(CSTR\):"bucket"\]*
+*\[S3KY\(CSTR\):"object"\]\[CBID\(UI64\):0xCC128B9B9E428347\]*
+*\[UUID\(CSTR\):"B975D2CE-E4DA-4D14-8A23-1CB4B83F2CD8"\]\[CSIZ\(UI64\):30720\]*[AVER(UI32):10]
+\[ATIM(UI64):1543998285921845]\[ATYP\(FC32\):SHEA\][ANID(UI32):12281045][AMID(FC32):S3RQ]
+\[ATID(UI64):15552417629170647261]]
+----
+ `ATYP` 요소(예시에서 밑줄 표시)는 메시지를 생성한 이벤트를 식별합니다. 이 예시 메시지에는 link:shea-s3-head.html["SHEA"] 메시지 코드([ATYP(FC32):SHEA])가 포함되어 있으며, 이는 S3 HEAD 요청이 성공적으로 완료되어 생성되었음을 나타냅니다.

@@ -1,0 +1,25 @@
+---
+permalink: audit/audit-messages-main.html 
+sidebar: sidebar 
+keywords: storagegrid, audit, messages, message 
+summary: 시스템에서 반환되는 감사 메시지에 대한 자세한 설명은 다음 섹션에 나와 있습니다. 각 감사 메시지는 먼저 해당 메시지가 나타내는 활동 유형별로 관련 메시지를 그룹화한 표에 나열됩니다. 이러한 그룹화는 감사 대상 활동 유형을 이해하고 원하는 감사 메시지 필터링 유형을 선택하는 데 유용합니다. 
+---
+= StorageGRID의 감사 메시지 유형 및 코드에 대해 알아보십시오
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+시스템에서 반환되는 감사 메시지에 대한 자세한 설명은 다음 섹션에 나와 있습니다. 각 감사 메시지는 먼저 해당 메시지가 나타내는 활동 유형별로 관련 메시지를 그룹화한 표에 나열됩니다. 이러한 그룹화는 감사 대상 활동 유형을 이해하고 원하는 감사 메시지 필터링 유형을 선택하는 데 유용합니다.
+
+감사 메시지는 4자리 코드별로 알파벳순으로 나열됩니다. 이 알파벳순 목록을 통해 특정 메시지에 대한 정보를 찾을 수 있습니다.
+
+이 장 전체에서 사용되는 네 자리 코드는 다음 예시 메시지에 표시된 것처럼 감사 메시지에서 발견되는 ATYP 값입니다.
+
+[listing, subs="specialcharacters,quotes"]
+----
+2014-07-17T03:50:47.484627
+\[AUDT:[RSLT(FC32):VRGN][AVER(UI32):10][ATIM(UI64):1405569047484627][*ATYP\(FC32\):SYSU*][ANID(UI32):11627225][AMID(FC32):ARNI][ATID(UI64):9445736326500603516]]
+----
+감사 메시지 수준 설정, 로그 대상 변경 및 감사 정보를 위한 외부 syslog 서버 사용에 대한 자세한 내용은 link:../monitor/configure-log-management.html["로그 관리 및 외부 syslog 서버 구성"]을 참조하십시오.

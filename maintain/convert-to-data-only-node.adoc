@@ -1,0 +1,57 @@
+---
+permalink: maintain/convert-to-data-only-node.html 
+sidebar: sidebar 
+keywords: storagegrid, convert node, data-only node 
+summary: 성능을 향상시키려면 속도가 느린 비 ADC 스토리지 노드를 데이터 전용 스토리지 노드로 변환할 수 있습니다. 
+---
+= StorageGRID 스토리지 노드를 데이터 전용 노드로 변환
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+성능을 향상시키려면 속도가 느린 비 ADC 스토리지 노드를 데이터 전용 스토리지 노드로 변환할 수 있습니다.
+
+스토리지 노드의 성능 특성이 서로 다른 경우, 특정 스토리지 노드를 데이터 전용으로 사용하는 것이 합리적일 수 있습니다. 예를 들어, 성능을 향상시키기 위해 데이터 전용의 고용량 회전식 디스크 스토리지 노드와 메타데이터 전용의 고성능 스토리지 노드를 함께 사용할 수 있습니다.
+
+또한, Cassandra에서 RAM이 낮은 노드를 제거하면 노드당 메타데이터 용량 제한이 증가하여 더 많은 메타데이터 용량을 확보할 수 있습니다. link:../admin/managing-object-metadata-storage.html["객체 메타데이터 저장소 관리"]을 참조하십시오.
+
+데이터 전용 노드를 변환할 때, 그리드에는 사이트당 최소 3개의 결합형 또는 메타데이터 전용 스토리지 노드가 포함되어야 합니다.
+
+.시작하기 전에
+* 현재 Grid Manager에 link:../admin/web-browser-requirements.html["지원되는 웹 브라우저"]을(를) 사용하여 로그인되어 있습니다.
+* 다음이 있습니다. link:../admin/admin-group-permissions.html["유지 관리 또는 루트 액세스 권한"]
+* 변환하려는 스토리지 노드에 ADC 서비스가 포함되어 있지 않거나, link:../maintain/move-adc-service.html["ADC 서비스를 이전했습니다."] 다른 노드로 변경해야 합니다.
+* 스토리지 노드는 메타데이터 전용 노드도 아니고 데이터 전용 노드도 아닙니다.
+* 변환하려는 스토리지 노드에 ADC 서비스가 포함되어 있지 않거나, link:../maintain/move-adc-service.html["ADC 서비스를 이전했습니다."] 다른 노드로 변경해야 합니다.
+* 사이트의 다른 노드에 (또는 사용자가 link:../expand/index.html["그리드를 확장했습니다"]) 변환하려는 스토리지 노드에서 마이그레이션될 메타데이터를 수용할 수 있는 충분한 메타데이터 공간이 있습니다.
++
+[CAUTION]
+====
+** 동일 사이트의 다른 노드로 마이그레이션되는 메타데이터가 link:../admin/managing-object-metadata-storage.html["메타데이터 예약 공간"]의 크기를 초과하면 그리드가 불안정해집니다.
+** 변환을 시작하면 그리드를 확장할 수 없습니다.
+
+
+====
+
+
+.이 작업 정보
+이 절차를 사용하여 ADC 서비스가 포함되지 않은 하나 이상의 결합 스토리지 노드를 데이터 전용 노드로 변환할 수 있습니다.
+
+이 절차는 스토리지 노드를 변환하는 것 외에도 해당 노드에서 Cassandra를 사용 중지합니다. 모든 메타데이터는 통합 스토리지 노드 또는 메타데이터 전용 스토리지 노드로 마이그레이션됩니다. 마이그레이션해야 하는 메타데이터 양에 따라 이 절차는 노드당 완료하는 데 며칠이 걸릴 수 있습니다.
+
+
+TIP: 일반적으로 노드당 메타데이터 사용량이 1TB 미만인 경우 한 번에 최대 10개의 노드를 변환할 수 있습니다. 노드당 메타데이터 사용량이 1TB를 초과하는 경우에는 절차당 최대 5개의 노드를 변환하십시오.
+
+.단계
+. 변환하려는 ADC가 아닌 스토리지 노드의 노드 ID를 기록하십시오.
+. 그리드 관리자 상단에서 도움말 아이콘을 선택한 다음 *API 문서*를 선택합니다.
+. *비공개 API 문서로 이동*을 선택합니다.
+.  `POST /private/convert-to-data-only-node/start` 작업을 선택하십시오. 자세한 내용은 link:../admin/using-grid-management-api.html#issue-api-requests["API 요청 발행"]을 참조하십시오.
++
+이 과정 동안 각 노드가 재부팅됩니다.
+
+.  `GET /private/convert-to-data-only-node`을 사용하여 절차를 모니터링할 수 있습니다. 오류가 발생하면  `POST /private/convert-to-data-only-node/retry`을 선택하여 절차를 다시 시도하십시오.
+. link:../maintain/downloading-recovery-package.html["복구 패키지 다운로드"] 이 절차를 완료한 후에.
+

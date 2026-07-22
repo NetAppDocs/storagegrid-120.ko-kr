@@ -1,0 +1,45 @@
+---
+section: fabricpool
+title: FabricPool가 있는 StorageGRID
+entries:
+- title: 구성 워크플로우
+  pdf-filename: FabricPool가 있는 StorageGRID
+  url: "/fabricpool/index.html"
+- title: FabricPool 클라우드 계층에 대한 정보
+  url: "/fabricpool/information-needed-to-attach-storagegrid-as-cloud-tier.html"
+- title: FabricPool 설정 마법사 사용
+  entries:
+  - title: 설정 마법사 개요
+    url: "/fabricpool/use-fabricpool-setup-wizard.html"
+  - title: "${post_edited_translations.segment}"
+    url: "/fabricpool/use-fabricpool-setup-wizard-steps.html"
+- title: StorageGRID 수동으로 구성
+  entries:
+  - title: HA 그룹 생성
+    url: "/fabricpool/creating-ha-group-for-fabricpool.html"
+  - title: 로드 밸런서 엔드포인트 생성
+    url: "/fabricpool/creating-load-balancer-endpoint-for-fabricpool.html"
+  - title: 테넌트 계정 생성
+    url: "/fabricpool/creating-tenant-account-for-fabricpool.html"
+  - title: S3 버킷 생성 및 액세스 키 얻기
+    url: "/fabricpool/creating-s3-bucket-and-access-key.html"
+  - title: FabricPool 데이터에 대한 ILM 구성
+    url: "/fabricpool/using-storagegrid-ilm-with-fabricpool-data.html"
+  - title: 트래픽 분류 정책 생성
+    url: "/fabricpool/creating-traffic-classification-policy-for-fabricpool.html"
+- title: StorageGRID용 ONTAP 구성
+  url: "/fabricpool/configure-ontap.html"
+- title: DNS 서버 항목을 구성합니다
+  url: "/fabricpool/configure-dns-server.html"
+- title: StorageGRID의 FabricPool 모범 사례
+  entries:
+  - title: "${post_edited_translations.segment}"
+    url: "/fabricpool/best-practices-for-high-availability-groups.html"
+  - title: 로드 밸런싱 모범 사례
+    url: "/fabricpool/best-practices-for-load-balancing.html"
+  - title: ILM을 위한 모범 사례
+    url: "/fabricpool/best-practices-ilm.html"
+  - title: 글로벌 설정에 대한 모범 사례
+    url: "/fabricpool/other-best-practices-for-storagegrid-and-fabricpool.html"
+- title: FabricPool 데이터를 StorageGRID에서 제거합니다
+  url: "/fabricpool/remove-fabricpool-data.html"

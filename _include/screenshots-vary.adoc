@@ -1,0 +1,6 @@
+= 
+:allow-uri-read: 
+
+
+
+NOTE: 첨부된 스크린샷은 예시입니다. 사용하시는 StorageGRID 버전에 따라 결과가 다를 수 있습니다.

@@ -1,0 +1,40 @@
+---
+section: troubleshoot
+title: StorageGRID 시스템 문제 해결
+entries:
+- title: 문제 해결 지침
+  pdf-filename: StorageGRID 시스템 문제 해결
+  url: "/troubleshoot/index.html"
+- title: 객체 및 저장소 문제 해결
+  entries:
+  - title: 객체 데이터 위치 확인
+    url: "/troubleshoot/confirming-object-data-locations.html"
+  - title: 객체 저장소 오류
+    url: "/troubleshoot/object-store-storage-volume-failures.html"
+  - title: 객체 무결성 확인
+    url: "/troubleshoot/verifying-object-integrity.html"
+  - title: S3 PUT 객체 크기가 너무 크다는 경고 문제 해결
+    url: "/troubleshoot/troubleshoot-s3-put-object-size-too-large-alert.html"
+  - title: 분실되거나 누락된 객체 데이터 문제 해결
+    entries:
+    - title: 객체를 검색하는 방법
+      pdf-filename: 분실되거나 누락된 객체 데이터 문제 해결
+      url: "/troubleshoot/troubleshooting-lost-and-missing-object-data.html"
+    - title: 잠재적으로 손실된 객체 조사
+      url: "/troubleshoot/investigating-potentially-lost-objects.html"
+  - title: 객체 데이터 저장 용량 부족 경고 문제 해결
+    url: "/troubleshoot/troubleshooting-low-object-data-storage-alert.html"
+  - title: 낮은 읽기 전용 워터마크 재정의 알림 문제 해결
+    url: "/troubleshoot/troubleshoot-low-watermark-alert.html"
+- title: 메타데이터 문제 해결
+  url: "/troubleshoot/troubleshooting-metadata-issues.html"
+- title: 인증서 오류 해결
+  url: "/troubleshoot/troubleshooting-certificate-errors.html"
+- title: 관리자 노드 및 사용자 인터페이스 문제 해결
+  url: "/troubleshoot/troubleshooting-admin-node-and-user-interface-issues.html"
+- title: 네트워크, 하드웨어 및 플랫폼 문제 해결
+  url: "/troubleshoot/troubleshooting-network-hardware-and-platform-issues.html"
+- title: 외부 syslog 서버 문제 해결
+  url: "/troubleshoot/troubleshooting-syslog-server.html"
+- title: 로드 밸런서 캐싱 문제 해결
+  url: "/troubleshoot/troubleshooting-load-balancer-caching.html"

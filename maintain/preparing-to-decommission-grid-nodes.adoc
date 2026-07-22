@@ -1,0 +1,14 @@
+---
+permalink: maintain/preparing-to-decommission-grid-nodes.html 
+sidebar: sidebar 
+keywords: storagegrid, decommission 
+summary: 그리드 노드 제거 시 고려 사항을 검토하고, 소거 코딩된 데이터에 대해 활성화된 복구 작업이 없는지 확인해야 합니다. 
+---
+= StorageGRID 노드 사용 중지를 준비하세요
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+그리드 노드 제거 시 고려 사항을 검토하고, 소거 코딩된 데이터에 대해 활성화된 복구 작업이 없는지 확인해야 합니다.

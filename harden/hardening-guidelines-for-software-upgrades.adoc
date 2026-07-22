@@ -1,0 +1,55 @@
+---
+permalink: harden/hardening-guidelines-for-software-upgrades.html 
+sidebar: sidebar 
+keywords: StorageGRID, hardening guidelines, upgrades 
+summary: 공격으로부터 시스템을 보호하려면 StorageGRID 시스템과 관련 서비스를 항상 최신 상태로 유지해야 합니다. 
+---
+= StorageGRID 소프트웨어 업그레이드를 위한 보안 강화 지침
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+공격으로부터 시스템을 보호하려면 StorageGRID 시스템과 관련 서비스를 항상 최신 상태로 유지해야 합니다.
+
+
+
+[[upgrades-to-storagegrid-software]]
+== StorageGRID 소프트웨어 업그레이드
+
+가능하면 StorageGRID 소프트웨어를 최신 주요 릴리스 또는 이전 주요 릴리스로 업그레이드하십시오. StorageGRID를 최신 상태로 유지하면 알려진 취약점이 활성화되는 시간을 줄이고 전체 공격 표면을 축소하는 데 도움이 됩니다. 또한 최신 StorageGRID 릴리스에는 이전 릴리스에 포함되지 않은 보안 강화 기능이 있는 경우가 많습니다.
+
+ https://imt.netapp.com/matrix/#welcome["NetApp 상호 운용성 매트릭스 도구"^](IMT)에 문의하여 사용해야 할 StorageGRID 소프트웨어 버전을 확인하십시오. 핫픽스가 필요한 경우 NetApp은 최신 릴리스용 업데이트를 우선적으로 제공합니다. 일부 패치는 이전 릴리스와 호환되지 않을 수 있습니다.
+
+* 최신 StorageGRID 릴리스 및 핫픽스를 다운로드하려면  https://mysupport.netapp.com/site/products/all/details/storagegrid/downloads-tab["NetApp 다운로드: StorageGRID"^]로 이동하십시오.
+* StorageGRID 소프트웨어를 업그레이드하려면 link:../upgrade/performing-upgrade.html["업그레이드 지침"]을 참조하십시오.
+* 핫픽스를 적용하려면 link:../maintain/storagegrid-hotfix-procedure.html["StorageGRID 핫픽스 절차"]을 참조하십시오.
+
+
+
+
+[[upgrades-to-external-services]]
+== 외부 서비스 업그레이드
+
+외부 서비스에는 StorageGRID에 간접적으로 영향을 미치는 취약점이 있을 수 있습니다. StorageGRID가 의존하는 서비스를 최신 상태로 유지해야 합니다. 이러한 서비스에는 LDAP, KMS(또는 KMIP 서버), DNS, NTP가 포함됩니다.
+
+지원되는 버전 목록은 https://imt.netapp.com/matrix/#welcome["NetApp 상호 운용성 매트릭스 도구"^]을 참조하세요.
+
+
+
+[[upgrades-to-hypervisors]]
+== 하이퍼바이저 업그레이드
+
+StorageGRID 노드가 VMware 또는 다른 하이퍼바이저에서 실행 중인 경우 하이퍼바이저 소프트웨어 및 펌웨어가 최신 버전인지 확인해야 합니다.
+
+지원되는 버전 목록은 https://imt.netapp.com/matrix/#welcome["NetApp 상호 운용성 매트릭스 도구"^]을 참조하세요.
+
+
+
+[[upgrades-to-linux-nodes]]
+== *Linux 노드 업그레이드*
+
+StorageGRID 노드가 Linux 호스트 플랫폼을 사용하는 경우 호스트 운영 체제에 보안 업데이트 및 커널 업데이트가 적용되었는지 확인해야 합니다. 또한 취약한 하드웨어에 대한 펌웨어 업데이트가 제공되면 해당 업데이트를 적용해야 합니다.
+
+지원되는 버전 목록은 https://imt.netapp.com/matrix/#welcome["NetApp 상호 운용성 매트릭스 도구"^]을 참조하세요.

@@ -1,0 +1,119 @@
+---
+permalink: release-notes/whats-new.html 
+sidebar: sidebar 
+keywords: what is new in StorageGRID 12.0 
+summary: StorageGRID 12.0은 객체 스토리지 용량을 확장하고, AI/ML 워크로드 지원을 개선하며, 그리드 연합을 강화하고, 시스템 관리를 간소화하며, 플랫폼 전반의 보안을 강화합니다. 
+---
+= StorageGRID 12.0의 새로운 기능
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+StorageGRID 12.0은 객체 스토리지 용량을 확장하고, AI/ML 워크로드 지원을 개선하며, 그리드 연합을 강화하고, 시스템 관리를 간소화하며, 플랫폼 전반의 보안을 강화합니다.
+
+최근 StorageGRID 12.0 릴리스의 수정된 문제 및 알려진 문제에 대한 자세한 내용은 https://library.netapp.com/ecm/ecm_download_file/ECMLP3351267["StorageGRID 12.0 릴리스 노트"^]를 참조하십시오. NetApp 계정으로 로그인하거나 계정을 생성하여 릴리스 노트에 액세스해야 합니다.
+
+
+
+[[appliances]]
+== 어플라이언스
+
+* 스토리지 용량과 비용 효율성이 크게 향상되었습니다.
+* 자동 드라이브 펌웨어 업그레이드는 시스템 신뢰성을 향상시키고 유지 관리 부담을 줄여줍니다.
+
+
+
+
+[[artificial-intelligence-ai-and-machine-learning-ml]]
+== 인공지능(AI)과 머신러닝(ML)
+
+* link:../tenant/what-is-branch-bucket.html["브랜치 버킷"]랜섬웨어 복구 속도를 높이고 테스트 및 실험을 위한 격리된 데이터 세트를 제공하기 위해 버킷의 특정 시점 버전을 허용합니다.
+* S3 캐싱 레이어는 AI/ML 학습 성능을 향상시킵니다.
+
+
+
+
+[[capacity]]
+== 용량
+
+StorageGRID는 이제 1조 개의 객체를 지원하며, 이는 이전 제한의 두 배가 넘는 수치입니다.  https://fusion.netapp.com/["NetApp Fusion 툴"^]를 참조하여 StorageGRID의 크기를 조정하고 설계하십시오.
+
+
+
+[[cassandra-updates]]
+== Cassandra 업데이트
+
+StorageGRID는 이제 메타데이터 저장을 위해 최신 버전의 Cassandra를 사용합니다. 이 버전의 Cassandra는 디스크 공간을 더욱 효율적으로 사용하여 더 많은 메타데이터를 저장합니다.
+
+변경 후 link:../upgrade/index.html["StorageGRID 11.9에서 12.0으로 업그레이드"], 1~3일 동안 백그라운드에서 메타데이터 형식 업데이트가 진행됩니다. 이 기간 동안 메타데이터 확장과 같이 메타데이터 스트리밍을 사용하는 일부 유지 관리 절차가 비활성화됩니다.
+
+link:../upgrade/performing-upgrade.html#upgrade-other-nodes["다른 노드 업그레이드"]을 참조하십시오.
+
+
+
+[[federation]]
+== 연합
+
+* 이제 link:../admin/managing-users.html#import-federated-users["최대 100명의 페더레이션 사용자 가져오기"] StorageGRID로 이동할 수 있습니다.
+* 이제 S3 버킷에 대해 link:../ilm/configuring-regions-optional-and-s3-only.html["기본 영역을 수정합니다"]할 수 있습니다. 이 기능을 통해 데이터 로케일 및 규정 준수 관리에 있어 더욱 유연성을 확보할 수 있습니다.
+* 이제 S3 객체 잠금이 활성화된 버킷 간의 크로스 그리드 복제를 구성할 수 있습니다. link:../admin/grid-federation-what-is-cross-grid-replication.html#cgr-with-ol["S3 객체 잠금을 사용한 크로스 그리드 복제"]을 참조하십시오.
++
+NetApp 은 이 기능을 StorageGRID 12.0 소스 버킷과 대상 버킷 간에만 사용하는 것을 권장합니다. 하지만 S3 객체 잠금이 비활성화된 StorageGRID 11.9 소스 버킷과 S3 객체 잠금이 활성화된 StorageGRID 12.0 대상 버킷 간에도 이 기능이 지원됩니다.
+
+
+
+
+
+[[manageability]]
+== 관리 가능성
+
+* 개선된 link:../maintain/decommission-procedure.html["폐기 절차"]은 시간과 복잡성을 줄여 운영 효율성을 향상시킵니다.
+* 향상된 강력한 전역 일관성 동작은 그리드에 세 개 이상의 사이트가 있는 경우 클라이언트 요청에 대한 사이트 장애 허용 범위를 제공합니다.
++
+** StorageGRID 12.0 이상 버전을 새로 설치할 경우, link:../s3/consistency.html["강력한 글로벌 일관성"]이 설정되어 있으면 기본적으로 쿼럼 시맨틱스를 사용합니다.
+** StorageGRID 11.9에서 StorageGRID 12.0으로 업그레이드하는 경우, 업그레이드된 그리드는 강력한 전역 일관성에 대한 이전 동작을 유지합니다.
+
+
+
+
+
+NOTE: 강력한 전역 일관성을 위해 이전 동작으로 되돌려야 하는 경우, 지침은  https://kb.netapp.com/hybrid/StorageGRID/Object_Mgmt/Configuring_StorageGRID_quorum_semantics_for_strong-global_consistency["강력한 전역 일관성을 위한 StorageGRID 쿼럼 시맨틱 구성"^]을 참조하십시오.
+
+* 로그 업로드를 시작할 수 있는 기능은 link:../admin/configure-autosupport-grid-manager.html["AutoSupport"] 지원 대응 속도를 향상시키는 데 도움이 됩니다.
+* 재부팅 시간 단축 https://docs.netapp.com/us-en/storagegrid-appliances/index.html["어플라이언스"^]으로 가동 중지 시간을 최소화하여 전반적인 시스템 가용성을 향상시킵니다.
+* link:../maintain/move-adc-service.html["ADC 서비스를 이동할 수 있는 기능"] 다른 스토리지 노드로 서비스를 이전하면 ADC 서비스를 호스팅하는 스토리지 노드 관리의 유연성과 복원력이 향상됩니다. 스토리지 노드를 폐기하거나 데이터 전용 노드로 전환하기 전에 ADC 서비스를 이전할 수 있습니다.
+* 데이터 스토리지 용량을 최대화하려면 link:../maintain/convert-to-data-only-node.html["스토리지 노드를 데이터 전용 노드로 변환"]을(를) 수행할 수 있으며, 이렇게 하면 해당 노드의 메타데이터가 결합 스토리지 노드 또는 메타데이터 전용 스토리지 노드로 마이그레이션됩니다.
+* 기본 관리 노드를 제외한 모든 관리 노드가 link:../maintain/selecting-node-recovery-procedure.html["다른 노드 복구"] 할 수 있는 기능은 시스템 복구 및 내결함성을 향상시켜 전반적인 안정성을 개선합니다.
+* 이제 사용자는 S3 버킷을 사용하여 link:../monitor/configure-log-management.html#use-a-bucket["감사 로그를 장기간 보관합니다."].
+
+
+
+
+[[security]]
+== 보안
+
+* 강화된 데이터 암호화 및 무결성 보호는 향상된 보안 및 성능을 제공합니다.
+* 저장된 비밀번호의 보안이 강화되어 무단 액세스 위험이 줄어듭니다.
+* link:../admin/manage-external-ssh-access.html["SSH는 기본적으로 차단되어 있습니다."] 보안을 강화하면서 제어된 액세스를 허용합니다.
+
+
+
+
+[[tenant-groups]]
+== 테넌트 그룹
+
+* 이제 link:../tenant/manage-groups.html["새로운 S3 트러스트 정책 구성"]를 통해 AssumeRole API를 지원할 수 있습니다. AssumeRole 함수는 향상된 보안과 유연한 액세스 제어를 위한 단기 자격 증명을 제공합니다.
+* 버킷별 객체 수 할당량을 통해 스토리지 리소스를 더욱 효과적으로 제어하고 관리할 수 있습니다.
+
+
+
+
+[[user-interface]]
+== 사용자 인터페이스
+
+* 어두운 테마 및 시스템 테마 설정은 Grid Manager 및 Tenant Manager의 사용자 메뉴에서 사용할 수 있습니다.
+* 감사 및 시스템 로그 서버 페이지(이름이 link:../monitor/configure-log-management.html["로그 관리"]로 변경됨)가 재구성되었으며, 백업 목적으로 시스템 버킷에 로그를 저장하는 기능이 추가되었습니다.
+* 기존 그리드 토폴로지 페이지가 제거되었습니다. 지난 몇 차례의 StorageGRID 릴리스를 통해 해당 페이지에서 사용 가능했던 작업 및 메트릭은 그리드 관리자의 다른 페이지, 특히 link:../monitor/viewing-nodes-page.html["노드 페이지"]으로 이전되었습니다.
+

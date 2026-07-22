@@ -1,0 +1,55 @@
+---
+permalink: primer/hybrid-clouds-with-storagegrid.html 
+sidebar: sidebar 
+keywords: StorageGRID, hybrid cloud, cloud storage pool, platform services, fabricpool, ontap 
+summary: 정책 기반 데이터 관리를 구현하여 클라우드 스토리지 풀에 객체를 저장하고, StorageGRID 플랫폼 서비스를 활용하며, NetApp FabricPool을 사용하여 ONTAP에서 StorageGRID로 데이터를 계층화함으로써 하이브리드 클라우드 구성에서 StorageGRID를 사용합니다. 
+---
+= StorageGRID를 사용한 하이브리드 클라우드
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+정책 기반 데이터 관리를 구현하여 클라우드 스토리지 풀에 객체를 저장하고, StorageGRID 플랫폼 서비스를 활용하며, NetApp FabricPool을 사용하여 ONTAP에서 StorageGRID로 데이터를 계층화함으로써 하이브리드 클라우드 구성에서 StorageGRID를 사용합니다.
+
+
+
+[[cloud-storage-pools]]
+== 클라우드 스토리지 풀
+
+클라우드 스토리지 풀을 사용하면 StorageGRID 시스템 외부에 객체를 저장할 수 있습니다. 예를 들어, 자주 액세스하지 않는 객체를 Amazon S3 Glacier, S3 Glacier Deep Archive, Google Cloud 또는 Microsoft Azure Blob 스토리지의 아카이브 액세스 계층과 같은 저렴한 클라우드 스토리지로 이동할 수 있습니다. 또는 StorageGRID 스토리지 볼륨이나 스토리지 노드 장애로 인해 손실된 데이터를 복구하는 데 사용할 수 있도록 StorageGRID 객체의 클라우드 백업을 유지할 수도 있습니다.
+
+타사 파트너 스토리지(디스크 및 테이프 스토리지 포함)도 지원됩니다.
+
+
+NOTE: FabricPool에서 클라우드 스토리지 풀을 사용하는 것은 클라우드 스토리지 풀 대상에서 객체를 검색하는 데 추가적인 지연 시간이 발생하기 때문에 지원되지 않습니다.
+
+
+
+[[s3-platform-services]]
+== S3 플랫폼 서비스
+
+S3 플랫폼 서비스를 사용하면 원격 서비스를 객체 복제, 이벤트 알림 또는 검색 통합을 위한 엔드포인트로 활용할 수 있습니다. 플랫폼 서비스는 그리드의 ILM 규칙과 독립적으로 작동하며, 개별 S3 버킷에 대해 활성화할 수 있습니다. 지원되는 서비스는 다음과 같습니다.
+
+* CloudMirror 복제 서비스는 지정된 객체를 대상 S3 버킷(Amazon S3 또는 두 번째 StorageGRID 시스템)에 자동으로 미러링합니다.
+* 이벤트 알림 서비스는 지정된 작업에 대한 메시지를 Amazon SNS(Simple Notification Service) 이벤트 수신을 지원하는 외부 엔드포인트로 전송합니다.
+* 검색 통합 서비스는 객체 메타데이터를 외부 Elasticsearch 서비스로 전송하여 타사 도구를 사용하여 메타데이터를 검색, 시각화 및 분석할 수 있도록 합니다.
+
+
+예를 들어, CloudMirror 복제를 사용하여 특정 고객 기록을 Amazon S3에 미러링한 다음 AWS 서비스를 활용하여 데이터에 대한 분석을 수행할 수 있습니다.
+
+
+
+[[ontap-data-tiering-using-fabricpool]]
+== ONTAP 데이터 계층화(FabricPool 사용)
+
+ONTAP 스토리지 비용을 절감하려면 FabricPool을 사용하여 데이터를 StorageGRID로 계층화하십시오. FabricPool은 온프레미스 또는 오프프레미스에서 저렴한 객체 스토리지 계층으로 데이터를 자동으로 계층화할 수 있도록 지원합니다.
+
+수동 계층화 솔루션과 달리 FabricPool은 데이터 계층화를 자동화하여 스토리지 비용을 절감함으로써 총 소유 비용을 줄입니다. StorageGRID를 포함한 퍼블릭 및 프라이빗 클라우드로 계층화하여 클라우드 경제성의 이점을 제공합니다.
+
+.관련 정보
+* link:../ilm/what-cloud-storage-pool-is.html["클라우드 스토리지 풀이란 무엇인가요?"]
+* link:../tenant/what-platform-services-are.html["플랫폼 서비스 관리"]
+* link:../fabricpool/index.html["StorageGRID를 FabricPool에 대해 구성합니다"]
+

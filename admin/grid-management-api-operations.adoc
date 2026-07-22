@@ -1,0 +1,75 @@
+---
+permalink: admin/grid-management-api-operations.html 
+sidebar: sidebar 
+keywords: Grid Management API,  API operations 
+summary: 그리드 관리 API는 사용 가능한 API 작업을 다음 섹션으로 구성합니다. 
+---
+= StorageGRID의 Grid Management API 작업
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+그리드 관리 API는 사용 가능한 작업을 다음 섹션으로 구성합니다.
+
+
+NOTE: 이 목록에는 공개 API에서 사용할 수 있는 작업만 포함되어 있습니다.
+
+* *계정*: 스토리지 테넌트 계정을 관리하는 작업으로, 새 계정 생성 및 특정 계정의 스토리지 사용량 조회 등이 포함됩니다.
+* *alert-history*: 해결된 경고에 대한 작업 내역입니다.
+* *alert-receivers*: 알림 수신자(이메일)에 대한 작업입니다.
+* *alert-rules*: 경고 규칙에 대한 작업.
+* *alert-silences*: 경보 해제 관련 작업.
+* *alerts*: 알림에 대한 작업.
+* *감사*: 감사 구성을 나열하고 업데이트하는 작업입니다.
+* *auth*: 사용자 세션 인증을 수행하는 작업입니다.
++
+그리드 관리 API는 베어러 토큰 인증 방식을 지원합니다. 로그인하려면 인증 요청의 JSON 본문에 사용자 이름과 비밀번호를 입력해야 합니다(예:  `POST /api/v3/authorize`). 사용자 인증에 성공하면 보안 토큰이 반환됩니다. 이 토큰은 이후 API 요청의 헤더에 반드시 포함해야 합니다("Authorization: Bearer _token_"). 토큰은 16시간 후에 만료됩니다.
+
++
+
+NOTE: StorageGRID 시스템에서 싱글 사인온(SSO)이 활성화된 경우 인증을 위해 다른 단계를 수행해야 합니다. "싱글 사인온이 활성화된 경우 API 인증"을 참조하십시오.
+
++
+인증 보안 개선에 대한 자세한 내용은 "교차 사이트 요청 위조 방지"를 참조하십시오.
+
+* *client-certificates*: 외부 모니터링 도구를 사용하여 StorageGRID에 안전하게 액세스할 수 있도록 클라이언트 인증서를 구성하는 작업입니다.
+* *config*: 제품 릴리스 및 그리드 관리 API 버전과 관련된 작업입니다. 제품 릴리스 버전과 해당 릴리스에서 지원하는 그리드 관리 API의 주요 버전을 나열할 수 있으며, 더 이상 사용되지 않는 API 버전을 비활성화할 수 있습니다.
+* *deactivated-features*: 비활성화되었을 수 있는 기능을 확인하기 위한 작업입니다.
+* *dns-servers*: 구성된 외부 DNS 서버를 나열하고 변경하는 작업입니다.
+* *drive-details*: 특정 스토리지 어플라이언스 모델의 드라이브에 대한 작업입니다.
+* *endpoint-domain-names*: S3 엔드포인트 도메인 이름을 나열하고 변경하는 작업입니다.
+* *erasure-coding*: 이레이저 코딩 프로파일에 대한 작업.
+* *확장*: 확장에 대한 작업(절차 수준).
+* *expansion-nodes*: 확장에 대한 작업(노드 수준).
+* *expansion-sites*: 확장(사이트 수준)에 대한 작업.
+* *grid-networks*: 그리드 네트워크 목록을 표시하고 변경하는 작업입니다.
+* *grid-passwords*: 그리드 암호 관리를 위한 작업입니다.
+* *그룹*: 로컬 그리드 관리자 그룹을 관리하고 외부 LDAP 서버에서 페더레이션된 그리드 관리자 그룹을 검색하는 작업입니다.
+* *identity-source*: 외부 ID 소스를 구성하고 페더레이션된 그룹 및 사용자 정보를 수동으로 동기화하는 작업입니다.
+* *ilm*: 정보 라이프사이클 관리(ILM) 관련 운영.
+* *in-progress-procedures*: 현재 진행 중인 유지 관리 절차를 검색합니다.
+* *라이선스*: StorageGRID 라이선스를 검색하고 업데이트하는 작업입니다.
+* *로그*: 로그 파일을 수집하고 다운로드하는 작업.v
+* *메트릭*: StorageGRID 메트릭에 대한 작업으로, 특정 시점의 메트릭 쿼리와 특정 기간 동안의 메트릭 쿼리를 포함합니다. Grid Management API는 백엔드 데이터 소스로 Prometheus 시스템 모니터링 도구를 사용합니다. Prometheus 쿼리 구성에 대한 자세한 내용은 Prometheus 웹 사이트를 참조하십시오.
++
+
+NOTE: 이름에 ``_private_``이(가) 포함된 메트릭은 내부 용도로만 사용됩니다. 이러한 메트릭은 StorageGRID 릴리스 간에 예고 없이 변경될 수 있습니다.
+
+* *node-details*: 노드 세부 정보에 대한 작업입니다.
+* *node-health*: 노드 상태에 대한 작업.
+* *node-storage-state*: 노드 스토리지 상태에 대한 작업.
+* *ntp-servers*: 외부 네트워크 시간 프로토콜(NTP) 서버를 나열하거나 업데이트하는 작업입니다.
+* *객체*: 객체 및 객체 메타데이터에 대한 작업.
+* *복구*: 복구 절차를 위한 작업.
+* *recovery-package*: 복구 패키지를 다운로드하는 작업입니다.
+* *regions*: 지역을 보고 생성하는 작업입니다.
+* *s3-object-lock*: 전역 S3 객체 잠금 설정에 대한 작업입니다.
+* *server-certificate*: Grid Manager 서버 인증서를 보고 업데이트하는 작업입니다.
+* *snmp*: 현재 SNMP 구성에 대한 작업입니다.
+* *storage-watermarks*: 스토리지 노드 워터마크.
+* *traffic-classes*: 트래픽 분류 정책에 대한 작업입니다.
+* *untrusted-client-network*: 신뢰할 수 없는 클라이언트 네트워크 구성에 대한 작업입니다.
+* *사용자*: Grid Manager 사용자를 보고 관리하는 작업입니다.
+

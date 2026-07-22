@@ -1,0 +1,23 @@
+---
+permalink: maintain/consolidating-storage-nodes.html 
+sidebar: sidebar 
+keywords: storagegrid, storage node, consolidate storage node, consolidating storage node 
+summary: 스토리지 노드를 통합하면 사이트 또는 배포의 스토리지 노드 수를 줄이면서 스토리지 용량을 늘릴 수 있습니다. 
+---
+= StorageGRID 스토리지 노드 통합
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+스토리지 노드를 통합하면 사이트 또는 배포의 스토리지 노드 수를 줄이면서 스토리지 용량을 늘릴 수 있습니다.
+
+스토리지 노드를 통합할 때는 link:../expand/index.html["StorageGRID 시스템을 확장합니다"]용량이 더 큰 새로운 스토리지 노드를 추가하고 기존의 용량이 작은 스토리지 노드를 폐기합니다. 폐기 절차 중에 객체는 기존 스토리지 노드에서 새로운 스토리지 노드로 마이그레이션됩니다.
+
+
+NOTE: 기존의 소형 장비를 신형 모델이나 대용량 장비로 통합하는 경우,  https://docs.netapp.com/us-en/storagegrid-appliances/commonhardware/how-appliance-node-cloning-works.html["어플라이언스 노드 복제"^](또는 1:1 교체를 하지 않는 경우 어플라이언스 노드 복제 및 폐기 절차 사용)을 고려하십시오.
+
+예를 들어, 기존의 스토리지 노드 3개를 용량이 더 큰 새로운 스토리지 노드 2개로 교체할 수 있습니다. 이 경우 먼저 확장 절차를 사용하여 용량이 더 큰 새로운 스토리지 노드 2개를 추가한 다음, 폐기 절차를 사용하여 용량이 더 작은 기존의 스토리지 노드 3개를 제거합니다.
+
+기존 스토리지 노드를 제거하기 전에 새로운 용량을 추가하면 StorageGRID 시스템 전체에 데이터가 더욱 균형 있게 분산됩니다. 또한 기존 스토리지 노드가 스토리지 워터마크 수준을 초과할 가능성을 줄일 수 있습니다.

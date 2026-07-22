@@ -1,0 +1,41 @@
+---
+permalink: tenant/signing-out-of-tenant-manager.html 
+sidebar: sidebar 
+keywords: how to sign out of tenant manager 
+summary: 테넌트 관리자 사용을 마친 후에는 무단 사용자가 StorageGRID 시스템에 접근하지 못하도록 반드시 로그아웃해야 합니다. 브라우저의 쿠키 설정에 따라 브라우저를 닫는 것만으로는 시스템에서 로그아웃되지 않을 수 있습니다. 
+---
+= StorageGRID 테넌트 관리자에서 로그아웃합니다.
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+테넌트 관리자 사용을 마친 후에는 무단 사용자가 StorageGRID 시스템에 접근하지 못하도록 반드시 로그아웃해야 합니다. 브라우저의 쿠키 설정에 따라 브라우저를 닫는 것만으로는 시스템에서 로그아웃되지 않을 수 있습니다.
+
+.단계
+. 사용자 인터페이스의 오른쪽 상단 모서리에서 사용자 이름 드롭다운을 찾습니다.
++
+image:tenant_user_sign_out.png["로그아웃 링크"]
+
+. 사용자 이름을 선택한 다음 *로그아웃*을 선택하세요.
++
+** SSO를 사용하지 않는 경우:
++
+관리자 노드에서 로그아웃되었습니다. 테넌트 관리자 로그인 페이지가 표시됩니다.
+
++
+
+NOTE: 둘 이상의 관리자 노드에 로그인한 경우, 각 노드에서 로그아웃해야 합니다.
+
+** SSO가 활성화된 경우:
++
+현재 접속 중인 모든 관리자 노드에서 로그아웃되었습니다. StorageGRID 로그인 페이지가 표시됩니다. 방금 접속한 테넌트 계정 이름이 *최근 계정* 드롭다운 메뉴에 기본값으로 표시되고, 테넌트의 *계정 ID*가 나타납니다.
+
++
+
+NOTE: SSO가 활성화되어 있고 Grid Manager에도 로그인되어 있는 경우, SSO에서 로그아웃하려면 Grid Manager에서도 로그아웃해야 합니다.
+
+
+
+

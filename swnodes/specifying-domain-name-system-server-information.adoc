@@ -1,0 +1,33 @@
+---
+permalink: swnodes/specifying-domain-name-system-server-information.html 
+sidebar: sidebar 
+keywords: how to specify domain name system server information, dns 
+summary: StorageGRID 시스템에서 외부 서버에 IP 주소 대신 호스트 이름을 사용하여 액세스하려면 DNS 정보를 지정해야 합니다. 
+---
+= StorageGRID에 대한 DNS 서버 정보 지정
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+StorageGRID 시스템에서 외부 서버에 IP 주소 대신 호스트 이름을 사용하여 액세스하려면 DNS 정보를 지정해야 합니다.
+
+.이 작업 정보
+지정하면  https://docs.netapp.com/us-en/storagegrid-appliances/commonhardware/checking-dns-server-configuration.html["DNS 서버 정보"^]이메일 알림 및 AutoSupport에 IP 주소 대신 FQDN(Fully Qualified Domain Name) 호스트 이름을 사용할 수 있습니다.
+
+정상적인 작동을 위해 DNS 서버를 두 개 또는 세 개 지정하십시오. 세 개 이상을 지정하는 경우 일부 플랫폼의 운영 체제 제한으로 인해 세 개만 사용될 수 있습니다. 환경에 라우팅 제한이 있는 경우 link:../maintain/modifying-dns-configuration-for-single-grid-node.html["DNS 서버 목록 사용자 지정"]개별 노드(일반적으로 사이트의 모든 노드)가 최대 세 개의 DNS 서버로 구성된 서로 다른 세트를 사용하도록 설정할 수 있습니다.
+
+가능하다면 각 사이트에서 로컬로 액세스할 수 있는 DNS 서버를 사용하여 고립된 사이트에서도 외부 목적지의 FQDN을 확인할 수 있도록 하십시오.
+
+.단계
+. *서버 1* 텍스트 상자에 하나 이상의 DNS 서버에 대한 IPv4 주소를 지정하십시오.
+. 필요한 경우 마지막 항목 옆에 있는 더하기 기호를 선택하여 추가 서버 항목을 추가하십시오.
++
+image:9_gmi_installer_dns_page.gif["이 이미지는 주변 텍스트로 설명됩니다."]
+
++
+DNS 서버를 최소 두 개 이상 지정하는 것이 가장 좋습니다. 최대 여섯 개까지 DNS 서버를 지정할 수 있습니다.
+
+. * 다음 * 을 선택합니다.
+

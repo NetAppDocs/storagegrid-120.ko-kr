@@ -1,0 +1,53 @@
+---
+permalink: fabricpool/remove-fabricpool-data.html 
+sidebar: sidebar 
+keywords: fabricPool, StorageGRID, ontap, remove data 
+summary: 현재 StorageGRID에 저장된 FabricPool 데이터를 제거해야 하는 경우 다음 단계를 따르십시오. 
+---
+= FabricPool 데이터를 StorageGRID에서 제거합니다
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+현재 StorageGRID에 저장된 FabricPool 데이터를 제거해야 하는 경우 ONTAP를 사용하여 FabricPool 볼륨의 모든 데이터를 검색하고 성능 계층으로 승격시켜야 합니다.
+
+.시작하기 전에
+* 귀하는  https://docs.netapp.com/us-en/ontap/fabricpool/promote-data-performance-tier-task.html["데이터를 성능 계층으로 승격"^]에 있는 지침과 고려 사항을 검토하셨습니다.
+* ONTAP 9.8 이상 버전을 사용 중입니다.
+* 귀하는 link:../admin/web-browser-requirements.html["지원되는 웹 브라우저"]을(를) 사용하고 있습니다.
+* 귀하는 link:../tenant/tenant-management-permissions.html["모든 버킷 또는 루트 액세스 권한 관리"]이(가) 있는 FabricPool 테넌트 계정에 대한 StorageGRID 사용자 그룹에 속해 있습니다.
+
+
+.이 작업 정보
+이 지침은 StorageGRID에서 FabricPool로 데이터를 다시 이동하는 방법을 설명합니다. 이 절차는 ONTAP 및 StorageGRID Tenant Manager를 사용하여 수행합니다.
+
+.단계
+. ONTAP에서  `volume modify` 명령을 실행하십시오.
++
+ `tiering-policy`을 `none`로 설정하여 새로운 티어링을 중지하고,  `cloud-retrieval-policy`을 `promote`로 설정하여 이전에 StorageGRID로 티어링된 모든 데이터를 반환합니다.
+
++
+을 참조하십시오 https://docs.netapp.com/us-en/ontap/fabricpool/promote-all-data-performance-tier-task.html["FabricPool 볼륨의 모든 데이터를 성능 계층으로 승격합니다"^].
+
+. 작업이 완료될 때까지 기다리세요.
++
+ `volume object-store` 명령을  `tiering` 옵션과 함께 사용하여  https://docs.netapp.com/us-en/ontap/fabricpool/check-status-performance-tier-promotion-task.html["성능 계층 프로모션 상태를 확인합니다"^]할 수 있습니다.
+
+. 승격 작업이 완료되면 FabricPool 테넌트 계정의 StorageGRID Tenant Manager에 로그인하십시오.
+. 대시보드에서 *버킷 보기*를 선택하거나 *스토리지(S3)* > *버킷*을 선택합니다.
+. FabricPool 버킷이 이제 비어 있는지 확인하십시오.
+. 버킷이 비어 있으면 link:../tenant/deleting-s3-bucket.html["버킷을 삭제합니다"].
+
+
+.완료한 후
+버킷을 삭제하면 FabricPool에서 StorageGRID로의 티어링을 더 이상 진행할 수 없습니다. 하지만 로컬 티어가 여전히 StorageGRID 클라우드 티어에 연결되어 있으므로 ONTAP System Manager는 버킷에 액세스할 수 없다는 오류 메시지를 반환합니다.
+
+이러한 오류 메시지가 나타나지 않도록 하려면 다음 중 하나를 수행하십시오.
+
+* FabricPool Mirror를 사용하여 다른 클라우드 계층을 애그리게이트에 연결할 수 있습니다.
+* FabricPool 애그리게이트의 데이터를 비FabricPool 애그리게이트로 이동한 다음 사용하지 않는 애그리게이트를 삭제합니다.
+
+
+지침은 https://docs.netapp.com/us-en/ontap/fabricpool/index.html["ONTAP FabricPool 설명서"^]을 참조하십시오.

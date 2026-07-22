@@ -1,0 +1,238 @@
+---
+permalink: release-notes/removed-or-deprecated-features.html 
+sidebar: sidebar 
+keywords:  
+summary: StorageGRID 12.0에서 제거되거나 더 이상 사용되지 않는 기능에 대해 알아보세요. 업그레이드하기 전에 제거되거나 더 이상 사용되지 않는 기능이 클라이언트 애플리케이션이나 그리드 구성에 영향을 미치는지 확인하십시오. 
+---
+= StorageGRID에서 제거되거나 더 이상 사용되지 않는 기능
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+StorageGRID 12.0에서 제거되거나 더 이상 사용되지 않는 기능에 대해 알아보세요. 업그레이드하기 전에 제거되거나 더 이상 사용되지 않는 기능이 클라이언트 애플리케이션이나 그리드 구성에 영향을 미치는지 확인하십시오.
+
+
+
+[[definitions]]
+== 정의
+
+더 이상 사용되지 않음:: 해당 기능은 새로운 운영 환경에서 사용해서는 안 됩니다. 기존 운영 환경에서는 해당 기능을 계속 사용할 수 있습니다.
+수명 종료:: 해당 기능을 지원하는 마지막 배포 버전입니다. 경우에 따라 이 시점에서 해당 기능에 대한 문서가 삭제될 수 있습니다.
+제거됨:: 이 기능을 지원하지 *않는* 첫 번째 버전입니다.
+
+
+
+
+[[storagegrid-end-of-feature-support]]
+== StorageGRID 기능 지원 종료
+
+더 이상 사용되지 않는 기능은 N+2 주요 버전에서 제거됩니다. 예를 들어, 어떤 기능이 N 버전(예: 6.3)에서 더 이상 사용되지 않게 되면, 해당 기능이 존재하는 마지막 버전은 N+1 버전(예: 6.4)입니다. N+2 버전(예: 6.5)은 해당 기능이 제품에서 존재하지 않는 첫 번째 릴리스입니다.
+
+자세한 내용은 https://mysupport.netapp.com/site/info/version-support["소프트웨어 버전 지원 페이지"^]을 참조하십시오.
+
+
+NOTE: 특정 상황에서 NetApp은 명시된 것보다 더 빨리 특정 기능에 대한 지원을 종료할 수 있습니다.
+
+[cols="2a,1a,1a,1a,3a"]
+|===
+| 기능 | 더 이상 사용되지 않음 | 수명 종료 | 제거됨 | 이전 문서 링크 
+
+
+ a| 
+알람, 레거시(_경고 아님_)
+ a| 
+11.7
+ a| 
+11.8
+ a| 
+11.9
+ a| 
+https://docs.netapp.com/us-en/storagegrid-118/monitor/alarms-reference.html["알람 참조(StorageGRID 11.8)"^]
+
+
+
+ a| 
+아카이브 노드 지원
+ a| 
+11.7
+ a| 
+11.8
+ a| 
+11.9
+ a| 
+https://docs.netapp.com/us-en/storagegrid-118/maintain/considerations-for-decommissioning-admin-or-gateway-nodes.html["아카이브 노드 사용 중지 시 고려 사항(StorageGRID 11.8)"^]
+
+*참고*: 업그레이드를 시작하기 전에 다음 사항을 반드시 확인하십시오.
+
+. 모든 아카이브 노드를 비활성화합니다. 자세한 내용은 https://docs.netapp.com/us-en/storagegrid-118/maintain/grid-node-decommissioning.html["그리드 노드 서비스 해제(StorageGRID 11.8 문서 사이트)"^]을 참조하십시오.
+. 스토리지 풀 및 ILM 정책에서 모든 아카이브 노드 참조를 제거하십시오. 을(를) 참조하십시오. https://kb.netapp.com/hybrid/StorageGRID/Maintenance/StorageGRID_11.9_software_upgrade_resolution_guide["NetApp 기술 자료: StorageGRID 11.9 소프트웨어 업그레이드 해결 가이드"^]
+
+
+
+
+ a| 
+CIFS/Samba를 통한 감사 내보내기
+ a| 
+11.1
+ a| 
+11.6
+ a| 
+11.7
+ a| 
+
+
+
+ a| 
+CLB 서비스
+ a| 
+11.4
+ a| 
+11.6
+ a| 
+11.7
+ a| 
+
+
+
+ a| 
+Docker 컨테이너 엔진
+ a| 
+11.8
+ a| 
+11.9
+ a| 
+미정
+ a| 
+소프트웨어 전용 배포를 위한 컨테이너 엔진으로 Docker 지원이 더 이상 권장되지 않습니다. Docker는 향후 릴리스에서 다른 컨테이너 엔진으로 대체될 예정입니다. 현재 지원되는 Docker 버전 목록은 link:../swnodes/software-requirements.html["소프트웨어 기반 노드에 대한 소프트웨어 요구 사항"]을 참조하십시오.
+
+
+
+ a| 
+이메일 설정(기존 방식)
+ a| 
+11.9
+ a| 
+12.0
+ a| 
+12.1
+ a| 
+https://docs.netapp.com/us-en/storagegrid-118/monitor/managing-alarms.html#configure-notifications-for-alarms-legacy-system["알람에 대한 알림 구성(레거시 시스템)(StorageGRID 11.8)"^]
+
+
+
+ a| 
+NFS 감사 내보내기
+ a| 
+11.8
+ a| 
+11.9
+ a| 
+12.0
+ a| 
+https://docs.netapp.com/us-en/storagegrid-118/admin/configuring-audit-client-access.html["NFS에 대한 감사 클라이언트 액세스 구성(StorageGRID 11.8)"^]
+
+
+
+ a| 
+포트 리맵
+ a| 
+12.0
+ a| 
+12.1
+ a| 
+12.2
+ a| 
+
+
+
+ a| 
+Swift API 지원
+ a| 
+11.7
+ a| 
+11.9
+ a| 
+12.0
+ a| 
+https://docs.netapp.com/us-en/storagegrid-118/swift/index.html["Swift REST API 사용(StorageGRID 11.8)"^]
+
+
+
+ a| 
+RHEL 8.8
+ a| 
+11.9
+ a| 
+11.9
+ a| 
+12.0
+ a| 
+
+
+
+ a| 
+RHEL 9.0
+ a| 
+11.9
+ a| 
+11.9
+ a| 
+12.0
+ a| 
+
+
+
+ a| 
+RHEL 9.2
+ a| 
+11.9
+ a| 
+11.9
+ a| 
+12.0
+ a| 
+
+
+
+ a| 
+Ubuntu 18.04
+ a| 
+11.9
+ a| 
+11.9
+ a| 
+12.0
+ a| 
+
+
+
+ a| 
+Ubuntu 20.04
+ a| 
+11.9
+ a| 
+11.9
+ a| 
+12.0
+ a| 
+
+
+
+ a| 
+Debian 11
+ a| 
+11.9
+ a| 
+11.9
+ a| 
+12.0
+ a| 
+
+|===
+다음 내용도 참조하십시오.
+
+* link:changes-to-grid-management-api.html["그리드 관리 API 변경 사항"]
+* link:changes-to-tenant-management-api.html["테넌트 관리 API 변경 사항"]
+

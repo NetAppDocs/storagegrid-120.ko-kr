@@ -1,0 +1,47 @@
+---
+permalink: audit/sadd-security-audit-disable.html 
+sidebar: sidebar 
+keywords: storagegrid, audit, message, SADD, Security Audit Disable 
+summary: '이 메시지는 발신 서비스(노드 ID)에서 감사 메시지 로깅을 비활성화했음을 나타냅니다. StorageGRID는 더 이상 감사 메시지를 수집하거나 전달하지 않습니다.' 
+---
+= StorageGRID의 보안 감사 비활성화에 대한 SADD 감사 메시지
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+이 메시지는 발신 서비스(노드 ID)에서 감사 메시지 로깅을 비활성화했음을 나타냅니다. StorageGRID는 더 이상 감사 메시지를 수집하거나 전달하지 않습니다.
+
+[cols="1a,1a,4a"]
+|===
+| 코드 | 필드 | 설명 
+
+
+ a| 
+AETM
+ a| 
+활성화 메서드
+ a| 
+감사 기능을 비활성화하는 데 사용되는 방법입니다.
+
+
+
+ a| 
+AEUN
+ a| 
+사용자 이름
+ a| 
+감사 로깅을 비활성화하는 명령을 실행한 사용자 이름입니다.
+
+
+
+ a| 
+RSLT
+ a| 
+결과
+ a| 
+이 필드의 값은 NONE입니다. RSLT는 필수 메시지 필드이지만 이 메시지와는 관련이 없습니다. SUCS 대신 NONE을 사용한 이유는 이 메시지가 필터링되지 않도록 하기 위함입니다.
+
+|===
+이 메시지는 이전에 로깅이 활성화되었지만 현재 비활성화되었음을 의미합니다. 이는 일반적으로 시스템 성능을 향상시키기 위해 대량 수집 중에만 사용됩니다. 대량 데이터 수집 작업이 완료되면 감사 기능이 복원되고(SADE), 감사 기능을 비활성화하는 기능은 영구적으로 차단됩니다.

@@ -1,0 +1,49 @@
+---
+permalink: maintain/move-adc-service.html 
+sidebar: sidebar 
+keywords: storagegrid, move adc, adc quorum 
+summary: ADC 서비스를 동일 사이트 내의 다른 스토리지 노드로 이동할 수 있습니다. 
+---
+= StorageGRID에서 ADC 서비스 이동
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+ADC 서비스를 동일 사이트 내의 다른 스토리지 노드로 이동할 수 있습니다.
+
+.시작하기 전에
+* 현재 Grid Manager에 link:../admin/web-browser-requirements.html["지원되는 웹 브라우저"]을(를) 사용하여 로그인되어 있습니다.
+* link:../admin/admin-group-permissions.html["유지 관리 또는 루트 액세스 권한"]이(가) 있습니다.
+* 소스 노드에는 ADC 서비스가 포함되어 있습니다.
+* 대상 노드에 ADC 서비스가 없습니다.
+* 대상 노드는 메타데이터만 포함하는 노드이거나 메타데이터와 객체 데이터가 결합된 노드입니다.
+* 소스 노드와 대상 노드는 동일한 사이트에 있습니다.
+
+
+.이 작업 정보
+다음과 같은 경우에 ADC 이동 절차를 사용하십시오.
+
+* ADC 서비스를 호스팅하는 스토리지 노드 사용 중지
+* ADC 서비스를 호스팅하는 스토리지 노드를 데이터 전용 스토리지 노드로 변환합니다.
+
+
+스토리지 노드를 폐기하거나 link:../maintain/convert-to-data-only-node.html["스토리지 노드를 데이터 전용 노드로 변환"]하려면 먼저 ADC 이동 절차를 사용해야 할 수 있습니다. link:../maintain/understanding-adc-service-quorum.html["ADC 쿼럼이 유지됩니다"]을(를) 확인해야 합니다.
+
+이 절차는 ADC, IDNT, ACCT 및 RSM 서비스를 동일 사이트 내의 한 스토리지 노드에서 다른 스토리지 노드로 이동합니다. RSM, IDNT 및 ACCT 서비스는 ADC 서비스에 종속되어 있으므로 ADC 서비스가 이동될 때 자동으로 함께 이동합니다.
+
+.단계
+. 소스 노드와 대상 노드의 노드 ID를 기록하십시오.
++
+그리드 관리 API에서 소스 노드 ID는  `sourceNodeId`로 참조됩니다. 대상 노드 ID는  `targetNodeId`로 참조됩니다.
+
+. 그리드 관리자 상단에서 도움말 아이콘을 선택한 다음 *API 문서*를 선택합니다.
+. *비공개 API 문서로 이동*을 선택합니다.
+.  `POST /private/move-adc/start` 작업을 선택하십시오. 자세한 내용은 link:../admin/using-grid-management-api.html#issue-api-requests["API 요청 발행"]을 참조하십시오.
++
+이 절차 동안 두 노드는 순차적으로 재부팅됩니다. 소스 노드가 먼저 재부팅되고, 그 다음 대상 노드가 재부팅됩니다.
+
+.  `GET /private/move-adc`을 사용하여 절차를 모니터링할 수 있습니다. 오류가 발생하면  `POST /private/move-adc/retry`을 선택하여 절차를 다시 시도하십시오.
+. link:../maintain/downloading-recovery-package.html["복구 패키지 다운로드"] 이 절차를 완료한 후에.
+

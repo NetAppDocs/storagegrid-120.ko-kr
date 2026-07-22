@@ -1,0 +1,36 @@
+= 
+:allow-uri-read: 
+
+
+감사 로그 디렉터리와 적용 가능한 노드는 감사 대상 설정에 따라 달라집니다.
+
+[cols="1a,2a"]
+|===
+| 옵션 | 목적지 
+
+
+ a| 
+로컬 노드(기본값)
+ a| 
+`/var/local/log/localaudit.log`
+
+
+
+ a| 
+관리자 노드/로컬 노드
+ a| 
+* 관리자 노드(기본 및 보조 노드): `/var/local/audit/export/audit.log`
+* 모든 노드: 이 모드에서는  `/var/local/log/localaudit.log` 파일이 일반적으로 비어 있거나 없습니다.
+
+
+
+
+ a| 
+외부 syslog 서버
+ a| 
+`/var/local/log/localaudit.log`
+
+|===
+감사 대상 설정에 따라 다음을 입력하십시오. `cd /var/local/log` 또는 `/var/local/audit/export/`
+
+자세한 내용은 link:../monitor/configure-log-management.html#select-log-location["로그 위치 선택"]을 참조하십시오.

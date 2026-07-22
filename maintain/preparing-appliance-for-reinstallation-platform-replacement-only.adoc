@@ -1,0 +1,41 @@
+---
+permalink: maintain/preparing-appliance-for-reinstallation-platform-replacement-only.html 
+sidebar: sidebar 
+keywords: storagegrid, recover, appliance, reinstallation appliance, reinstall appliance 
+summary: 서비스 어플라이언스에서 호스팅된 그리드 노드를 복구할 때는 먼저 StorageGRID 소프트웨어를 재설치할 수 있도록 어플라이언스를 준비해야 합니다. 
+---
+= StorageGRID 어플라이언스를 재설치(플랫폼 교체만 해당)할 준비를 하십시오
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+서비스 어플라이언스에서 호스팅된 그리드 노드를 복구할 때는 먼저 StorageGRID 소프트웨어를 재설치할 수 있도록 어플라이언스를 준비해야 합니다.
+
+이 절차는 서비스 어플라이언스에서 호스팅되던 장애 노드를 교체하는 경우에만 수행하십시오. 오류가 발생한 노드가 VMware 또는 Linux 호스트에서 호스팅되었던 경우에는 이 단계를 따르지 마십시오.
+
+.단계
+. 실패한 그리드 노드에 로그인합니다.
++
+.. 다음 명령을 입력합니다. `ssh admin@_grid_node_IP_`
+..  `Passwords.txt` 파일에 나와 있는 비밀번호를 입력하십시오.
+.. 루트 권한으로 전환하려면 다음 명령을 입력하십시오. `su -`
+..  `Passwords.txt` 파일에 나와 있는 비밀번호를 입력하십시오.
+
+
++
+루트 계정으로 로그인하면 프롬프트가  `$`에서  `#`로 변경됩니다.
+
+. StorageGRID 소프트웨어 설치를 위해 장치를 준비하십시오. 다음을 입력하십시오. `sgareinstall`
+. 계속 진행하라는 메시지가 나타나면 다음을 입력하십시오. `y`
++
+어플라이언스가 재부팅되고 SSH 세션이 종료됩니다. StorageGRID 어플라이언스 설치 프로그램이 사용 가능해지기까지는 일반적으로 약 5분이 소요되지만, 경우에 따라 최대 30분까지 기다려야 할 수도 있습니다.
+
++
+서비스 어플라이언스가 재설정되어 그리드 노드의 데이터에 더 이상 접근할 수 없습니다. 최초 설치 과정에서 구성된 IP 주소는 그대로 유지되지만, 절차가 완료되면 이를 확인하는 것이 좋습니다.
+
++
+해당  `sgareinstall` 명령을 실행하면 StorageGRID에서 프로비저닝된 모든 계정, 암호 및 SSH 키가 삭제되고 새 호스트 키가 생성됩니다.
+
+

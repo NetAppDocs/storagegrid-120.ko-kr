@@ -1,0 +1,37 @@
+---
+permalink: admin/deleting-tenant-account.html 
+sidebar: sidebar 
+keywords: tenant, delete, remove tenant 
+summary: 테넌트의 시스템에 대한 액세스 권한을 영구적으로 제거하려면 테넌트 계정을 삭제할 수 있습니다. 
+---
+= StorageGRID 테넌트 계정 삭제
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+테넌트의 시스템 액세스 권한을 영구적으로 제거하려면 테넌트 계정을 삭제할 수 있습니다.
+
+.시작하기 전에
+* 현재 Grid Manager에 link:../admin/web-browser-requirements.html["지원되는 웹 브라우저"]을(를) 사용하여 로그인되어 있습니다.
+* link:admin-group-permissions.html["특정 액세스 권한"]이(가) 있습니다.
+* 테넌트 계정과 연결된 모든 S3 버킷 및 객체를 제거했습니다.
+* 테넌트가 그리드 페더레이션 연결을 사용할 수 있도록 허용된 경우, link:grid-federation-manage-tenants.html["그리드 페더레이션 연결 사용 권한이 있는 테넌트 삭제"]에 대한 고려 사항을 검토했습니다.
+
+
+.단계
+. *테넌트*를 선택합니다.
+. 삭제하려는 테넌트 계정을 찾습니다.
++
+검색 상자를 사용하여 테넌트 이름 또는 테넌트 ID로 테넌트를 검색하세요.
+
+. 여러 테넌트를 삭제하려면 확인란을 선택한 다음 *작업* > *삭제*를 선택하십시오.
+. 단일 테넌트를 삭제하려면 다음 중 하나를 수행하십시오.
++
+** 확인란을 선택한 다음 *작업* > *삭제*를 선택합니다.
+** 테넌트 이름을 선택하여 세부 정보 페이지를 표시한 다음 *작업* > *삭제*를 선택합니다.
+
+
+. *예*를 선택합니다.
+

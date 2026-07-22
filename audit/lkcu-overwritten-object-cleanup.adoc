@@ -1,0 +1,73 @@
+---
+permalink: audit/lkcu-overwritten-object-cleanup.html 
+sidebar: sidebar 
+keywords: storagegrid, audit, message, LKCU, Overwritten Object Cleanup 
+summary: 이 메시지는 StorageGRID가 스토리지 공간을 확보하기 위해 정리가 필요했던 덮어쓴 객체를 제거할 때 생성됩니다. 객체가 덮어쓰기되는 경우는 S3 클라이언트가 이미 객체가 있는 경로에 새 객체를 기록할 때 발생합니다. 제거 프로세스는 자동으로 백그라운드에서 진행됩니다. 
+---
+= StorageGRID에서 덮어쓴 오브젝트 정리에 대한 LKCU 감사 메시지
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+이 메시지는 StorageGRID가 스토리지 공간을 확보하기 위해 정리가 필요했던 덮어쓴 객체를 제거할 때 생성됩니다. 객체가 덮어쓰기되는 경우는 S3 클라이언트가 이미 객체가 있는 경로에 새 객체를 기록할 때 발생합니다. 제거 프로세스는 자동으로 백그라운드에서 진행됩니다.
+
+[cols="1a,1a,4a"]
+|===
+| 코드 | 필드 | 설명 
+
+
+ a| 
+CSIZ
+ a| 
+콘텐츠 크기
+ a| 
+객체의 크기(바이트).
+
+
+
+ a| 
+LTYP
+ a| 
+정리 유형
+ a| 
+_내부용으로만 사용하십시오._
+
+
+
+ a| 
+LUID
+ a| 
+제거된 객체 UUID
+ a| 
+제거된 객체의 식별자입니다.
+
+
+
+ a| 
+PATH
+ a| 
+S3 버킷/키
+ a| 
+S3 버킷 이름과 S3 키 이름입니다.
+
+
+
+ a| 
+SEGC
+ a| 
+컨테이너 UUID
+ a| 
+분할된 객체를 담는 컨테이너의 UUID입니다. 이 값은 객체가 분할된 경우에만 사용 가능합니다.
+
+
+
+ a| 
+UUID
+ a| 
+범용 고유 식별자
+ a| 
+아직 존재하는 객체의 식별자입니다. 이 값은 객체가 삭제되지 않은 경우에만 사용 가능합니다.
+
+|===

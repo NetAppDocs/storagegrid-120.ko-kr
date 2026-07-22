@@ -1,0 +1,27 @@
+---
+permalink: primer/retrieve-data-flow.html 
+sidebar: sidebar 
+keywords: StorageGRID, object data, retrieve 
+summary: 검색 작업은 StorageGRID 시스템과 클라이언트 간에 정의된 데이터 흐름으로 구성됩니다. 시스템은 속성을 사용하여 스토리지 노드 또는 필요한 경우 클라우드 스토리지 풀에서 객체를 검색하는 과정을 추적합니다. 
+---
+= StorageGRID에서 객체 검색을 처리하는 방법
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+검색 작업은 StorageGRID 시스템과 클라이언트 간에 정의된 데이터 흐름으로 구성됩니다. 시스템은 속성을 사용하여 스토리지 노드 또는 필요한 경우 클라우드 스토리지 풀에서 객체를 검색하는 과정을 추적합니다.
+
+스토리지 노드의 LDR 서비스는 메타데이터 저장소에 객체 데이터의 위치를 질의하고 소스 LDR 서비스에서 해당 데이터를 검색합니다. 가급적이면 스토리지 노드에서 데이터를 검색합니다. 스토리지 노드에서 해당 객체를 사용할 수 없는 경우, 검색 요청은 Cloud Storage Pool로 전달됩니다.
+
+
+NOTE: 객체 복사본이 AWS Glacier 스토리지 또는 Azure Archive 계층에만 있는 경우 클라이언트 애플리케이션은 S3 RestoreObject 요청을 실행하여 클라우드 스토리지 풀에 검색 가능한 복사본을 복원해야 합니다.
+
+image:retrieve_data_flow.png["검색"]
+
+. LDR 서비스는 클라이언트 애플리케이션으로부터 검색 요청을 수신합니다.
+. LDR 서비스는 객체 데이터 위치 및 메타데이터에 대해 메타데이터 저장소를 쿼리합니다.
+. LDR 서비스는 검색 요청을 소스 LDR 서비스로 전달합니다.
+. 소스 LDR 서비스는 쿼리된 LDR 서비스로부터 객체 데이터를 반환하고, 시스템은 해당 객체를 클라이언트 애플리케이션으로 반환합니다.
+

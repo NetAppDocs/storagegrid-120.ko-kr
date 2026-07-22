@@ -1,0 +1,282 @@
+---
+permalink: admin/use-api-if-sso-is-enabled-ping.html 
+sidebar: sidebar 
+keywords: how to access storagegrid API if SSO is enabled with PingFederate 
+summary: '싱글 사인온(SSO)을 구성 및 활성화하고 PingFederate를 SSO 공급자로 사용하는 경우, 그리드 관리 API 또는 테넌트 관리 API에 유효한 인증 토큰을 얻기 위해 일련의 API 요청을 실행해야 합니다.' 
+---
+= SSO(Single Sign-On)가 활성화된 경우(PingFederate) StorageGRID API를 사용합니다
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+link:../admin/how-sso-works.html["싱글 사인온(SSO)을 구성하고 활성화했습니다."]가 있고 PingFederate를 SSO 제공업체로 사용하는 경우, 그리드 관리 API 또는 테넌트 관리 API에 유효한 인증 토큰을 얻기 위해 일련의 API 요청을 실행해야 합니다.
+
+
+
+[[sign-in-to-the-api-if-single-sign-on-is-enabled]]
+== 싱글 사인온이 활성화된 경우 API에 로그인합니다.
+
+이 지침은 SSO ID 공급자로 PingFederate를 사용하는 경우에 적용됩니다.
+
+.시작하기 전에
+* StorageGRID 사용자 그룹에 속한 페더레이션 사용자의 SSO 사용자 이름과 암호를 알고 있습니다.
+* 테넌트 관리 API에 액세스하려면 테넌트 계정 ID를 알고 있어야 합니다.
+
+
+.이 작업 정보
+인증 토큰을 얻으려면 다음 예시 중 하나를 사용할 수 있습니다.
+
+* 해당  `storagegrid-ssoauth.py` Python 스크립트는 StorageGRID 설치 파일 디렉터리((`./rpms` RHEL,  `./debs` Ubuntu 또는 Debian,  `./vsphere` VMware)에 있습니다.
+* curl 요청의 예시 워크플로입니다.
++
+curl 워크플로를 너무 느리게 실행하면 시간 초과 오류가 발생할 수 있습니다. 다음과 같은 오류 메시지가 표시될 수 있습니다. `A valid SubjectConfirmation was not found on this Response`.
+
++
+
+NOTE: 예시로 제시된 curl 워크플로는 다른 사용자가 비밀번호를 볼 수 없도록 보호하지 않습니다.
+
++
+URL 인코딩 문제가 있는 경우 다음과 같은 오류 메시지가 표시될 수 있습니다. `Unsupported SAML version`.
+
+
+
+.단계
+. 인증 토큰을 얻으려면 다음 방법 중 하나를 선택하십시오.
++
+** Use the `storagegrid-ssoauth.py` Python 스크립트를 사용합니다. 2단계로 이동합니다.
+** curl 요청을 사용합니다. 3단계로 이동합니다.
+
+
+.  `storagegrid-ssoauth.py` 스크립트를 사용하려면 Python 인터프리터에 스크립트를 전달하고 실행하십시오.
++
+메시지가 나타나면 다음 인수에 대한 값을 입력하십시오.
+
++
+** SSO 방식입니다. "pingfederate"의 어떤 변형이든 입력할 수 있습니다(PINGFEDERATE, pingfederate 등).
+** SSO 사용자 이름
+** StorageGRID가 설치된 도메인입니다. 이 필드는 PingFederate에 사용되지 않습니다. 비워두거나 임의의 값을 입력할 수 있습니다.
+** StorageGRID의 주소
+** 테넌트 관리 API에 액세스하려면 테넌트 계정 ID가 필요합니다.
++
+image:sso_auth_python_script_ping.png["Ping Federate용 SSO 인증 스크립트"]
+
++
+StorageGRID 인증 토큰이 출력 결과에 제공됩니다. 이제 SSO를 사용하지 않을 때 API를 사용하는 방법과 유사하게 이 토큰을 다른 요청에 사용할 수 있습니다.
+
+
+
+. curl 요청을 사용하려면 다음 절차를 따르십시오.
++
+.. 로그인에 필요한 변수를 선언합니다.
++
+[source, bash]
+----
+export SAMLUSER='my-sso-username'
+export SAMLPASSWORD='my-password'
+export TENANTACCOUNTID='12345'
+export STORAGEGRID_ADDRESS='storagegrid.example.com'
+----
++
+
+NOTE: 그리드 관리 API에 액세스하려면 0을 `TENANTACCOUNTID`로 사용하십시오.
+
+.. 서명된 인증 URL을 받으려면  `/api/v3/authorize-saml`에 POST 요청을 보내고 응답에서 추가 JSON 인코딩을 제거하십시오.
++
+이 예시는 TENANTACCOUNTID에 대한 서명된 인증 URL을 요청하는 POST 요청을 보여줍니다. 결과는 python -m json.tool에 전달되어 JSON 인코딩이 제거됩니다.
+
++
+[source, bash]
+----
+curl -X POST "https://$STORAGEGRID_ADDRESS/api/v3/authorize-saml" \
+  -H "accept: application/json" -H  "Content-Type: application/json" \
+  --data "{\"accountId\": \"$TENANTACCOUNTID\"}" | python -m json.tool
+----
++
+이 예시의 응답에는 URL 인코딩된 서명된 URL이 포함되지만, 추가적인 JSON 인코딩 계층은 포함되지 않습니다.
+
++
+[listing]
+----
+{
+    "apiVersion": "3.0",
+    "data": "https://my-pf-baseurl/idp/SSO.saml2?...",
+    "responseTime": "2018-11-06T16:30:23.355Z",
+    "status": "success"
+}
+----
+.. 응답에서  `SAMLRequest`을(를) 저장하여 이후 명령에서 사용하십시오.
++
+[listing]
+----
+export SAMLREQUEST="https://my-pf-baseurl/idp/SSO.saml2?..."
+----
+.. 응답과 쿠키를 내보내고 응답을 출력합니다.
++
+[source, bash]
+----
+RESPONSE=$(curl -c - "$SAMLREQUEST")
+----
++
+[source, bash]
+----
+echo "$RESPONSE" | grep 'input type="hidden" name="pf.adapterId" id="pf.adapterId"'
+----
+.. 'pf.adapterId' 값을 내보내고 응답을 출력합니다.
++
+[listing]
+----
+export ADAPTER='myAdapter'
+----
++
+[source, bash]
+----
+echo "$RESPONSE" | grep 'base'
+----
+.. 'href' 값을 내보내고(끝에 있는 슬래시(/)를 제거), 응답을 출력합니다.
++
+[listing]
+----
+export BASEURL='https://my-pf-baseurl'
+----
++
+[source, bash]
+----
+echo "$RESPONSE" | grep 'form method="POST"'
+----
+.. 'action' 값을 내보냅니다.
++
+[listing]
+----
+export SSOPING='/idp/.../resumeSAML20/idp/SSO.ping'
+----
+.. 쿠키를 자격 증명과 함께 전송:
++
+[source, bash]
+----
+curl -b <(echo "$RESPONSE") -X POST "$BASEURL$SSOPING" \
+--data "pf.username=$SAMLUSER&pf.pass=$SAMLPASSWORD&pf.ok=clicked&pf.cancel=&pf.adapterId=$ADAPTER" --include
+----
+.. 숨겨진 필드에서  `SAMLResponse`을(를) 저장합니다.
++
+[source, bash]
+----
+export SAMLResponse='PHNhbWxwOlJlc3BvbnN...1scDpSZXNwb25zZT4='
+----
+.. 저장된 `SAMLResponse`을 사용하여 StorageGRID``/api/saml-response`` 요청을 통해 StorageGRID 인증 토큰을 생성합니다.
++
+ `RelayState`의 경우, 테넌트 계정 ID를 사용하거나, 그리드 관리 API에 로그인하려면 0을 사용하십시오.
+
++
+[source, bash]
+----
+curl -X POST "https://$STORAGEGRID_ADDRESS:443/api/saml-response" \
+  -H "accept: application/json" \
+  --data-urlencode "SAMLResponse=$SAMLResponse" \
+  --data-urlencode "RelayState=$TENANTACCOUNTID" \
+  | python -m json.tool
+----
++
+응답에는 인증 토큰이 포함되어 있습니다.
+
++
+[listing]
+----
+{
+    "apiVersion": "3.0",
+    "data": "56eb07bf-21f6-40b7-af0b-5c6cacfb25e7",
+    "responseTime": "2018-11-07T21:32:53.486Z",
+    "status": "success"
+}
+----
+.. 응답에 포함된 인증 토큰을  `MYTOKEN`으로 저장합니다.
++
+[source, bash]
+----
+export MYTOKEN="56eb07bf-21f6-40b7-af0b-5c6cacfb25e7"
+----
++
+이제  `MYTOKEN`를 SSO를 사용하지 않을 때 API를 사용하는 방식과 유사하게 다른 요청에도 사용할 수 있습니다.
+
+
+
+
+
+
+
+[[sign-out-of-the-api-if-single-sign-on-is-enabled]]
+== 싱글 사인온(SSO)이 활성화된 경우 API에서 로그아웃
+
+싱글 사인온(SSO)이 활성화된 경우, 그리드 관리 API 또는 테넌트 관리 API에서 로그아웃하려면 일련의 API 요청을 실행해야 합니다. 이 지침은 PingFederate를 SSO ID 공급자로 사용하는 경우에 적용됩니다.
+
+.이 작업 정보
+필요한 경우 조직의 단일 로그아웃 페이지에서 로그아웃하여 StorageGRID API에서 로그아웃할 수 있습니다. 또는 유효한 StorageGRID 베어러 토큰이 필요한 StorageGRID에서 단일 로그아웃(SLO)을 트리거할 수도 있습니다.
+
+.단계
+. 서명된 로그아웃 요청을 생성하려면 SLO API에 `cookie "sso=true"`를 전달하세요.
++
+[source, bash]
+----
+curl -k -X DELETE "https://$STORAGEGRID_ADDRESS/api/v3/authorize" \
+-H "accept: application/json" \
+-H "Authorization: Bearer $MYTOKEN" \
+--cookie "sso=true" \
+| python -m json.tool
+----
++
+로그아웃 URL이 반환됩니다.
+
++
+[listing]
+----
+{
+    "apiVersion": "3.0",
+    "data": "https://my-ping-url/idp/SLO.saml2?SAMLRequest=fZDNboMwEIRfhZ...HcQ%3D%3D",
+    "responseTime": "2021-10-12T22:20:30.839Z",
+    "status": "success"
+}
+----
+. 로그아웃 URL을 저장합니다.
++
+[source, bash]
+----
+export LOGOUT_REQUEST='https://my-ping-url/idp/SLO.saml2?SAMLRequest=fZDNboMwEIRfhZ...HcQ%3D%3D'
+----
+. SLO를 트리거하고 StorageGRID로 다시 리디렉션하려면 로그아웃 URL에 요청을 보내십시오.
++
+[source, bash]
+----
+curl --include "$LOGOUT_REQUEST"
+----
++
+302 응답이 반환됩니다. 리디렉션 위치는 API 전용 로그아웃에는 적용되지 않습니다.
+
++
+[listing]
+----
+HTTP/1.1 302 Found
+Location: https://$STORAGEGRID_ADDRESS:443/api/saml-logout?SAMLResponse=fVLLasMwEPwVo7ss%...%23rsa-sha256
+Set-Cookie: PF=QoKs...SgCC; Path=/; Secure; HttpOnly; SameSite=None
+----
+. StorageGRID 베어러 토큰을 삭제합니다.
++
+StorageGRID 베어러 토큰 삭제는 SSO를 사용하지 않을 때와 동일한 방식으로 작동합니다. 쿠키 `"sso=true"`가 제공되지 않으면 SSO 상태에 영향을 주지 않고 사용자가 StorageGRID에서 로그아웃됩니다.
+
++
+[source, bash]
+----
+curl -X DELETE "https://$STORAGEGRID_ADDRESS/api/v3/authorize" \
+-H "accept: application/json" \
+-H "Authorization: Bearer $MYTOKEN" \
+--include
+----
++
+A `204 No Content` 응답은 사용자가 로그아웃되었음을 나타냅니다.
+
++
+[listing]
+----
+HTTP/1.1 204 No Content
+----
+

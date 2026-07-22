@@ -1,0 +1,39 @@
+---
+permalink: tenant/guidelines-for-configuring-openldap-server.html 
+sidebar: sidebar 
+keywords: how to configure open ldap 
+summary: ID 페더레이션을 위해 OpenLDAP 서버를 사용하려면 OpenLDAP 서버에서 특정 설정을 구성해야 합니다. 
+---
+= StorageGRID용 OpenLDAP 서버 구성
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+ID 페더레이션을 위해 OpenLDAP 서버를 사용하려면 OpenLDAP 서버에서 특정 설정을 구성해야 합니다.
+
+
+
+[[memberof-and-refint-overlays]]
+== Memberof 및 refint 오버레이
+
+memberof 및 refint 오버레이를 활성화해야 합니다. 자세한 내용은 _OpenLDAP 소프트웨어 관리자 가이드_의 그룹 멤버십 역방향 유지 관리 지침을 참조하십시오.
+
+
+
+[[indexing]]
+== 인덱싱
+
+지정된 인덱스 키워드를 사용하여 다음 OpenLDAP 속성을 구성해야 합니다.
+
+[listing]
+----
+olcDbIndex: objectClass eq
+olcDbIndex: uid eq,pres,sub
+olcDbIndex: cn eq,pres,sub
+olcDbIndex: entryUUID eq
+----
+또한, 최적의 성능을 위해 사용자 이름에 대한 도움말에 언급된 필드가 색인화되었는지 확인하십시오.
+
+역방향 그룹 멤버십 유지 관리에 대한 정보는 _OpenLDAP Software Administrator's Guide_를 참조하십시오.

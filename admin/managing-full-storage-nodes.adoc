@@ -1,0 +1,35 @@
+---
+permalink: admin/managing-full-storage-nodes.html 
+sidebar: sidebar 
+keywords: storage node is full 
+summary: 스토리지 노드의 용량이 한계에 도달하면 새 스토리지를 추가하여 StorageGRID 시스템을 확장해야 합니다. 스토리지 볼륨 추가, 스토리지 확장 셸프 추가, 스토리지 노드 추가 등의 방법으로 시스템을 확장할 수 있습니다. 
+---
+= StorageGRID에서 전체 스토리지 노드 관리
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+스토리지 노드의 용량이 한계에 도달하면 새 스토리지를 추가하여 StorageGRID 시스템을 확장해야 합니다. 확장 방법에는 스토리지 볼륨 추가, 스토리지 확장 셸프 추가, 스토리지 노드 추가의 세 가지 옵션이 있습니다.
+
+
+
+[[add-storage-volumes]]
+== 스토리지 볼륨 추가
+
+각 스토리지 노드는 최대 스토리지 볼륨 수를 지원합니다. 정의된 최대 볼륨 수는 플랫폼에 따라 다릅니다. 스토리지 노드에 최대 스토리지 볼륨 수보다 적은 볼륨이 있는 경우 볼륨을 추가하여 용량을 늘릴 수 있습니다. link:../expand/index.html["StorageGRID 시스템 확장"]에 대한 지침을 참조하십시오.
+
+
+
+[[add-storage-expansion-shelves]]
+== 스토리지 확장 선반 추가
+
+StorageGRID SG6060 또는 SG6160과 같은 일부 StorageGRID 어플라이언스 스토리지 노드는 추가 스토리지 셸프를 지원할 수 있습니다. StorageGRID 확장 기능을 갖춘 StorageGRID 어플라이언스가 아직 최대 용량까지 확장되지 않은 경우 스토리지 셸프를 추가하여 용량을 늘릴 수 있습니다. 다음 지침을 참조하십시오. link:../expand/index.html["StorageGRID 시스템 확장"]
+
+
+
+[[add-storage-nodes]]
+== 스토리지 노드 추가
+
+스토리지 노드를 추가하여 스토리지 용량을 늘릴 수 있습니다. 스토리지를 추가할 때는 현재 활성화된 ILM 규칙과 용량 요구 사항을 신중하게 고려해야 합니다. 자세한 내용은 link:../expand/index.html["StorageGRID 시스템 확장"] 지침을 참조하십시오.

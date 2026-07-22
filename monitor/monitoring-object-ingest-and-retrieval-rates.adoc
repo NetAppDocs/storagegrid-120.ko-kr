@@ -1,0 +1,34 @@
+---
+permalink: monitor/monitoring-object-ingest-and-retrieval-rates.html 
+sidebar: sidebar 
+keywords: object ingest rates, object retrieval rates, monitor s3, client operations 
+summary: 객체 수집 및 검색 속도는 물론 객체 개수, 쿼리 및 검증 관련 지표를 모니터링할 수 있습니다. 클라이언트 애플리케이션이 StorageGRID 시스템에서 객체를 읽고, 쓰고, 수정하려는 시도 횟수 중 성공 및 실패 횟수를 확인할 수 있습니다. 
+---
+= StorageGRID에서 S3 클라이언트 작업을 모니터링합니다
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+객체 수집 및 검색 속도는 물론 객체 개수, 쿼리 및 검증 관련 지표를 모니터링할 수 있습니다. 클라이언트 애플리케이션이 StorageGRID 시스템에서 객체를 읽고, 쓰고, 수정하려는 시도 횟수 중 성공 및 실패 횟수를 확인할 수 있습니다.
+
+.시작하기 전에
+현재 Grid Manager에 link:../admin/web-browser-requirements.html["지원되는 웹 브라우저"]을(를) 사용하여 로그인되어 있습니다.
+
+.단계
+. 대시보드에서 *성능* 탭을 선택합니다.
+. 선택한 기간 동안 스토리지 노드에서 수행된 클라이언트 작업 수와 스토리지 노드에서 수신된 API 요청 수를 요약한 S3 차트를 참조하십시오.
+. 노드 페이지에 액세스하려면 *노드*를 선택합니다.
+. 노드 홈 페이지(그리드 수준)에서 *객체* 탭을 선택합니다.
++
+이 차트는 StorageGRID 시스템 전체의 S3 데이터 수집 및 검색 속도(초당 바이트 단위)와 수집 또는 검색된 데이터 양을 보여줍니다. 시간 간격을 선택하거나 사용자 지정 간격을 적용할 수 있습니다.
+
+. 특정 스토리지 노드에 대한 정보를 보려면 왼쪽 목록에서 해당 노드를 선택한 다음 *Objects* 탭을 선택하십시오.
++
+이 차트는 노드의 데이터 수집 및 검색 속도를 보여줍니다. 또한 이 탭에는 객체 수, 메타데이터 쿼리 및 검증 작업에 대한 메트릭도 포함되어 있습니다.
+
++
+image:nodes_storage_node_objects_help.png["Nodes > _Storage Node_ > Objects > 속성 도움말 스크린샷"]
+
+

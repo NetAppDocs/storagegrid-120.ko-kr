@@ -1,0 +1,99 @@
+---
+permalink: fabricpool/information-needed-to-attach-storagegrid-as-cloud-tier.html 
+sidebar: sidebar 
+keywords: StorageGRID, fabricPool, ONTAP System Manager, ONTAP CLI, port, FQDN, object store name 
+summary: StorageGRID를 FabricPool의 클라우드 계층으로 연결하려면 먼저 StorageGRID에서 구성 단계를 수행하고 특정 값을 얻어야 합니다. 
+---
+= StorageGRID를 FabricPool 클라우드 계층으로 연결하는 데 필요한 정보
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+StorageGRID를 FabricPool의 클라우드 계층으로 연결하려면 먼저 StorageGRID에서 구성 단계를 수행하고 ONTAP에서 사용할 특정 값을 얻어야 합니다.
+
+
+
+[[what-values-do-i-need]]
+== 어떤 값이 필요합니까?
+
+다음 표는 StorageGRID에서 구성해야 하는 값과 해당 값이 ONTAP 및 DNS 서버에서 사용되는 방식을 보여줍니다.
+
+[cols="1a,1a,1a"]
+|===
+| 가치 | 값이 구성된 위치 | 값이 사용되는 곳 
+
+
+ a| 
+가상 IP(VIP) 주소
+ a| 
+StorageGRID > HA 그룹
+ a| 
+DNS 항목
+
+
+
+ a| 
+포트
+ a| 
+StorageGRID > 로드 밸런서 엔드포인트
+ a| 
+ONTAP System Manager > 클라우드 계층 추가
+
+
+
+ a| 
+SSL 인증서
+ a| 
+StorageGRID > 로드 밸런서 엔드포인트
+ a| 
+ONTAP System Manager > 클라우드 계층 추가
+
+
+
+ a| 
+서버 이름(FQDN)
+ a| 
+StorageGRID > 로드 밸런서 엔드포인트
+ a| 
+DNS 항목
+
+
+
+ a| 
+액세스 키 ID 및 비밀 액세스 키
+ a| 
+StorageGRID > 테넌트 및 버킷
+ a| 
+ONTAP System Manager > 클라우드 계층 추가
+
+
+
+ a| 
+버킷/컨테이너 이름
+ a| 
+StorageGRID > 테넌트 및 버킷
+ a| 
+ONTAP System Manager > 클라우드 계층 추가
+
+|===
+
+
+[[how-do-i-get-these-values]]
+== 이 값을 어떻게 얻을 수 있습니까?
+
+필요에 따라 다음 두 가지 방법 중 하나를 사용하여 필요한 정보를 얻을 수 있습니다.
+
+* link:use-fabricpool-setup-wizard.html["FabricPool 설정 마법사"]을 사용합니다. FabricPool 설정 마법사를 사용하면 StorageGRID에서 필요한 값을 빠르게 구성하고 ONTAP System Manager를 구성하는 데 사용할 수 있는 파일을 생성할 수 있습니다. 마법사는 필요한 단계를 안내하고 설정이 StorageGRID 및 FabricPool 모범 사례를 준수하는지 확인하는 데 도움을 줍니다.
+* 각 항목을 수동으로 구성합니다. 그런 다음, ONTAP System Manager 또는 ONTAP CLI에 값을 입력합니다. 다음 단계를 따르십시오.
++
+.. link:creating-ha-group-for-fabricpool.html["FabricPool용 고가용성(HA) 그룹 구성"].
+.. link:creating-load-balancer-endpoint-for-fabricpool.html["FabricPool용 로드 밸런서 엔드포인트 생성"].
+.. link:creating-tenant-account-for-fabricpool.html["FabricPool용 테넌트 계정 생성"].
+.. 테넌트 계정에 로그인하고 link:creating-s3-bucket-and-access-key.html["루트 사용자의 버킷 및 액세스 키 생성"].
+.. FabricPool 데이터에 대한 ILM 규칙을 생성하고 활성 ILM 정책에 추가합니다. 을 참조하십시오. link:using-storagegrid-ilm-with-fabricpool-data.html["FabricPool 데이터에 대한 ILM 구성"].
+.. 선택적으로, link:creating-traffic-classification-policy-for-fabricpool.html["FabricPool에 대한 트래픽 분류 정책 생성"].
+
+
+

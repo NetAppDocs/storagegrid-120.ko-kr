@@ -1,0 +1,35 @@
+---
+permalink: maintain/replacing-failed-node-with-services-appliance.html 
+sidebar: sidebar 
+keywords: storagegrid, recover, replace failed node, services appliance 
+summary: 서비스 어플라이언스를 사용하여 VMware, Linux 호스트 또는 서비스 어플라이언스에서 호스팅되는 장애가 발생한 게이트웨이 노드, 장애가 발생한 비기본 관리 노드 또는 장애가 발생한 기본 관리 노드를 복구할 수 있습니다. 이 절차는 그리드 노드 복구 절차의 한 단계입니다. 
+---
+= 장애가 발생한 StorageGRID 노드를 서비스 어플라이언스로 교체하십시오
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+서비스 어플라이언스를 사용하여 VMware, Linux 호스트 또는 서비스 어플라이언스에서 호스팅되는 장애가 발생한 게이트웨이 노드, 장애가 발생한 비기본 관리 노드 또는 장애가 발생한 기본 관리 노드를 복구할 수 있습니다. 이 절차는 그리드 노드 복구 절차의 한 단계입니다.
+
+.시작하기 전에
+* 귀하는 다음 상황 중 하나가 사실임을 확인했습니다.
++
+** 해당 노드를 호스팅하는 가상 머신을 복원할 수 없습니다.
+** 그리드 노드의 물리적 또는 가상 Linux 호스트에 오류가 발생하여 교체해야 합니다.
+** 그리드 노드를 호스팅하는 서비스 어플라이언스를 교체해야 합니다.
+
+
+* StorageGRID 서비스 어플라이언스의 StorageGRID Appliance Installer 버전이 StorageGRID 시스템의 소프트웨어 버전과 일치하는지 확인하셨습니다. 을 참조하십시오. https://docs.netapp.com/us-en/storagegrid-appliances/installconfig/verifying-and-upgrading-storagegrid-appliance-installer-version.html["StorageGRID Appliance Installer 버전 확인 및 업그레이드"^]
+
+
+
+NOTE: 동일한 사이트에 SG110과 SG1100 서비스 어플라이언스 또는 SG100과 SG1000 서비스 어플라이언스를 동시에 배포하지 마십시오. 예측할 수 없는 성능 문제가 발생할 수 있습니다.
+
+.이 작업 정보
+다음과 같은 경우에 서비스 어플라이언스를 사용하여 장애가 발생한 그리드 노드를 복구할 수 있습니다.
+
+* 오류가 발생한 노드는 VMware 또는 Linux에서 호스팅되었습니다(link:installing-services-appliance-platform-change-only.html["플랫폼 변경"])
+* 오류가 발생한 노드는 서비스 어플라이언스(link:preparing-appliance-for-reinstallation-platform-replacement-only.html["플랫폼 교체"])에서 호스팅되었습니다.
+

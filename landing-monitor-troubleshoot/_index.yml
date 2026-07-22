@@ -1,0 +1,49 @@
+---
+indexpage:
+  title: StorageGRID 시스템 모니터링 및 문제 해결
+  summary: 시스템이 가동되면 정기적으로 시스템 활동을 모니터링하고 경고가 발생하면 문제를 해결해야 합니다. 또한 외부 syslog 서버를
+    구성하거나 SNMP 모니터링을 사용하거나 추가 데이터를 수집하는 것도 고려해 볼 수 있습니다.
+  keywords: monitor, troubleshoot
+  lead: 시스템이 가동되면 정기적으로 시스템 활동을 모니터링하고 경고가 발생하면 문제를 해결해야 합니다. 또한 외부 syslog 서버를 구성하거나
+    SNMP 모니터링을 사용하거나 추가 데이터를 수집하는 것도 고려해 볼 수 있습니다.
+  tiles:
+  - title: 시스템 모니터링
+    links:
+    - title: 대시보드 관리
+      url: "../monitor/viewing-dashboard.html"
+    - title: 노드 페이지 보기
+      url: "../monitor/viewing-nodes-page.html"
+    - title: 시스템 상태 모니터링
+      url: "../monitor/monitoring-system-health.html"
+    - title: 스토리지 용량 모니터링
+      url: "../monitor/monitoring-storage-capacity.html"
+  - title: 알림 및 통지 관리
+    links:
+    - title: 알림 관리
+      url: "../monitor/managing-alerts.html"
+    - title: 사용자 지정 알림 생성
+      url: "../monitor/creating-custom-alert-rules.html"
+    - title: 알림 이메일 관리
+      url: "../monitor/email-alert-notifications.html"
+    - title: SNMP 모니터링 사용
+      url: "../monitor/using-snmp-monitoring.html"
+  - title: 감사 메시지 및 기타 로그 사용
+    links:
+    - title: 로그 관리 구성
+      url: "../monitor/configure-log-management.html"
+    - title: 외부 syslog 서버 사용
+      url: "../monitor/considerations-for-external-syslog-server.html"
+    - title: 감사 로그 검토
+      url: "../audit/index.html"
+    - title: 로그 파일 참조
+      url: "../monitor/logs-files-reference.html"
+  - title: 진단 및 문제 해결
+    links:
+    - title: 지원 메트릭 검토
+      url: "../monitor/reviewing-support-metrics.html"
+    - title: I/O 우선순위 변경
+      url: "../monitor/manage-io-prioritization.html"
+    - title: 진단 실행
+      url: "../monitor/running-diagnostics.html"
+    - title: 일반적인 문제 해결
+      url: "../troubleshoot/index.html"

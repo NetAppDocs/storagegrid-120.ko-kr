@@ -1,0 +1,32 @@
+= Memberof 및 refint 오버레이
+:allow-uri-read: 
+
+
+ID 페더레이션을 위해 OpenLDAP 서버를 사용하려면 OpenLDAP 서버에서 특정 설정을 구성해야 합니다.
+
+
+CAUTION: Active Directory 또는 Microsoft Entra ID가 아닌 ID 소스의 경우, StorageGRID는 외부에서 사용이 중지된 사용자의 S3 액세스를 자동으로 차단하지 않습니다. S3 액세스를 차단하려면 해당 사용자의 S3 키를 삭제하거나 모든 그룹에서 해당 사용자를 제거하십시오.
+
+
+
+[[memberof-and-refint-overlays]]
+=== Memberof 및 refint 오버레이
+
+memberof 및 refint 오버레이를 활성화해야 합니다. 자세한 내용은 http://www.openldap.org/doc/admin24/index.html["OpenLDAP 문서: 버전 2.4 관리자 가이드"^]의 역방향 그룹 멤버십 유지 관리 지침을 참조하십시오.
+
+
+
+[[indexing]]
+=== 인덱싱
+
+지정된 인덱스 키워드를 사용하여 다음 OpenLDAP 속성을 구성해야 합니다.
+
+* `olcDbIndex: objectClass eq`
+* `olcDbIndex: uid eq,pres,sub`
+* `olcDbIndex: cn eq,pres,sub`
+* `olcDbIndex: entryUUID eq`
+
+
+또한, 최적의 성능을 위해 사용자 이름에 대한 도움말에 언급된 필드가 색인화되었는지 확인하십시오.
+
+역방향 그룹 멤버십 유지 관리에 대한 정보는 http://www.openldap.org/doc/admin24/index.html["OpenLDAP 문서: 버전 2.4 관리자 가이드"^]을 참조하십시오.

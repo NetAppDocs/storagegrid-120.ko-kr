@@ -1,0 +1,130 @@
+---
+section: monitor
+title: StorageGRID 시스템 모니터링
+entries:
+- title: 모니터링 작업
+  pdf-filename: StorageGRID 시스템 모니터링
+  url: "/monitor/index.html"
+- title: 대시보드 보기 및 관리
+  url: "/monitor/viewing-dashboard.html"
+- title: 노드 페이지 보기
+  entries:
+  - title: 노드 페이지 내용
+    pdf-filename: 노드 페이지 보기
+    url: "/monitor/viewing-nodes-page.html"
+  - title: 개요 탭 보기
+    url: "/monitor/viewing-overview-tab.html"
+  - title: 하드웨어 탭 보기
+    url: "/monitor/viewing-hardware-tab.html"
+  - title: 네트워크 탭 보기
+    url: "/monitor/viewing-network-tab.html"
+  - title: 스토리지 탭 보기
+    url: "/monitor/viewing-storage-tab.html"
+  - title: 개체 탭 보기
+    url: "/monitor/viewing-objects-tab.html"
+  - title: ILM 탭 보기
+    url: "/monitor/viewing-ilm-tab.html"
+  - title: 작업 탭 사용
+    url: "/monitor/using-task-tab-to-reboot-grid-node.html"
+  - title: 로드 밸런서 탭 보기
+    url: "/monitor/viewing-load-balancer-tab.html"
+  - title: 플랫폼 서비스 탭 보기
+    url: "/monitor/viewing-platform-services-tab.html"
+  - title: 드라이브 관리 탭 보기
+    url: "/monitor/viewing-manage-drives-tab.html"
+  - title: SANtricity 탭 보기(E-Series만 해당)
+    url: "/monitor/viewing-santricity-system-manager-tab.html"
+- title: 정기적으로 모니터링해야 할 정보
+  entries:
+  - title: 무엇을 언제 모니터링해야 하는가
+    url: "/monitor/information-you-should-monitor-regularly.html"
+  - title: 시스템 상태 모니터링
+    url: "/monitor/monitoring-system-health.html"
+  - title: 스토리지 용량 모니터링
+    url: "/monitor/monitoring-storage-capacity.html"
+  - title: 정보 라이프사이클 관리 모니터링
+    url: "/monitor/monitoring-information-lifecycle-management.html"
+  - title: 네트워크 및 시스템 리소스 모니터링
+    url: "/monitor/monitoring-network-connections-and-performance.html"
+  - title: 테넌트 활동 모니터링
+    url: "/monitor/monitoring-tenant-activity.html"
+  - title: S3 클라이언트 작업 모니터링
+    url: "/monitor/monitoring-object-ingest-and-retrieval-rates.html"
+  - title: 로드 밸런싱 작업 모니터링
+    url: "/monitor/monitoring-load-balancing-operations.html"
+  - title: 그리드 페더레이션 연결 모니터링
+    url: "/monitor/grid-federation-monitor-connections.html"
+- title: 알림 관리
+  entries:
+  - title: 경보 시스템
+    url: "/monitor/managing-alerts.html"
+  - title: 알림 규칙 보기
+    url: "/monitor/view-alert-rules.html"
+  - title: 사용자 지정 알림 규칙 생성
+    url: "/monitor/creating-custom-alert-rules.html"
+  - title: 알림 규칙 수정
+    url: "/monitor/editing-alert-rules.html"
+  - title: 알림 규칙 비활성화
+    url: "/monitor/disabling-alert-rules.html"
+  - title: 사용자 지정 알림 규칙 제거
+    url: "/monitor/removing-custom-alert-rules.html"
+  - title: 경고 알림 관리
+    entries:
+    - title: SNMP 알림 설정
+      url: "/monitor/snmp-alert-notifications.html"
+    - title: 이메일 알림 설정
+      url: "/monitor/email-alert-notifications.html"
+    - title: 경고 알림 무음 처리
+      url: "/monitor/silencing-alert-notifications.html"
+  - title: 알림 참조
+    url: "/monitor/alerts-reference.html"
+  - title: 일반적으로 사용되는 Prometheus 메트릭
+    url: "/monitor/commonly-used-prometheus-metrics.html"
+- title: 로그 파일 참조
+  entries:
+  - title: 액세스 로그 파일
+    pdf-filename: 로그 파일 참조
+    url: "/monitor/logs-files-reference.html"
+  - title: StorageGRID 소프트웨어 로그
+    url: "/monitor/storagegrid-software-logs.html"
+  - title: 배포 및 유지 관리 로그
+    url: "/monitor/deployment-and-maintenance-logs.html"
+  - title: bycast.log 정보
+    url: "/monitor/about-bycast-log.html"
+- title: 로그 관리 및 외부 syslog 서버 구성
+  entries:
+  - title: 외부 syslog 서버 사용 시 고려 사항
+    url: "/monitor/considerations-for-external-syslog-server.html"
+  - title: 로그 관리 구성
+    url: "/monitor/configure-log-management.html"
+- title: SNMP 모니터링 사용
+  entries:
+  - title: SNMP 모니터링
+    pdf-filename: SNMP 모니터링 사용
+    url: "/monitor/using-snmp-monitoring.html"
+  - title: SNMP 에이전트 구성
+    url: "/monitor/configuring-snmp-agent.html"
+  - title: SNMP 에이전트 업데이트
+    url: "/monitor/updating-snmp-agent.html"
+  - title: MIB 파일 액세스
+    url: "/monitor/access-snmp-mib.html"
+- title: 추가 StorageGRID 데이터 수집
+  entries:
+  - title: PUT 및 GET 성능 모니터링
+    url: "/monitor/monitoring-put-and-get-performance.html"
+  - title: 객체 검증 작업 모니터링
+    url: "/monitor/monitoring-object-verification-operations.html"
+  - title: 감사 메시지 검토
+    url: "/monitor/reviewing-audit-messages.html"
+  - title: 로그 파일 및 시스템 데이터 수집
+    url: "/monitor/collecting-log-files-and-system-data.html"
+  - title: AutoSupport 패키지를 수동으로 트리거합니다.
+    url: "/monitor/manually-triggering-autosupport-message.html"
+  - title: 지원 메트릭 검토
+    url: "/monitor/reviewing-support-metrics.html"
+  - title: I/O 우선순위 변경
+    url: "/monitor/manage-io-prioritization.html"
+  - title: 진단 실행
+    url: "/monitor/running-diagnostics.html"
+  - title: 사용자 지정 모니터링 애플리케이션 생성
+    url: "/monitor/creating-custom-monitoring-applications.html"

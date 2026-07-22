@@ -1,0 +1,49 @@
+---
+permalink: maintain/replacing-gateway-node.html 
+sidebar: sidebar 
+keywords: storagegrid, recover, replace gateway node, replacing gateway node 
+summary: 장애가 발생한 게이트웨이 노드를 동일한 물리적 또는 가상 하드웨어에서 실행되는 게이트웨이 노드로 교체하거나, VMware 또는 Linux 호스트에서 실행되는 게이트웨이 노드를 서비스 어플라이언스에서 호스팅되는 게이트웨이 노드로 교체할 수 있습니다. 
+---
+= StorageGRID 게이트웨이 노드 교체
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+장애가 발생한 게이트웨이 노드를 동일한 물리적 또는 가상 하드웨어에서 실행되는 게이트웨이 노드로 교체하거나, VMware 또는 Linux 호스트에서 실행되는 게이트웨이 노드를 서비스 어플라이언스에서 호스팅되는 게이트웨이 노드로 교체할 수 있습니다.
+
+노드 교체 절차는 교체할 노드에서 사용할 플랫폼에 따라 다릅니다. 모든 노드 유형에 적용 가능한 노드 교체 절차를 완료하면 해당 절차에 따라 게이트웨이 노드 복구의 다음 단계로 진행하게 됩니다.
+
+[cols="1a,2a"]
+|===
+| 교체 플랫폼 | 절차 
+
+
+ a| 
+VMware
+ a| 
+link:all-node-types-replacing-vmware-node.html["VMware 노드 교체"]
+
+
+
+ a| 
+Linux
+ a| 
+link:all-node-types-replacing-linux-node.html["Linux 노드 교체"]
+
+
+
+ a| 
+서비스 어플라이언스
+ a| 
+link:replacing-failed-node-with-services-appliance.html["서비스 어플라이언스 교체"]
+
+
+
+ a| 
+OpenStack
+ a| 
+NetApp에서 제공하는 가상 머신 디스크 파일 및 OpenStack 스크립트는 더 이상 복구 작업에 지원되지 않습니다. OpenStack 배포 환경에서 실행 중인 노드를 복구해야 하는 경우 Linux 운영 체제용 파일을 다운로드하십시오. 그런 다음 link:all-node-types-replacing-linux-node.html["Linux 노드 교체"]의 절차를 따르십시오.
+
+|===

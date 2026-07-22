@@ -1,0 +1,38 @@
+---
+permalink: monitor/removing-custom-alert-rules.html 
+sidebar: sidebar 
+keywords: how to disable alert rules, how to remove a custom alert rule 
+summary: 더 이상 사용하지 않으려는 사용자 지정 알림 규칙은 삭제할 수 있습니다. 
+---
+= StorageGRID에서 사용자 지정 알림 규칙 제거
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+더 이상 사용하지 않으려는 사용자 지정 알림 규칙은 삭제할 수 있습니다.
+
+.시작하기 전에
+* 현재 Grid Manager에 link:../admin/web-browser-requirements.html["지원되는 웹 브라우저"]을(를) 사용하여 로그인되어 있습니다.
+* 당신은 link:../admin/admin-group-permissions.html["알림 관리 또는 루트 액세스 권한"]을(를) 가지고 있습니다.
+
+
+.단계
+. *알림* > *규칙*을 선택합니다.
++
+알림 규칙 페이지가 나타납니다.
+
+. 삭제하려는 사용자 지정 알림 규칙의 라디오 버튼을 선택합니다.
++
+기본 알림 규칙은 삭제할 수 없습니다.
+
+. *사용자 지정 규칙 제거*를 선택합니다.
++
+확인 대화 상자가 나타납니다.
+
+. 경고 규칙을 제거하려면 *확인*을 선택하세요.
++
+활성화된 모든 알림은 10분 이내에 해결됩니다.
+
+

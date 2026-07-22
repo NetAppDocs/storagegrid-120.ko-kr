@@ -1,0 +1,62 @@
+---
+section: expand
+title: 그리드 확장
+url: "/landing-expand/index.html"
+entries:
+- title: 확장에 대해 알아보기
+  pdf-filename: "${post_edited_translations.segment}"
+  url: "/expand/index.html"
+- title: 확장 계획
+  entries:
+  - title: 복제 데이터 확장 계획
+    url: "/expand/adding-storage-capacity-for-replicated-objects.html"
+  - title: 이레이저 코딩 데이터의 확장 계획
+    url: "/expand/adding-storage-capacity-for-erasure-coded-objects.html"
+  - title: 확장 후 이레이저 코딩 재조정에 대해 알아보십시오.
+    url: "/expand/considerations-for-rebalancing-erasure-coded-data.html"
+- title: 확장 지침
+  entries:
+  - title: 객체 용량 추가를 위한 지침
+    url: "/expand/guidelines-for-adding-object-capacity.html"
+  - title: 메타데이터 용량 추가를 위한 지침
+    url: "/expand/adding-metadata-capacity.html"
+  - title: 그리드 노드 추가 지침
+    url: "/expand/adding-grid-nodes-to-add-capabilities.html"
+  - title: 새 사이트 추가 지침
+    url: "/expand/adding-new-site.html"
+- title: 확장 준비
+  url: "/expand/gather-required-materials.html"
+- title: 그리드 노드 또는 사이트 추가
+  entries:
+  - title: 워크플로우 요약
+    url: "/expand/adding-grid-nodes-to-existing-site-or-adding-new-site.html"
+  - title: 그리드 네트워크에 서브넷 추가 또는 업데이트
+    url: "/expand/updating-subnets-for-grid-network.html"
+  - title: 새 그리드 노드 배포
+    url: "/expand/deploying-new-grid-nodes.html"
+  - title: 확장 수행
+    url: "/expand/performing-expansion.html"
+- title: 스토리지 볼륨 추가
+  entries:
+  - title: 스토리지 노드에 스토리지 볼륨 추가
+    url: "/expand/adding-storage-volumes-to-storage-nodes.html"
+  - title: VMware용 스토리지 볼륨 추가
+    url: "/expand/vmware-adding-storage-volumes-to-storage-node.html"
+  - title: Linux용 직접 연결 또는 SAN 볼륨 추가
+    url: "/expand/linux-adding-direct-attached-or-san-volumes-to-storage-node.html"
+- title: 확장된 시스템 구성
+  entries:
+  - title: 새로 추가된 노드 및 사이트 구성
+    url: "/expand/configuring-expanded-storagegrid-system.html"
+  - title: 스토리지 노드가 활성화되어 있는지 확인하십시오.
+    url: "/expand/verifying-storage-node-is-active.html"
+  - title: 관리자 노드 데이터베이스 복사
+    url: "/expand/copying-admin-node-database.html"
+  - title: Prometheus 메트릭 복사
+    url: "/expand/copying-prometheus-metrics.html"
+  - title: 감사 로그 복사
+    url: "/expand/copying-audit-logs.html"
+  - title: 소거 부호화 데이터의 재균형 조정
+    url: "/expand/rebalancing-erasure-coded-data-after-adding-storage-nodes.html"
+- title: "${post_edited_translations.segment}"
+  url: "/expand/contacting-technical-support.html"

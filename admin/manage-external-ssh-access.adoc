@@ -1,0 +1,38 @@
+---
+permalink: admin/manage-external-ssh-access.html 
+sidebar: sidebar 
+keywords: security, external, ssh, access 
+summary: 외부 SSH 액세스를 차단하거나 허용하여 SSH 보호를 관리합니다. 
+---
+= StorageGRID에서 외부 SSH 액세스 관리
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+그리드로 들어오는 트래픽에 대한 SSH 액세스를 외부 액세스 차단 또는 허용으로 관리할 수 있습니다. 외부 SSH 액세스 관리는 그리드 내 노드 간 트래픽에는 영향을 미치지 않습니다.
+
+.시작하기 전에
+* 현재 Grid Manager에 link:../admin/web-browser-requirements.html["지원되는 웹 브라우저"]을(를) 사용하여 로그인되어 있습니다.
+* link:admin-group-permissions.html["루트 액세스 권한"]이(가) 있습니다.
+
+
+.이 작업 정보
+시스템 보안 강화를 위해 외부 SSH 접속은 기본적으로 차단되어 있습니다. 문제 해결과 같이 인바운드 SSH 접속이 필요한 작업을 수행해야 하는 경우, 외부 접속을 일시적으로 허용하십시오. 작업이 완료되면 외부 접속을 차단하십시오.
+
+.단계
+. *구성* > *보안* > *보안 설정*을 선택합니다.
+. *SSH 차단* 탭을 선택합니다.
+. 외부 SSH 액세스를 관리하려면 *수신 SSH 액세스 차단* 옵션을 사용하십시오.
++
+.. 액세스를 차단하려면 확인란을 선택합니다(기본값).
+.. 액세스를 허용하려면 확인란을 선택 취소하십시오.
++
+
+NOTE: 서비스 랩톱과 다른 모든 그리드 노드 간에 22번 포트에 대한 액세스가 필요합니다. 유지 관리 작업이 완료되면 22번 포트에 대한 액세스를 제거하십시오.
+
+
+
+. *저장*을 선택하세요.
+

@@ -1,0 +1,22 @@
+---
+permalink: monitor/creating-custom-monitoring-applications.html 
+sidebar: sidebar 
+keywords: custom monitoring, monitoring, dashboard 
+summary: StorageGRID Grid Management API에서 제공되는 StorageGRID 메트릭을 사용하여 사용자 지정 모니터링 애플리케이션 및 대시보드를 구축할 수 있습니다. 
+---
+= StorageGRID용 사용자 지정 모니터링 애플리케이션 생성
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+StorageGRID Grid Management API에서 제공되는 StorageGRID 메트릭을 사용하여 사용자 지정 모니터링 애플리케이션 및 대시보드를 구축할 수 있습니다.
+
+Grid Manager의 기존 페이지에 표시되지 않는 메트릭을 모니터링하거나 StorageGRID에 대한 사용자 지정 대시보드를 만들려는 경우 Grid Management API를 사용하여 StorageGRID 메트릭을 쿼리할 수 있습니다.
+
+Grafana와 같은 외부 모니터링 도구를 사용하여 Prometheus 메트릭에 직접 액세스할 수도 있습니다. 외부 도구를 사용하려면 StorageGRID 보안을 위해 해당 도구를 인증할 수 있도록 관리자 클라이언트 인증서를 업로드하거나 생성해야 합니다. link:../admin/index.html["StorageGRID 관리 지침"]을 참조하십시오.
+
+사용 가능한 모든 메트릭 목록을 포함한 메트릭 API 작업 내용을 보려면 그리드 관리자로 이동하세요. 페이지 상단에서 도움말 아이콘을 선택하고 *API 문서* > *메트릭*을 선택하세요. image:help_api_docs_metrics.png["API 문서 메트릭 섹션 도움말"]
+
+사용자 지정 모니터링 애플리케이션 구현 방법에 대한 자세한 내용은 이 문서의 범위를 벗어납니다.

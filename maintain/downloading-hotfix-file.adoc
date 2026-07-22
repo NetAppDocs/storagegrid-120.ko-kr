@@ -1,0 +1,48 @@
+---
+permalink: maintain/downloading-hotfix-file.html 
+sidebar: sidebar 
+keywords: storagegrid, hotfix, download 
+summary: 핫픽스를 적용하려면 먼저 핫픽스 파일을 다운로드해야 합니다. 
+---
+= StorageGRID 핫픽스 파일을 다운로드하십시오
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+핫픽스를 적용하려면 먼저 핫픽스 파일을 다운로드해야 합니다.
+
+.단계
+.  https://mysupport.netapp.com/site/products/all/details/storagegrid/downloads-tab["NetApp 다운로드: StorageGRID"^]로 이동합니다.
+. *사용 가능한 소프트웨어* 아래의 아래쪽 화살표를 선택하면 다운로드 가능한 핫픽스 목록을 볼 수 있습니다.
++
+
+NOTE: 핫픽스 파일 버전은 11.4__.x.y__ 형식입니다.
+
+. 이번 업데이트에 포함된 변경 사항을 검토하세요.
++
+
+NOTE: 방금 link:configuring-replacement-primary-admin-node.html["기본 관리 노드를 복구했습니다."]을(를) 완료했고 핫픽스를 적용해야 하는 경우, 다른 그리드 노드에 설치된 것과 동일한 핫픽스 버전을 선택하십시오.
+
++
+.. 다운로드할 핫픽스 버전을 선택하고 *이동*을 선택하세요.
+.. NetApp 계정의 사용자 이름과 비밀번호를 사용하여 로그인하십시오.
+.. 최종 사용자 라이선스 계약을 읽고 동의하십시오.
++
+선택하신 버전의 다운로드 페이지가 나타납니다.
+
+.. 핫픽스 `readme.txt` 파일을 다운로드하여 핫픽스에 포함된 변경 사항의 요약을 확인하십시오.
+
+
+. 핫픽스의 다운로드 버튼을 선택하고 파일을 저장합니다.
++
+
+NOTE: 이 파일의 이름을 바꾸지 마세요.
+
++
+
+NOTE: macOS 기기를 사용 중인 경우 핫픽스 파일이 자동으로  `.txt` 파일로 저장될 수 있습니다. 만약 그렇다면 파일 이름에서  `.txt` 확장자를 제거해야 합니다.
+
+. 다운로드 위치를 선택하고 *저장*을 선택합니다.
+

@@ -1,0 +1,51 @@
+---
+permalink: s3/put-bucket-last-access-time-request.html 
+sidebar: sidebar 
+keywords: S3 REST API, S3 operations, put bucket last access time request 
+summary: PUT 버킷 최종 액세스 시간 요청을 사용하면 개별 버킷에 대한 최종 액세스 시간 업데이트를 활성화 또는 비활성화할 수 있습니다. 
+---
+= PUT Bucket last access time 요청을 사용하여 StorageGRID에서 마지막 액세스 시간 업데이트를 활성화 및 비활성화합니다
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+PUT 버킷 최종 액세스 시간 요청을 사용하면 개별 버킷에 대한 최종 액세스 시간 업데이트를 활성화 또는 비활성화할 수 있습니다. 최종 액세스 시간 업데이트를 비활성화하면 성능이 향상되며, 버전 10.3.0 이상으로 생성된 모든 버킷의 기본 설정입니다.
+
+이 작업을 완료하려면 버킷에 대한 s3:PutBucketLastAccessTime 권한이 있거나 계정 루트여야 합니다.
+
+
+NOTE: StorageGRID 버전 10.3부터 모든 새 버킷에 대해 마지막 액세스 시간 업데이트가 기본적으로 비활성화됩니다. 이전 버전의 StorageGRID를 사용하여 생성된 버킷이 있고 새 기본 동작과 일치하도록 하려면 해당 이전 버킷 각각에 대해 마지막 액세스 시간 업데이트를 명시적으로 비활성화해야 합니다. 마지막 액세스 시간 업데이트는 PUT Bucket last access time 요청을 사용하거나 테넌트 관리자의 버킷 세부 정보 페이지에서 활성화하거나 비활성화할 수 있습니다. link:../tenant/enabling-or-disabling-last-access-time-updates.html["마지막 액세스 시간 업데이트 활성화 또는 비활성화"]을 참조하십시오.
+
+버킷에 대한 마지막 액세스 시간 업데이트가 비활성화된 경우, 해당 버킷에 대한 작업에는 다음과 같은 동작이 적용됩니다.
+
+* GetObject, GetObjectAcl, GetObjectTagging, 및 HeadObject 요청은 마지막 액세스 시간을 업데이트하지 않습니다. 해당 객체는 정보 라이프사이클 관리(ILM) 평가를 위한 대기열에 추가되지 않습니다.
+* CopyObject 및 PutObjectTagging 요청이 메타데이터만 업데이트하는 경우에도 마지막 액세스 시간이 업데이트됩니다. 해당 객체는 ILM 평가를 위한 대기열에 추가됩니다.
+* 소스 버킷에 대한 마지막 액세스 시간 업데이트가 비활성화된 경우, CopyObject 요청은 소스 버킷의 마지막 액세스 시간을 업데이트하지 않습니다. 복사된 객체는 소스 버킷의 ILM 평가 대기열에 추가되지 않습니다. 그러나 대상 버킷의 경우, CopyObject 요청은 항상 마지막 액세스 시간을 업데이트합니다. 복사된 객체는 ILM 평가 대기열에 추가됩니다.
+* CompleteMultipartUpload 요청은 마지막 액세스 시간을 업데이트합니다. 완료된 객체는 ILM 평가를 위한 큐에 추가됩니다.
+
+
+
+
+[[request-examples]]
+== 요청 예시
+
+이 예제는 버킷의 마지막 액세스 시간을 활성화합니다.
+
+[listing, subs="specialcharacters,quotes"]
+----
+PUT /bucket?x-ntap-sg-lastaccesstime=enabled HTTP/1.1
+Date: _date_
+Authorization: _authorization string_
+Host: _host_
+----
+이 예제는 버킷의 마지막 액세스 시간을 비활성화합니다.
+
+[listing, subs="specialcharacters,quotes"]
+----
+PUT /bucket?x-ntap-sg-lastaccesstime=disabled HTTP/1.1
+Date: _date_
+Authorization: _authorization string_
+Host: _host_
+----

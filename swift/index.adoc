@@ -1,0 +1,17 @@
+---
+permalink: swift/index.html 
+sidebar: sidebar 
+keywords: openstack swift api support, swift rest api 
+summary: Swift API 지원은 수명이 종료되었으며 향후 릴리스에서 제거될 예정입니다. 
+---
+= StorageGRID의 Swift REST API 지원
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Swift API 지원은 수명이 종료되었으며 향후 릴리스에서 제거될 예정입니다.
+
+
+TIP: Swift 관련 세부 정보는 이 버전의 문서 사이트에서 삭제되었습니다. 을 참조하십시오 https://docs.netapp.com/us-en/storagegrid-118/swift/index.html["StorageGRID 11.8: Swift REST API 사용"^].
