@@ -11303,7 +11303,6 @@
   <block id="242fd5d3e3d0f23fb72421cb6681c574" category="paragraph">StorageGRID 그리드가 종료되었습니다.</block>
   <block id="2a1affd93f20a53c951036edbf25dbcd" category="list-text">외부 SSH 접속을 허용한 경우, <block ref="cea5be726029476f08dd23ff706969c9" category="inline-link-macro-rx"></block> 노드 종료가 완료되면 다음 단계를 진행하십시오.</block>
   <block id="a14d43653ae3e8fd1a70a5e24979abf5" category="section-title">그리드 노드 시작</block>
-  <block id="a02c2203cdb9b4fbfede8d5f7c6f0260" category="admonition">전체 그리드가 15일 이상 중단된 경우, 그리드 노드를 시작하기 전에 기술 지원팀에 문의해야 합니다.  Cassandra 데이터를 재구축하는 복구 절차를 시도하지 마십시오.  그렇게 하면 데이터 손실이 발생할 수 있습니다.</block>
   <block id="ffe12ec7a5bf3d7374916aa9d83bc015" category="paragraph">가능하다면 다음 순서대로 그리드 노드에 전원을 공급하십시오.</block>
   <block id="8b986e045967a32444eb3c10822b65cf" category="list-text">먼저 관리 노드에 전원을 공급하십시오.</block>
   <block id="d2eecd9251fc52187744ebe135762511" category="list-text">게이트웨이 노드에 마지막으로 전원을 공급합니다.</block>
@@ -13703,7 +13702,6 @@
   <block id="dae13a2a792b7021ff6f581d7786b1ec" category="doc">StorageGRID에서 로그 관리 구성</block>
   <block id="a9531673d181be6becdca88f3479b430" category="paragraph">모든 StorageGRID 노드는 시스템 활동 및 이벤트를 추적하기 위해 감사 메시지와 로그를 생성합니다. 감사 메시지와 로그는 모니터링 및 문제 해결에 필수적인 도구입니다.</block>
   <block id="a97ac55076888ecbcd9a79c4da901b73" category="inline-link-macro">외부 syslog 서버 구성</block>
-  <block id="008683e590a89e9045e928ce8893c4e1" category="paragraph">선택적으로 <block ref="cce9bd0d3068773003ba615e61c64bfc" category="inline-link-macro-rx"></block>감사 정보를 원격으로 저장할 수 있습니다. 외부 서버를 사용하면 감사 데이터의 완전성을 유지하면서 감사 메시지 로깅으로 인한 성능 영향을 최소화할 수 있습니다. 외부 syslog 서버는 대규모 그리드 환경을 구축했거나, 여러 유형의 S3 애플리케이션을 사용하거나, 모든 감사 데이터를 보존하려는 경우에 특히 유용합니다.</block>
   <block id="153ea3ecc269df0ece8fc3054252c198" category="inline-link-macro">외부 syslog 서버 사용 시 고려 사항</block>
   <block id="faa5e852b7952fb165d7bf3bc3566f5f" category="list-text">외부 syslog 서버를 구성할 계획이라면, <block ref="a923731f0649821fc25d6b3906f76f7b" category="inline-link-macro-rx"></block>을 검토하고 따라야 합니다.</block>
   <block id="2c2103b1718c2d1657f5280d91c5b91c" category="list-text">TLS 또는 RELP/TLS 프로토콜을 사용하여 외부 syslog 서버를 구성하려면 필요한 서버 CA 및 클라이언트 인증서와 클라이언트 개인 키가 있어야 합니다.</block>
@@ -13748,11 +13746,9 @@
   <block id="a50781a8ab093930700459f92341604c" category="list-text">*감사 프로토콜 헤더* 섹션에서 클라이언트 읽기 및 쓰기 감사 메시지에 포함할 HTTP 요청 헤더를 정의합니다.</block>
   <block id="a6235fcb1b5b47e8bcb62c26da9ab610" category="paragraph">별표(\*)를 와일드카드로 사용하여 0개 이상의 문자와 일치시킬 수 있습니다. 이스케이프 시퀀스(\*)를 사용하여 문자 그대로의 별표와 일치시킬 수 있습니다.</block>
   <block id="9d1e6a94bc0d0fabf655a4392b69b71b" category="list-text">필요한 경우 *다른 헤더 추가*를 선택하여 추가 헤더를 생성합니다.</block>
-  <block id="a93dfbe1ade38b97fd4fb3a000cd4ad3" category="paragraph">요청에서 HTTP 헤더가 발견되면 해당 헤더는 감사 메시지의 HTRH 필드에 포함됩니다.</block>
   <block id="9b6623244c7ab8bd9eae7093b612876a" category="admonition">감사 프로토콜 요청 헤더는 *클라이언트 읽기* 또는 *클라이언트 쓰기*에 대한 감사 수준이 *끔*이 아닌 경우에만 기록됩니다.</block>
   <block id="046dbf65afc322767458d67533c61122" category="section-title">로그 위치 구성</block>
   <block id="3e6dcdf7a0cb5dd99131b899cb928f83" category="inline-xref">외부 syslog 서버 사용</block>
-  <block id="67363dd27a766a549e49cd3bb3187aae" category="paragraph">기본적으로 감사 메시지와 로그는 생성된 노드에 저장됩니다. 과도한 디스크 공간을 사용하지 않도록 주기적으로 교체되고 결국 삭제됩니다. 감사 메시지와 로그의 일부를 외부에 저장하려면 <block ref="a5f9463152b8158166c8239e67a8692c" category="inline-xref-macro-rx"></block>.</block>
   <block id="aa05a5f5491cc05e47f997bf1b986d94" category="paragraph">로그 파일을 내부적으로 저장하려면 로그 저장소용 테넌트와 버킷을 선택하고 로그 아카이빙을 활성화하세요.</block>
   <block id="60971ee036fc828a7f3f011d017e0050" category="section-title">[[use-external-syslog-server]]외부 syslog 서버 사용</block>
   <block id="6b0ec1175ef3fb75de2f76b033681e95" category="paragraph">선택적으로 외부 syslog 서버를 구성하여 감사 로그, 애플리케이션 로그 및 보안 이벤트 로그를 그리드 외부 위치에 저장할 수 있습니다.</block>
@@ -13791,7 +13787,6 @@
   <block id="1b99a875c4e363c4c0025de71eaa4d6f" category="list-text">드롭다운 메뉴를 사용하여 전송하려는 각 감사 정보 범주에 대한 심각도와 기능(메시지 유형)을 선택하십시오.</block>
   <block id="c1276a05f401f298270e5d6bf714790b" category="paragraph">심각도 및 시설 값을 설정하면 로그를 사용자 지정 방식으로 집계하여 분석을 더 쉽게 할 수 있습니다.</block>
   <block id="c42b40197a511c489886acd2205a0324" category="list-text">*심각도*의 경우 *통과*를 선택하거나 0에서 7 사이의 심각도 값을 선택하십시오.</block>
-  <block id="a553df609a474c1eddf19e9a11c154ab" category="paragraph">값을 선택하면 선택한 값이 해당 유형의 모든 메시지에 적용됩니다. 심각도 값을 고정된 값으로 재정의하면 심각도별 정보가 손실됩니다.</block>
   <block id="f6124225f7555a9190621c9886890973" category="paragraph">패스스루</block>
   <block id="f382a606f0f59bdd03f9c91eaff074f7" category="paragraph">외부 시스템 로그로 전송되는 각 메시지는 해당 노드에 로컬로 기록될 때와 동일한 심각도 값을 갖습니다.</block>
   <block id="7b0409bc67a85efb7ec1c816584e78c9" category="list-text">감사 로그의 경우 심각도는 "info"입니다.</block>
@@ -13855,7 +13850,6 @@
   <block id="37693cfc748049e45d87b8c7d8b9aacd" category="paragraph">23</block>
   <block id="1830d14f102923840362ae13e7f7f937" category="paragraph">local7</block>
   <block id="62a0989c99c0c6ddf96e43f532ce70d5" category="section-title">테스트 메시지 보내기</block>
-  <block id="520fc9507aac3561e96dd9d964620270" category="paragraph">외부 syslog 서버를 사용하기 전에 그리드의 모든 노드가 외부 syslog 서버로 테스트 메시지를 전송하도록 요청해야 합니다. 이러한 테스트 메시지를 사용하여 외부 syslog 서버로 데이터를 전송하기 전에 전체 로그 수집 인프라를 검증해야 합니다.</block>
   <block id="66267a397976d942cefe0473a7b473ec" category="admonition">그리드의 각 노드에서 외부 syslog 서버가 테스트 메시지를 수신하고 해당 메시지가 예상대로 처리되었는지 확인하기 전까지는 외부 syslog 서버 구성을 사용하지 마십시오.</block>
   <block id="219ad61597b8d8b16ae77ee5eead52cb" category="list-text">외부 syslog 서버가 올바르게 구성되어 그리드의 모든 노드에서 감사 정보를 수신할 수 있다고 확신하여 테스트 메시지를 보내지 않으려면 *건너뛰고 완료*를 선택하십시오.</block>
   <block id="dab3ba0e522124ad8e9204bf6cc154fe" category="paragraph">녹색 배너는 구성이 저장되었음을 나타냅니다.</block>
@@ -17550,13 +17544,10 @@
   <block id="0ae08fe2e9e43e64570ed293e89de392" category="summary">StorageGRID 시스템은 각 S3 테넌트 계정당 최대 5,000개의 버킷을 지원합니다.</block>
   <block id="d14406c13fd2e0d80173680f92e9fc98" category="doc">StorageGRID의 S3 버킷 작업 및 구현 세부 정보</block>
   <block id="3b182a2bdfd785123519e4e31feaeed0" category="paragraph">각 그리드는 최대 100,000개의 버킷을 가질 수 있습니다.</block>
-  <block id="f31335f680f76932b1c3c1a6b099824d" category="paragraph">5,000개의 버킷을 지원하려면 그리드의 각 스토리지 노드에 최소 64GB의 RAM이 있어야 합니다.</block>
   <block id="5b46a37d451753ad9b51249b162f5137" category="paragraph">버킷 이름 제한은 AWS 미국 표준 지역 제한을 따르지만, S3 가상 호스팅 스타일 요청을 지원하려면 DNS 명명 규칙에 따라 추가로 제한해야 합니다.</block>
-  <block id="fdcbe80776d50dca3083a6eb75899bdd" category="paragraph">자세한 내용은 다음을 참조하십시오.</block>
   <block id="089dd85c11aa3893945f45e88f134e15" category="inline-link">Amazon Simple Storage Service 사용자 가이드: 버킷 할당량, 제한 사항 및 제약 조건</block>
   <block id="f00b5bc4d8d149e054687d090cdda367" category="list-text"><block ref="f00b5bc4d8d149e054687d090cdda367" category="inline-link-rx"></block></block>
   <block id="afd3aae038a6cc1a9aa7bab0b9add414" category="paragraph">ListObjects(버킷 가져오기) 및 ListObjectVersions(버킷 객체 버전 가져오기) 작업은 StorageGRID <block ref="2fac6fab6140bb69b5d83290782a5692" category="inline-link-macro-rx"></block>를 지원합니다.</block>
-  <block id="a46f31210315a47a2c5f07c4d876ef5a" category="paragraph">개별 버킷에 대해 마지막 액세스 시간 업데이트가 활성화되었는지 또는 비활성화되었는지 확인할 수 있습니다. <block ref="dcc85cafd1adb4db5f3bf68d48f423d2" category="inline-link-macro-rx"></block>을 참조하십시오.</block>
   <block id="95912013f7f2096e0ed8fa7176719a67" category="paragraph">다음 표는 StorageGRID S3 REST API 버킷 작업을 구현하는 방식을 설명합니다. 이러한 작업을 수행하려면 계정에 필요한 액세스 자격 증명을 제공해야 합니다.</block>
   <block id="895c5eb40bfaf1d68b35892bc98c9ee4" category="paragraph">CreateBucket</block>
   <block id="6a72d80838e86f3a28494fa7a71d7be5" category="paragraph">새 버킷을 생성합니다. 버킷을 생성함으로써 해당 버킷의 소유자가 됩니다.</block>
@@ -17569,21 +17560,18 @@
   <block id="54866248d1c9d3b909e7e8d595ccde2d" category="list-text">가상 호스팅 스타일 요청에는 마침표를 사용해서는 안 됩니다. 마침표는 서버 와일드카드 인증서 검증에 문제를 일으킬 수 있습니다.</block>
   <block id="19c22519dbbf02db4cc7fb69f420db89" category="list-text">기본적으로 버킷은 <block ref="c800b6d9163b0db7d28f86c1470a9542" prefix=" " category="inline-code"></block> 리전에 생성됩니다. 하지만 요청 본문의 <block ref="629c0730a42cc5a39f173be946b73847" prefix=" " category="inline-code"></block> 요청 요소를 사용하여 다른 리전을 지정할 수 있습니다. <block ref="629c0730a42cc5a39f173be946b73847" prefix=" " category="inline-code"></block> 요소를 사용할 때는 Grid Manager 또는 Grid Management API를 사용하여 정의된 리전의 정확한 이름을 지정해야 합니다. 사용할 리전 이름을 모르는 경우 시스템 관리자에게 문의하십시오.</block>
   <block id="64530364bc7a24303ce8121e492420c3" category="paragraph">*참고*: CreateBucket 요청이 StorageGRID에 정의되지 않은 지역을 사용하는 경우 오류가 발생합니다.</block>
-  <block id="9f1a4fa131f398ce48eb3936843026f4" category="list-text"><block ref="289c5faa6802e638231e7e6ff257d3a4" prefix=" " category="inline-code"></block> 요청 헤더를 포함하여 S3 Object Lock이 활성화된 버킷을 생성할 수 있습니다. <block ref="68c667f0ce4a6f376dfff8a750bd7d7d" category="inline-link-macro-rx"></block>을 참조하십시오.</block>
   <block id="e145a6ea2ee73b80827aa3fb6a1c1a46" category="paragraph">버킷을 생성할 때 S3 객체 잠금을 활성화해야 합니다. 버킷 생성 후에는 S3 객체 잠금을 추가하거나 비활성화할 수 없습니다. S3 객체 잠금은 버킷 버전 관리가 필요하며, 이는 버킷 생성 시 자동으로 활성화됩니다.</block>
   <block id="71e5ab731ab5629ab300b352d1da42f2" category="paragraph">DeleteBucket</block>
   <block id="71c1ace3698313ad784d26ba0272e181" category="paragraph">버킷을 삭제합니다.</block>
   <block id="b5ef044f36f2f270aafbe292662370d0" category="paragraph">DeleteBucketCors</block>
   <block id="1686f05337a73f0d14bd5015146d1bf3" category="paragraph">버킷의 CORS 구성을 삭제합니다.</block>
   <block id="474edf8ea8821ec1cba31c49f123ec20" category="paragraph">버킷에서 기본 암호화를 삭제합니다. 기존에 암호화된 객체는 암호화된 상태로 유지되지만, 버킷에 새로 추가되는 객체는 암호화되지 않습니다.</block>
-  <block id="1705f09f559c9ea2d2f9b08fa4a80986" category="paragraph">버킷에서 라이프사이클 구성을 삭제합니다. <block ref="899e48eb574f8c5912a7d048f8d748e8" category="inline-link-macro-rx"></block>을 참조하십시오.</block>
   <block id="bd1790f94d5a6095bc05f4fb3bbf2e93" category="paragraph">DeleteBucketPolicy</block>
   <block id="4c4f5aff111532846b63cc55bb0c4d99" category="paragraph">버킷에 연결된 정책을 삭제합니다.</block>
   <block id="fa4914b8e5836b53607e4c9d85ba4fb2" category="paragraph">DeleteBucketReplication</block>
   <block id="088408f3c0dcc9fa859c5a55991a5f50" category="paragraph">버킷에 연결된 복제 구성을 삭제합니다.</block>
   <block id="2c46233cd08c14be3fb5c38312f379a6" category="paragraph">DeleteBucketTagging</block>
   <block id="84e929b005c83a02afd743cf624008f2" category="paragraph"><block ref="7083a19806d3d0e94bb134eb9cec3403" prefix=" " category="inline-code"></block> 하위 리소스를 사용하여 버킷에서 모든 태그를 제거합니다.</block>
-  <block id="6764fc553c71fcb8641d4f24d3f35297" category="paragraph">*주의*: 이 버킷에 기본값이 아닌 ILM 정책 태그가 설정되어 있는 경우, <block ref="2ce3f7d0855e7a7db3be4bffab58af5a" prefix=" " category="inline-code"></block> 버킷 태그와 할당된 값이 존재합니다. <block ref="2ce3f7d0855e7a7db3be4bffab58af5a" prefix=" " category="inline-code"></block> 버킷 태그가 있는 경우 DeleteBucketTagging 요청을 실행하지 마십시오. 대신, <block ref="2ce3f7d0855e7a7db3be4bffab58af5a" prefix=" " category="inline-code"></block> 태그와 할당된 값만 포함하여 PutBucketTagging 요청을 실행하면 버킷에서 다른 모든 태그가 제거됩니다. <block ref="2ce3f7d0855e7a7db3be4bffab58af5a" prefix=" " category="inline-code"></block> 버킷 태그를 수정하거나 삭제하지 마십시오.</block>
   <block id="03ef0cfea403cffb798388f8b02e35d5" category="paragraph">GetBucketAcl</block>
   <block id="4188d21d16199511e8458513bb9c491e" category="paragraph">버킷 소유자에게 버킷에 대한 모든 액세스 권한이 있음을 나타내는 긍정적인 응답과 버킷 소유자의 ID, DisplayName 및 Permission을 반환합니다.</block>
   <block id="f6658c946f667d0dd03682a0b57cfb57" category="paragraph">GetBucketCors</block>
@@ -17591,7 +17579,6 @@
   <block id="7a4a25f489596f5f8ad44e8779ca39fd" category="paragraph">GetBucketEncryption</block>
   <block id="300fa264f90c3b5ef5d5c82eb064a68a" category="paragraph">버킷의 기본 암호화 구성을 반환합니다.</block>
   <block id="96501f542f45104428243c88b0b2505a" category="paragraph">(이전 명칭: GET Bucket lifecycle)</block>
-  <block id="9c3ef3503c77608a13a22d71e2f7b0c4" category="paragraph">버킷의 수명 주기 구성을 반환합니다. <block ref="899e48eb574f8c5912a7d048f8d748e8" category="inline-link-macro-rx"></block>을 참조하세요.</block>
   <block id="ea8ebab648466a1d6a6fd9b6a32542d7" category="paragraph">GetBucketLocation</block>
   <block id="0024d60037fdf7fce3e908478763cfd6" category="paragraph"><block ref="629c0730a42cc5a39f173be946b73847" prefix=" " category="inline-code"></block> 요소를 사용하여 CreateBucket 요청에서 설정된 지역을 반환합니다. 버킷의 지역이 <block ref="c800b6d9163b0db7d28f86c1470a9542" prefix=" " category="inline-code"></block>인 경우, 지역에 대해 빈 문자열이 반환됩니다.</block>
   <block id="09a672e92705fe17edef60ba246d4b5a" category="paragraph">GetBucketNotificationConfiguration</block>
@@ -17603,7 +17590,6 @@
   <block id="a554ed6aa4f650c4d24e98f8bdccd5e1" category="paragraph">버킷에 연결된 복제 구성을 반환합니다.</block>
   <block id="15da661f558260bd8570b8f21b4e9641" category="paragraph">GetBucketTagging</block>
   <block id="e71052daa7342f7fe14b8bf0409a8401" category="paragraph"><block ref="7083a19806d3d0e94bb134eb9cec3403" prefix=" " category="inline-code"></block> 하위 리소스를 사용하여 버킷의 모든 태그를 반환합니다.</block>
-  <block id="045025a75c437695d2714178dc6ff73e" category="paragraph">*주의*: 이 버킷에 기본값이 아닌 ILM 정책 태그가 설정된 경우, <block ref="2ce3f7d0855e7a7db3be4bffab58af5a" prefix=" " category="inline-code"></block> 버킷 태그에 값이 할당됩니다. 이 태그를 수정하거나 삭제하지 마십시오.</block>
   <block id="f8dd93da878bd2ba8afb5e07eec7b751" category="paragraph">GetBucketVersioning</block>
   <block id="c688cf56243f664d2f2da06508f53a74" category="paragraph">이 구현에서는 <block ref="f775fa07e143b2e671946a48af8f42ca" prefix=" " category="inline-code"></block> 하위 리소스를 사용하여 버킷의 버전 관리 상태를 반환합니다.</block>
   <block id="525ad44fa3fd04646bcd2cd028032e2f" category="list-text">_blank_: 버전 관리가 활성화된 적이 없습니다(버킷이 "Unversioned"입니다).</block>
@@ -17611,7 +17597,6 @@
   <block id="e001cd096fa7cdd4effa158ceef1a1f1" category="list-text">일시 중단됨: 이전에 버전 관리가 활성화되었으나 현재 일시 중단되었습니다.</block>
   <block id="b465c070848198971fade79c66a56509" category="paragraph">GetObjectLockConfiguration</block>
   <block id="41547bb5e8d1ecbf64157382c92ff5f3" category="paragraph">구성된 경우 버킷의 기본 보존 모드와 기본 보존 기간을 반환합니다.</block>
-  <block id="282c6dfc7e3671a8bee3a4ba60fa3562" category="paragraph"><block ref="68c667f0ce4a6f376dfff8a750bd7d7d" category="inline-link-macro-rx"></block>을 참조하십시오.</block>
   <block id="7b5f92261dcdbdee8b8f2fd9d0e38eda" category="paragraph">HeadBucket</block>
   <block id="e82cd3ad0f3c4dabdcdf6744d49674fa" category="paragraph">버킷이 존재하는지, 그리고 해당 버킷에 액세스할 권한이 있는지 확인합니다.</block>
   <block id="290b954e17b0254e25b7b3f385d9a9a9" category="paragraph">이 연산의 결과는 다음과 같습니다.</block>
@@ -17643,7 +17628,6 @@
   <block id="fce82da56cb8ca29658f445035073a3a" category="list-text">AbortIncompleteMultipartUpload</block>
   <block id="afedf9afee367f51f98d7cf030c976a6" category="list-text">전환</block>
   <block id="6f02eeef8bac8a338b42a291f74f0ed8" category="inline-link-macro">ILM이 객체의 수명 주기 전반에 걸쳐 작동하는 방식</block>
-  <block id="7d002d46b560bb735be81511030dd55b" category="paragraph">을 참조하십시오. <block ref="899e48eb574f8c5912a7d048f8d748e8" category="inline-link-macro-rx"></block>. 버킷 수명 주기의 만료 작업이 ILM 배치 지침과 어떻게 상호 작용하는지 이해하려면 <block ref="2eebcc299dfcfbe3c659686c56f8a9eb" category="inline-link-macro-rx"></block>을 참조하십시오.</block>
   <block id="8a5f42cbf53b3e83a9b0c88eb780e402" category="paragraph">*참고*: 버킷 수명 주기 구성은 S3 Object Lock이 활성화된 버킷에서 사용할 수 있지만, 버킷 수명 주기 구성은 레거시 규정 준수 버킷에서는 지원되지 않습니다.</block>
   <block id="dc57e5637c3b251754cf83e2c4c05583" category="paragraph">PutBucketNotificationConfiguration</block>
   <block id="34ac839a541d8fabef4176a79ddd4e54" category="paragraph">(이전 명칭: PUT Bucket notification)</block>
@@ -17664,7 +17648,6 @@
   <block id="f01c733be2ffd54c1451d3677d20b121" category="paragraph"><block ref="6e986cf3126d349a3cece9a996dcac93" prefix="" category="inline-code"></block></block>
   <block id="0d32d2377aa31d77bde77b8185253c02" category="paragraph">PutBucketPolicy</block>
   <block id="e51107c5ae712513ca093879e12faa0b" category="inline-link-macro">버킷 및 그룹 액세스 정책 사용</block>
-  <block id="14e3911b99c1530e3b7f5a36c4c49610" category="paragraph">버킷에 연결된 정책을 설정합니다. 자세한 내용은 <block ref="df8686d57377200c27f81ca84f948011" category="inline-link-macro-rx"></block>을 참조하십시오.</block>
   <block id="9ba4979ce13ad4cb8f46026bd7b10d70" category="paragraph">PutBucketReplication</block>
   <block id="ccb4749182ee9901b8d03d43081bacb5" category="inline-link-macro">StorageGRID CloudMirror 복제</block>
   <block id="5f3734c4900296d26b18798d27caddc9" category="paragraph">요청 본문에 제공된 복제 구성 XML을 사용하여 버킷에 대해 <block ref="5e7e61f123c774c65945463c9958cd85" category="inline-link-macro-rx"></block>을(를) 구성합니다. CloudMirror 복제의 경우 다음 구현 세부 정보를 숙지해야 합니다.</block>
@@ -17673,7 +17656,6 @@
   <block id="e7b2c311ae6c2f201333bb704cde4024" category="list-text">버킷 복제는 버전이 지정된 버킷 또는 버전이 지정되지 않은 버킷 모두에서 구성할 수 있습니다.</block>
   <block id="b8c9ab8690fa534b26e98df699f3b8ae" category="list-text">복제 구성 XML의 각 규칙에서 서로 다른 대상 버킷을 지정할 수 있습니다. 소스 버킷은 둘 이상의 대상 버킷으로 복제할 수 있습니다.</block>
   <block id="7e325b4129f19b6582a079197f4b0ac0" category="inline-link-macro">CloudMirror 복제 구성</block>
-  <block id="3f03252083053d9039285a57d4bc4ff1" category="list-text">대상 버킷은 테넌트 관리자 또는 테넌트 관리 API에 지정된 StorageGRID 엔드포인트의 URN으로 지정해야 합니다. <block ref="78ca258c698c6e5ef6dba3f53379e735" category="inline-link-macro-rx"></block>을 참조하십시오.</block>
   <block id="d5c9b8b845b7255c3a3b2b97c2e543d9" category="paragraph">복제 구성이 성공하려면 엔드포인트가 존재해야 합니다. 엔드포인트가 존재하지 않으면 요청이 <block ref="6196dba52703776af2e6593f772ed7ce" prefix=" " category="inline-code"></block>로 실패합니다. 오류 메시지는 다음과 같습니다.<block ref="3c5d9914e90ed77cef2b0bf6abe81deb" prefix=" " category="inline-code"></block></block>
   <block id="3e83b92885d95cc17b1d93c1e0e2377a" category="list-text">구성 XML에서 <block ref="bbbabdbe1b262f75d99d62880b953be1" prefix=" " category="inline-code"></block>을(를) 지정할 필요가 없습니다. 이 값은 StorageGRID에서 사용되지 않으며 제출하더라도 무시됩니다.</block>
   <block id="c97cdfe07b799050f540c51ba193aed4" category="list-text">구성 XML에서 스토리지 클래스를 생략하면 StorageGRID는 기본적으로<block ref="94e94133f4bdc1794c6b647b8ea134d0" prefix=" " category="inline-code"></block> 스토리지 클래스를 사용합니다.</block>
@@ -17686,7 +17668,6 @@
   <block id="7b82d7c03021df1db6c52454cee6e54c" category="list-text">버킷과 연결된 태그는 고유한 태그 키를 가져야 합니다. 태그 키는 최대 128자의 유니코드 문자로 구성될 수 있습니다.</block>
   <block id="ab23af86227de7dcc931b4e8919c5ba7" category="list-text">태그 값은 최대 256자의 유니코드 문자까지 사용할 수 있습니다.</block>
   <block id="a1a51b9ded79fb59e901c38b202a45de" category="list-text">키와 값은 대소문자를 구분합니다.</block>
-  <block id="dc7a64e89b4b9c7c3f78c5284357cceb" category="paragraph">*주의*: 이 버킷에 기본값이 아닌 ILM 정책 태그가 설정된 경우, <block ref="2ce3f7d0855e7a7db3be4bffab58af5a" prefix=" " category="inline-code"></block> 해당 버킷 태그에 값이 할당됩니다. 모든 PutBucketTagging 요청에 <block ref="2ce3f7d0855e7a7db3be4bffab58af5a" prefix=" " category="inline-code"></block> 버킷 태그와 할당된 값이 포함되어야 합니다. 이 태그를 수정하거나 삭제하지 마십시오.</block>
   <block id="e37b4537af0ba019153bda1ad5413d7b" category="paragraph">*참고*: 이 작업은 버킷에 이미 있는 태그를 덮어씁니다. 기존 태그 중 누락된 태그가 있는 경우 해당 태그는 버킷에서 제거됩니다.</block>
   <block id="1110fc5a93153951bab9defba62634f7" category="paragraph"><block ref="f775fa07e143b2e671946a48af8f42ca" prefix=" " category="inline-code"></block> 하위 리소스를 사용하여 기존 버킷의 버전 관리 상태를 설정합니다. 다음 값 중 하나를 사용하여 버전 관리 상태를 설정할 수 있습니다.</block>
   <block id="312b5950c02eecf927bce9b6cf0f3ca6" category="list-text">활성화됨: 버킷의 객체에 대한 버전 관리를 활성화합니다. 버킷에 추가되는 모든 객체는 고유한 버전 ID를 받습니다.</block>
@@ -19022,18 +19003,15 @@
   <block id="b86d659161b20616144f0039c1424b4e" category="list-text">CPU 코어: 노드당 8개</block>
   <block id="45f4c38ce1a63d1d358cc2bec8789aa1" category="list-text">RAM: 사용 가능한 총 RAM 용량과 시스템에서 실행 중인 non-StorageGRID 소프트웨어 양에 따라 달라집니다.</block>
   <block id="df1f6ab1a0b09cb6d49788a9b9064924" category="list-text">일반적으로 노드당 최소 24GB, 그리고 전체 시스템 RAM보다 2~16GB 적은 용량이 필요합니다.</block>
-  <block id="e6964a3fc0e96b5235523f7e1dea30f4" category="list-text">약 5,000개의 버킷을 보유할 각 테넌트에 대해 최소 64GB</block>
   <block id="b99211e689eb30a0f585e81b64ad800d" category="paragraph">소프트웨어 기반 메타데이터 전용 노드 리소스는 기존 스토리지 노드 리소스와 일치해야 합니다. 예를 들면 다음과 같습니다.</block>
   <block id="d3ec908281cc94f5014ae8af540770e3" category="paragraph">각 물리적 또는 가상 호스트에서 실행할 StorageGRID 노드 수가 사용 가능한 CPU 코어 수 또는 물리적 RAM을 초과하지 않도록 하십시오. 호스트가 StorageGRID 실행 전용이 아닌 경우(권장하지 않음) 다른 애플리케이션의 리소스 요구 사항도 고려해야 합니다.</block>
   <block id="a1e58fa0194714dd0c7a86a457ff3114" category="paragraph">VMware는 가상 머신당 하나의 노드를 지원합니다. StorageGRID 노드가 사용 가능한 물리적 RAM을 초과하지 않도록 하십시오. 각 가상 머신은 StorageGRID 실행 전용이어야 합니다.</block>
   <block id="5298a657a3477e152f5382255aade085" category="inline-link-macro">관리</block>
   <block id="89948c7f4890af5ff18524b4fc3f3611" category="inline-link-macro">모니터링</block>
   <block id="b1709369b19b51deac976f5fc9dce527" category="inline-link-macro">업그레이드</block>
-  <block id="996d2c2fc1b957ecf27b24b85ee4db46" category="admonition">CPU 및 메모리 사용량을 정기적으로 모니터링하여 이러한 리소스가 워크로드를 지속적으로 수용할 수 있도록 하십시오. 예를 들어 가상 스토리지 노드의 RAM 및 CPU 할당량을 두 배로 늘리면 StorageGRID 어플라이언스 노드에 제공되는 것과 유사한 리소스를 확보할 수 있습니다. 또한 노드당 메타데이터 양이 500GB를 초과하는 경우 노드당 RAM을 48GB 이상으로 늘리는 것을 고려하십시오. 객체 메타데이터 스토리지 관리, 메타데이터 예약 공간 설정 증가, CPU 및 메모리 사용량 모니터링에 대한 자세한 내용은 <block ref="d7da925960d077caca67b7da05f604eb" category="inline-link-macro-rx"></block>, <block ref="1bf03777f1f1ec6e39142eee6de42f7d" category="inline-link-macro-rx"></block> 및 <block ref="0c791c7b79ff656d42eedaf87006f706" category="inline-link-macro-rx"></block> StorageGRID에 대한 지침을 참조하십시오.</block>
   <block id="ce3a426c90a57d6cc6ab7028dafe7ea5" category="paragraph">기본 물리적 호스트에서 하이퍼스레딩이 활성화된 경우 노드당 8개의 가상 코어(4개의 물리적 코어)를 제공할 수 있습니다. 기본 물리적 호스트에서 하이퍼스레딩이 활성화되지 않은 경우 노드당 8개의 물리적 코어를 제공해야 합니다.</block>
   <block id="ba418964735823a19541da35fff05ec7" category="paragraph">가상 머신을 호스트로 사용하고 VM의 크기와 개수를 제어할 수 있는 경우, StorageGRID 노드마다 하나의 VM을 사용하고 VM의 크기를 그에 맞게 조정해야 합니다.</block>
   <block id="15961b19cec95b8b15d7735f4bdddf54" category="paragraph">(RHEL, Debian 및 Ubuntu에만 해당) 운영 구축 환경에서는 동일한 물리적 스토리지 하드웨어 또는 가상 호스트에서 여러 스토리지 노드를 실행해서는 안 됩니다. 단일 StorageGRID 배포 환경의 각 스토리지 노드는 자체적으로 격리된 장애 도메인에 있어야 합니다. 단일 하드웨어 장애가 단일 스토리지 노드에만 영향을 미치도록 하면 객체 데이터의 내구성과 가용성을 극대화할 수 있습니다.</block>
-  <block id="5cfd6ff9bf8fe5f9c16cf16256aaddc4" category="paragraph">참고 항목: <block ref="41a0318c71f0b54e9cd94d298967a056" category="inline-link-macro-rx"></block>.</block>
   <block id="e7199d6d21d0a283583e021d10d107a7" category="summary">노드 구성 파일은 StorageGRID 호스트 서비스가 노드를 시작하고 적절한 네트워크 및 블록 스토리지 리소스에 연결하는 데 필요한 정보를 제공하는 작은 텍스트 파일입니다. 노드 구성 파일은 가상 노드에 사용되며 어플라이언스 노드에는 사용되지 않습니다.</block>
   <block id="a2467bb929f6e48e771a66fdeee1514f" category="doc">Linux 배포용 StorageGRID 노드 구성 파일을 생성합니다</block>
   <block id="b908401ad21f4d9a3afd6c30214c6393" category="paragraph">노드 구성 파일은 StorageGRID 호스트 서비스가 노드를 시작하고 적절한 네트워크 및 블록 스토리지 리소스에 연결하는 데 필요한 정보를 제공하는 작은 텍스트 파일입니다. 노드 구성 파일은 가상 노드에 사용되며 어플라이언스 노드에는 사용되지 않습니다.</block>
@@ -20050,8 +20028,6 @@
   <block id="03f28cec004396bf5c903fe684a4095d" category="inline-link-macro">버킷 정책 또는 그룹 정책</block>
   <block id="1b0bcddd47961172ab90ebef0e44489d" category="admonition">버킷 또는 객체의 S3 Object Lock 속성을 설정하거나 수정할 수 있는 권한은 <block ref="aa991bb9a3a046f1daa5142d523d0255" category="inline-link-macro-rx"></block>을(를) 통해 부여할 수 있습니다.</block>
   <block id="599405eaa0379eb6e96ccb9eeb3b6852" category="list-text">버킷에 S3 객체 잠금을 활성화하려는 경우, 그리드 관리자가 StorageGRID 시스템에 대한 전역 S3 객체 잠금 설정을 활성화했으며 S3 객체 잠금 버킷 및 객체에 대한 요구 사항을 검토한 상태여야 합니다.</block>
-  <block id="060a506b94206fd8099f53c701a4dfa8" category="list-text">각 테넌트가 5,000개의 버킷을 보유하게 될 경우, 그리드의 각 스토리지 노드에는 최소 64GB의 RAM이 필요합니다.</block>
-  <block id="3a82a753ff85d79148050551b49f5872" category="admonition">각 그리드는 최대 100,000개의 버킷을 가질 수 있으며, 여기에는 <block ref="d3df59ff33f05ec9d734c238966d59f9" category="inline-link-macro-rx"></block>이(가) 포함됩니다.</block>
   <block id="e1d3e2753b576399328d6d39cc680896" category="list-text">버킷에 대한 세부 정보를 입력합니다.</block>
   <block id="83a9945f9788d7c276a31069ee1bb724" category="paragraph">이 규칙을 준수하는 버킷의 이름:</block>
   <block id="e53c957114009561725fc45998abd90c" category="list-text">각 라벨은 소문자 또는 숫자로 시작하고 끝나야 하며, 소문자, 숫자 및 하이픈만 사용할 수 있습니다.</block>
@@ -22854,4 +22830,43 @@
   <block id="6328e23edf1afec149199687f81701e8" category="sidebar">배포를 위한 노드 구성 파일 생성(Linux)</block>
   <block id="56a33b6ffec57c53fa5926a8f8497fb3" category="sidebar">S3 액세스 키 보기</block>
   <block id="2922cd2aeff9b3dacb695262e29c55ef" category="sidebar">필요한 자료를 준비합니다</block>
+  <block id="77dbe057e796211ceb2bfd8050130794" category="paragraph">필요에 따라 감사 수준, 프로토콜 헤더, 감사 메시지 및 로그 위치, 로그 보존 기간을 구성하십시오.</block>
+  <block id="04c545f098c1c4f6691c6fca831ed5db" category="paragraph">선택적으로 <block ref="cce9bd0d3068773003ba615e61c64bfc" category="inline-link-macro-rx"></block>감사 정보를 원격으로 저장할 수 있습니다. 외부 서버를 사용하면 감사 데이터의 완전성을 유지하면서 감사 메시지 로깅의 성능 영향을 최소화할 수 있습니다. 대규모 그리드 환경을 구축했거나, 여러 유형의 S3 애플리케이션을 사용했거나, 모든 감사 데이터를 보존하려는 경우 외부 syslog 서버가 특히 유용합니다.</block>
+  <block id="126039d47fa1abcec599acee7439e183" category="paragraph">StorageGRID가 요청에서 HTTP 헤더를 발견하면 해당 헤더를 감사 메시지의 HTRH 필드에 포함합니다.</block>
+  <block id="c8a69bceb48692adb5a23abc286aac3b" category="paragraph">기본적으로 감사 메시지와 로그는 생성된 노드에 저장됩니다. StorageGRID는 감사 메시지와 로그가 과도한 디스크 공간을 사용하지 않도록 정기적으로 교체하고 최종적으로 삭제합니다. 감사 메시지와 로그의 일부를 외부에 저장하려면 <block ref="a5f9463152b8158166c8239e67a8692c" category="inline-xref-macro-rx"></block>.</block>
+  <block id="ebd4e194b1dd9efd7978eca20766eb20" category="paragraph">값을 선택하면 StorageGRID가 해당 유형의 모든 메시지에 선택한 값을 적용합니다. 심각도 값을 고정 값으로 재정의하면 다양한 심각도에 대한 세부 정보가 손실됩니다.</block>
+  <block id="cb021814749fbee1709b7752a040823f" category="paragraph">외부 syslog 서버를 사용하기 전에 그리드의 모든 노드가 외부 syslog 서버로 테스트 메시지를 전송하도록 요청하십시오. 이러한 테스트 메시지는 외부 syslog 서버로 데이터를 전송하기 전에 전체 로그 수집 인프라를 검증하는 데 도움이 됩니다.</block>
+  <block id="ab4210f6537afcce8da7bca5960e27f6" category="section-title">로그 보존 관리</block>
+  <block id="f3e526d2153877449624a3e293794b34" category="paragraph">StorageGRID 로그 보존 기간은 ILM 규칙을 생성하거나 S3 버킷 수명 주기 정책을 구성하여 관리할 수 있습니다.</block>
+  <block id="25c65ead7a6db6f0d9f4842086ee9431" category="paragraph">버킷에 대한 ILM 규칙을 생성하고 이 규칙을 활성 ILM 정책에 추가합니다.</block>
+  <block id="356153229a08f1cf68e61ad58da78204" category="list-text">*생성*을 선택합니다. <block ref="f9b57d441319b31b2e3ec25cc64a83f0" category="inline-link-macro-rx"></block> ILM 규칙 생성 마법사가 나타납니다:</block>
+  <block id="1548ef9af6f33f06754193b94be688e8" category="list-text">규칙에 고유한 이름을 입력하세요. 예: 보관된 로그용 ILM 규칙.</block>
+  <block id="7d0c155836b712a2c98f4ff8d1a922e9" category="list-text">로그 아카이빙용 S3 테넌트 계정을 선택합니다.</block>
+  <block id="c00949c0410184e0e082ef1920dded43" category="list-text">로그 아카이빙용 S3 버킷을 지정하십시오.</block>
+  <block id="b89f1b3ed01a73e6b9b4fde643679bc7" category="list-text"><block ref="6e56ede41692ddead078b2f3951a1e02" category="inline-link-macro-rx"></block>로 계속하여 아카이브 로그 규칙의 저장 위치를 정의하십시오. 예를 들어, ILM 규칙은 첫 해 동안 사이트 1과 사이트 2에 각각 복제본 하나를 저장합니다. 1년 후에는 2+1 삭제 코드가 포함된 복제본이 생성되어 한 사이트에만 저장됩니다.</block>
+  <block id="70af295dc254d1bfa2b2a3cb8aa5e1cd" category="list-text">규칙을 생성한 후 활성 ILM 정책에 추가하십시오.</block>
+  <block id="ac9d605581b1583465008b3be2876127" category="open-title">S3 버킷 수명 주기</block>
+  <block id="72a13c08a34877b30bdf521c3bbfa70e" category="paragraph">로그 보관용 S3 버킷에 S3 버킷 수명 주기 정책을 구성합니다.</block>
+  <block id="a214d4bb971f11d8bd48b57da797b1b7" category="paragraph">로그 아카이빙 S3 버킷에 S3 버킷 수명 주기 정책을 구성하면, 버킷 수명 주기 필터와 일치하는 객체에 대해서는 수명 주기 만료 작업이 ILM 정책을 재정의합니다. 버킷 수명 주기 필터와 일치하지 않는 객체는 ILM 정책의 보존 설정을 사용합니다. 객체가 버킷 수명 주기 필터와 일치하지만 만료 작업이 명시적으로 지정되지 않은 경우, ILM 정책의 보존 설정은 사용되지 않으며 객체 버전은 영구적으로 보존됩니다.</block>
+  <block id="c5ab0bc60ac7929182aadd08703f1ec6" category="paragraph">636</block>
+  <block id="2f0dd37b661522a575ecc8de6795d039" category="paragraph">여러 테넌트가 각각 최대 5,000개의 버킷을 보유하는 경우, 그리드의 각 스토리지 노드에는 최소 64GB의 RAM이 있어야 합니다.</block>
+  <block id="4d1e88e0442bc4355dbcb9b4df61d6c7" category="paragraph">자세한 내용은 다음을 참조하십시오.</block>
+  <block id="3645f3bd0482b72744459cbe5741e4a8" category="paragraph">개별 버킷에 대해 마지막 액세스 시간 업데이트가 활성화되었는지 또는 비활성화되었는지 확인할 수 있습니다. <block ref="dcc85cafd1adb4db5f3bf68d48f423d2" category="inline-link-macro-rx"></block>을(를) 참조하십시오.</block>
+  <block id="00b3b6be152329515868b69372f5b062" category="list-text"><block ref="289c5faa6802e638231e7e6ff257d3a4" prefix=" " category="inline-code"></block> 요청 헤더를 포함하여 S3 Object Lock이 활성화된 버킷을 생성할 수 있습니다. <block ref="68c667f0ce4a6f376dfff8a750bd7d7d" category="inline-link-macro-rx"></block>을(를) 참조하십시오.</block>
+  <block id="e2e8b48c3e737979e8d162d74b4028e2" category="paragraph">버킷에서 라이프사이클 구성을 삭제합니다. <block ref="899e48eb574f8c5912a7d048f8d748e8" category="inline-link-macro-rx"></block>을(를) 참조하십시오.</block>
+  <block id="7a187ce0023a42cf205c67d1e80b2fa9" category="paragraph">*주의*: 이 버킷에 기본값이 아닌 ILM 정책 태그가 설정된 경우, <block ref="2ce3f7d0855e7a7db3be4bffab58af5a" prefix=" " category="inline-code"></block> 해당 버킷 태그에 값이 할당됩니다. <block ref="2ce3f7d0855e7a7db3be4bffab58af5a" prefix=" " category="inline-code"></block> 버킷 태그가 있는 경우 DeleteBucketTagging 요청을 실행하지 마십시오. 대신, <block ref="2ce3f7d0855e7a7db3be4bffab58af5a" prefix=" " category="inline-code"></block> 태그와 할당된 값만 포함하여 PutBucketTagging 요청을 실행하면 버킷에서 다른 모든 태그가 제거됩니다. <block ref="2ce3f7d0855e7a7db3be4bffab58af5a" prefix=" " category="inline-code"></block> 버킷 태그를 수정하거나 제거하지 마십시오.</block>
+  <block id="476bcbaebcac49e5bd9fce2d6ba84d3b" category="paragraph">버킷의 수명 주기 구성을 반환합니다. <block ref="899e48eb574f8c5912a7d048f8d748e8" category="inline-link-macro-rx"></block>을(를) 참조하십시오.</block>
+  <block id="e6de078fb949dad4aeacc957f067270a" category="paragraph">*주의*: 이 버킷에 기본값이 아닌 ILM 정책 태그가 설정된 경우, <block ref="2ce3f7d0855e7a7db3be4bffab58af5a" prefix=" " category="inline-code"></block> 해당 버킷 태그에 값이 할당됩니다. 이 태그를 수정하거나 삭제하지 마십시오.</block>
+  <block id="1f95d56749d16d1e997cf8c891df6f75" category="paragraph"><block ref="68c667f0ce4a6f376dfff8a750bd7d7d" category="inline-link-macro-rx"></block>을(를) 참조하십시오.</block>
+  <block id="bbac00d2858f8df3b845189f4e6a1058" category="paragraph"><block ref="899e48eb574f8c5912a7d048f8d748e8" category="inline-link-macro-rx"></block>을(를) 참조하십시오. 버킷 수명 주기의 만료 작업이 ILM 배치 지침과 어떻게 상호 작용하는지 이해하려면 <block ref="2eebcc299dfcfbe3c659686c56f8a9eb" category="inline-link-macro-rx"></block>을 참조하십시오.</block>
+  <block id="bfebe611682c03a710c37bc9f41c7e51" category="paragraph">버킷에 연결된 정책을 설정합니다. <block ref="df8686d57377200c27f81ca84f948011" category="inline-link-macro-rx"></block>을(를) 참조하십시오.</block>
+  <block id="b39a5414c4819d4f48582454a17254a2" category="list-text">대상 버킷은 테넌트 관리자 또는 테넌트 관리 API에 지정된 StorageGRID 엔드포인트의 URN으로 지정해야 합니다. <block ref="78ca258c698c6e5ef6dba3f53379e735" category="inline-link-macro-rx"></block>을(를) 참조하십시오.</block>
+  <block id="0f48dacf070b3b0117444b481bbdb982" category="paragraph">*주의*: 이 버킷에 기본값이 아닌 ILM 정책 태그가 설정된 경우, <block ref="2ce3f7d0855e7a7db3be4bffab58af5a" prefix=" " category="inline-code"></block> 해당 버킷 태그에 값이 할당됩니다. 모든 PutBucketTagging 요청에 <block ref="2ce3f7d0855e7a7db3be4bffab58af5a" prefix=" " category="inline-code"></block> 버킷 태그와 할당된 값이 포함되어야 합니다. 이 태그를 수정하거나 삭제하지 마십시오.</block>
+  <block id="1cb3c9cf636ea55ccda3277942377191" category="list-text">여러 테넌트가 각각 최대 5,000개의 버킷을 보유하는 경우 노드당 최소 64GB</block>
+  <block id="d969a1e03fcd8eeec67e80113b5eacf0" category="admonition">CPU 및 메모리 사용량을 정기적으로 모니터링하여 이러한 리소스가 워크로드를 지속적으로 수용할 수 있도록 하십시오. 예를 들어 가상 스토리지 노드의 RAM 및 CPU 할당량을 두 배로 늘리면 StorageGRID 어플라이언스 노드에 제공되는 것과 유사한 리소스를 확보할 수 있습니다. 또한 노드당 메타데이터 양이 500GB를 초과하는 경우 노드당 RAM을 48GB 이상으로 늘리는 것을 고려하십시오. 객체 메타데이터 스토리지 관리, 메타데이터 예약 공간 설정 증가, CPU 및 메모리 사용량 모니터링에 대한 자세한 내용은 <block ref="d7da925960d077caca67b7da05f604eb" category="inline-link-macro-rx"></block>, <block ref="1bf03777f1f1ec6e39142eee6de42f7d" category="inline-link-macro-rx"></block> 및 <block ref="0c791c7b79ff656d42eedaf87006f706" category="inline-link-macro-rx"></block> StorageGRID 지침을 참조하십시오.</block>
+  <block id="995ddab54dccc10c916863003cd4b12a" category="paragraph"><block ref="41a0318c71f0b54e9cd94d298967a056" category="inline-link-macro-rx"></block>을(를) 참조하십시오.</block>
+  <block id="ba81233e9af267a8db7dc3230f6db6a6" category="list-text">여러 테넌트가 각각 최대 5,000개의 버킷을 사용할 경우, 그리드의 각 스토리지 노드에는 최소 64GB의 RAM이 필요합니다.</block>
+  <block id="c3b4bb6f8dd3409ee70fe0263cf21429" category="inline-link-macro">분기 버킷 깊이</block>
+  <block id="345dde1cb2d56467b2738ee24b238a58" category="admonition">StorageGRID 시스템은 각 S3 테넌트 계정당 최대 5,000개의 버킷을 지원합니다. 각 그리드는 최대 100,000개의 버킷을 가질 수 있으며, 여기에는 <block ref="d3df59ff33f05ec9d734c238966d59f9" category="inline-link-macro-rx"></block>이(가) 포함됩니다. 또한 <block ref="ce3c7022613649c3c66921047aafc7b1" category="inline-link-macro-rx"></block>에 대한 제한도 있습니다.</block>
+  <block id="98e500c14e3477e6ac46010a64b95e67" category="paragraph">자세한 내용은 <block ref="c192042024a8f68be5a4c7bc34004895" category="inline-link-rx"></block>을(를) 참조하십시오.</block>
 </blocks>

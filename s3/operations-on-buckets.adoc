@@ -15,7 +15,7 @@ StorageGRID 시스템은 각 S3 테넌트 계정당 최대 5,000개의 버킷을
 
 각 그리드는 최대 100,000개의 버킷을 가질 수 있습니다.
 
-5,000개의 버킷을 지원하려면 그리드의 각 스토리지 노드에 최소 64GB의 RAM이 있어야 합니다.
+여러 테넌트가 각각 최대 5,000개의 버킷을 보유하는 경우, 그리드의 각 스토리지 노드에는 최소 64GB의 RAM이 있어야 합니다.
 
 버킷 이름 제한은 AWS 미국 표준 지역 제한을 따르지만, S3 가상 호스팅 스타일 요청을 지원하려면 DNS 명명 규칙에 따라 추가로 제한해야 합니다.
 
@@ -27,7 +27,7 @@ StorageGRID 시스템은 각 S3 테넌트 계정당 최대 5,000개의 버킷을
 
 ListObjects(버킷 가져오기) 및 ListObjectVersions(버킷 객체 버전 가져오기) 작업은 StorageGRID link:consistency.html["일관성 값"]를 지원합니다.
 
-개별 버킷에 대해 마지막 액세스 시간 업데이트가 활성화되었는지 또는 비활성화되었는지 확인할 수 있습니다. link:get-bucket-last-access-time-request.html["GET 버킷 마지막 액세스 시간"]을 참조하십시오.
+개별 버킷에 대해 마지막 액세스 시간 업데이트가 활성화되었는지 또는 비활성화되었는지 확인할 수 있습니다. link:get-bucket-last-access-time-request.html["GET 버킷 마지막 액세스 시간"]을(를) 참조하십시오.
 
 다음 표는 StorageGRID S3 REST API 버킷 작업을 구현하는 방식을 설명합니다. 이러한 작업을 수행하려면 계정에 필요한 액세스 자격 증명을 제공해야 합니다.
 
@@ -55,7 +55,7 @@ CreateBucket
 +
 *참고*: CreateBucket 요청이 StorageGRID에 정의되지 않은 지역을 사용하는 경우 오류가 발생합니다.
 
-*  `x-amz-bucket-object-lock-enabled` 요청 헤더를 포함하여 S3 Object Lock이 활성화된 버킷을 생성할 수 있습니다. link:../s3/use-s3-api-for-s3-object-lock.html["S3 REST API를 사용하여 S3 Object Lock 구성"]을 참조하십시오.
+*  `x-amz-bucket-object-lock-enabled` 요청 헤더를 포함하여 S3 Object Lock이 활성화된 버킷을 생성할 수 있습니다. link:../s3/use-s3-api-for-s3-object-lock.html["S3 REST API를 사용하여 S3 Object Lock 구성"]을(를) 참조하십시오.
 +
 버킷을 생성할 때 S3 객체 잠금을 활성화해야 합니다. 버킷 생성 후에는 S3 객체 잠금을 추가하거나 비활성화할 수 없습니다. S3 객체 잠금은 버킷 버전 관리가 필요하며, 이는 버킷 생성 시 자동으로 활성화됩니다.
 
@@ -87,7 +87,7 @@ DeleteBucketEncryption
  a| 
 DeleteBucketLifecycle
  a| 
-버킷에서 라이프사이클 구성을 삭제합니다. link:create-s3-lifecycle-configuration.html["S3 라이프사이클 구성 생성"]을 참조하십시오.
+버킷에서 라이프사이클 구성을 삭제합니다. link:create-s3-lifecycle-configuration.html["S3 라이프사이클 구성 생성"]을(를) 참조하십시오.
 
 
 
@@ -110,7 +110,7 @@ DeleteBucketTagging
  a| 
  `tagging` 하위 리소스를 사용하여 버킷에서 모든 태그를 제거합니다.
 
-*주의*: 이 버킷에 기본값이 아닌 ILM 정책 태그가 설정되어 있는 경우,  `NTAP-SG-ILM-BUCKET-TAG` 버킷 태그와 할당된 값이 존재합니다.  `NTAP-SG-ILM-BUCKET-TAG` 버킷 태그가 있는 경우 DeleteBucketTagging 요청을 실행하지 마십시오. 대신,  `NTAP-SG-ILM-BUCKET-TAG` 태그와 할당된 값만 포함하여 PutBucketTagging 요청을 실행하면 버킷에서 다른 모든 태그가 제거됩니다.  `NTAP-SG-ILM-BUCKET-TAG` 버킷 태그를 수정하거나 삭제하지 마십시오.
+*주의*: 이 버킷에 기본값이 아닌 ILM 정책 태그가 설정된 경우,  `NTAP-SG-ILM-BUCKET-TAG` 해당 버킷 태그에 값이 할당됩니다.  `NTAP-SG-ILM-BUCKET-TAG` 버킷 태그가 있는 경우 DeleteBucketTagging 요청을 실행하지 마십시오. 대신,  `NTAP-SG-ILM-BUCKET-TAG` 태그와 할당된 값만 포함하여 PutBucketTagging 요청을 실행하면 버킷에서 다른 모든 태그가 제거됩니다.  `NTAP-SG-ILM-BUCKET-TAG` 버킷 태그를 수정하거나 제거하지 마십시오.
 
 
 
@@ -140,7 +140,7 @@ GetBucketLifecycleConfiguration
 
 (이전 명칭: GET Bucket lifecycle)
  a| 
-버킷의 수명 주기 구성을 반환합니다. link:create-s3-lifecycle-configuration.html["S3 라이프사이클 구성 생성"]을 참조하세요.
+버킷의 수명 주기 구성을 반환합니다. link:create-s3-lifecycle-configuration.html["S3 라이프사이클 구성 생성"]을(를) 참조하십시오.
 
 
 
@@ -179,7 +179,7 @@ GetBucketTagging
  a| 
  `tagging` 하위 리소스를 사용하여 버킷의 모든 태그를 반환합니다.
 
-*주의*: 이 버킷에 기본값이 아닌 ILM 정책 태그가 설정된 경우,  `NTAP-SG-ILM-BUCKET-TAG` 버킷 태그에 값이 할당됩니다. 이 태그를 수정하거나 삭제하지 마십시오.
+*주의*: 이 버킷에 기본값이 아닌 ILM 정책 태그가 설정된 경우,  `NTAP-SG-ILM-BUCKET-TAG` 해당 버킷 태그에 값이 할당됩니다. 이 태그를 수정하거나 삭제하지 마십시오.
 
 
 
@@ -200,7 +200,7 @@ GetObjectLockConfiguration
  a| 
 구성된 경우 버킷의 기본 보존 모드와 기본 보존 기간을 반환합니다.
 
-link:../s3/use-s3-api-for-s3-object-lock.html["S3 REST API를 사용하여 S3 Object Lock 구성"]을 참조하십시오.
+link:../s3/use-s3-api-for-s3-object-lock.html["S3 REST API를 사용하여 S3 Object Lock 구성"]을(를) 참조하십시오.
 
 
 
@@ -285,7 +285,7 @@ StorageGRID는 다음 작업을 지원하지 않습니다.
 * 전환
 
 
-을 참조하십시오. link:create-s3-lifecycle-configuration.html["S3 라이프사이클 구성 생성"]. 버킷 수명 주기의 만료 작업이 ILM 배치 지침과 어떻게 상호 작용하는지 이해하려면 link:../ilm/how-ilm-operates-throughout-objects-life.html["ILM이 객체의 수명 주기 전반에 걸쳐 작동하는 방식"]을 참조하십시오.
+link:create-s3-lifecycle-configuration.html["S3 라이프사이클 구성 생성"]을(를) 참조하십시오. 버킷 수명 주기의 만료 작업이 ILM 배치 지침과 어떻게 상호 작용하는지 이해하려면 link:../ilm/how-ilm-operates-throughout-objects-life.html["ILM이 객체의 수명 주기 전반에 걸쳐 작동하는 방식"]을 참조하십시오.
 
 *참고*: 버킷 수명 주기 구성은 S3 Object Lock이 활성화된 버킷에서 사용할 수 있지만, 버킷 수명 주기 구성은 레거시 규정 준수 버킷에서는 지원되지 않습니다.
 
@@ -336,7 +336,7 @@ PutBucketNotificationConfiguration
  a| 
 PutBucketPolicy
  a| 
-버킷에 연결된 정책을 설정합니다. 자세한 내용은 link:use-access-policies.html["버킷 및 그룹 액세스 정책 사용"]을 참조하십시오.
+버킷에 연결된 정책을 설정합니다. link:use-access-policies.html["버킷 및 그룹 액세스 정책 사용"]을(를) 참조하십시오.
 
 
 
@@ -348,7 +348,7 @@ PutBucketReplication
 * StorageGRID는 복제 구성의 V1만 지원합니다. 즉, StorageGRID는 규칙에 대한 `Filter`요소 사용을 지원하지 않으며 객체 버전 삭제에 대한 V1 규칙을 따릅니다. 자세한 내용은 https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-add-config.html["Amazon Simple Storage Service 사용자 가이드: 복제 구성"^]을 참조하십시오.
 * 버킷 복제는 버전이 지정된 버킷 또는 버전이 지정되지 않은 버킷 모두에서 구성할 수 있습니다.
 * 복제 구성 XML의 각 규칙에서 서로 다른 대상 버킷을 지정할 수 있습니다. 소스 버킷은 둘 이상의 대상 버킷으로 복제할 수 있습니다.
-* 대상 버킷은 테넌트 관리자 또는 테넌트 관리 API에 지정된 StorageGRID 엔드포인트의 URN으로 지정해야 합니다. link:../tenant/configuring-cloudmirror-replication.html["CloudMirror 복제 구성"]을 참조하십시오.
+* 대상 버킷은 테넌트 관리자 또는 테넌트 관리 API에 지정된 StorageGRID 엔드포인트의 URN으로 지정해야 합니다. link:../tenant/configuring-cloudmirror-replication.html["CloudMirror 복제 구성"]을(를) 참조하십시오.
 +
 복제 구성이 성공하려면 엔드포인트가 존재해야 합니다. 엔드포인트가 존재하지 않으면 요청이  `400 Bad Request`로 실패합니다. 오류 메시지는 다음과 같습니다. `Unable to save the replication policy. The specified endpoint URN does not exist: _URN_.`
 
